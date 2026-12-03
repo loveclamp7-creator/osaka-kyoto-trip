@@ -153,8 +153,13 @@ const scheduleCosts = {
     [/공중정원 전망대/, {yen:2000, note:'39층에서 당일권 구매 추천 · 마지막 입장 22:00', source:'https://www.skybldg.co.jp/observatory/information/'}],
     [/HEP FIVE 관람차$/, {yen:1000, note:'7층 매표소 · 운영 및 요금은 방문 전 확인', source:'https://www.hepfive.jp/ferriswheel'}]
   ],
-  '12.17': [[/USJ 입장/, {paid:[1]}]],
+  '12.17': [
+    [/베셀 인 난바 출발/, {fare:400, note:'오사카난바 → 니시쿠조(한신 ¥220) → 유니버설시티(JR ¥180) · 왕복 1인 ¥800 / 2인 ¥1,600'}],
+    [/USJ 입장/, {paid:[1]}],
+    [/난바 숙소 복귀/, {fare:400, note:'유니버설시티 → 니시쿠조(JR ¥180) → 오사카난바(한신 ¥220)'}]
+  ],
   '12.18': [
+    [/난바 → 교토역/, {fare:820, note:'난바 → 우메다(미도스지선 ¥240) → JR 오사카역까지 도보 환승 → 교토역(JR 신쾌속 ¥580)'}],
     [/교토타워 호텔 아넥스 짐 맡기기/, {paid:[3]}],
     [/청수사$/, {yen:500, source:'https://www.kiyomizudera.or.jp/'}]
   ],
@@ -168,6 +173,10 @@ function renderScheduleCost(day,event) {
   const cost = scheduleCosts[day]?.find(([pattern]) => pattern.test(event.n))?.[1];
   if (!cost) return '';
   const number = amount => amount.toLocaleString('ko-KR');
+  if (cost.fare) {
+    return '<div class="details schedule-cost"><b>전철 편도</b> · 1인 ¥' + number(cost.fare)
+      + ' / 2인 ¥' + number(cost.fare * 2) + ' · ' + esc(cost.note) + '</div>';
+  }
   if (cost.paid) {
     return cost.paid.map(index => {
       const [name, amount] = payments[index];
