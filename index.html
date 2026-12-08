@@ -20,12 +20,31 @@
  .transit-help{display:flex;flex-direction:column;gap:5px;margin:9px 0 6px;padding:10px 12px;border:1px solid #dce9ed;background:#f1f7fa;border-radius:9px;color:#2c4d61;font-size:12.5px;line-height:1.6;white-space:pre-line}.transit-help b{font-size:12.5px;color:#26677f}.transit-help span{overflow-wrap:anywhere}
 
 .limited-guide{border:1px solid #d6e6df;border-radius:15px;background:#f6faf7;padding:16px;margin:0 0 24px}.limited-guide summary{font-size:15px;font-weight:800;cursor:pointer;color:#245b4c}.limited-guide>.tiny{margin:12px 0;line-height:1.8}.limited-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.limited-card{min-width:0;padding:13px;border:1px solid #e1e9e3;border-radius:12px;background:#fff}.limited-card>b{display:block;line-height:1.6;font-size:13px}.limited-card .pill{margin:7px 0 0;font-size:10px}.limited-card p{font-size:12px;line-height:1.75;color:#5c7180;margin:8px 0}.limited-card .limited-date{font-weight:800;color:#9c663a}@media(max-width:600px){.limited-grid{grid-template-columns:1fr}.limited-guide{padding:12px}}
+
+.trip-weather{margin:22px 0 0;padding:20px 22px;border:1px solid #dce6e5;border-radius:20px;background:linear-gradient(120deg,#fff 15%,#f0f7f5);box-shadow:0 6px 26px rgba(15,29,39,.035)}
+.weather-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px}.weather-heading h2{font-size:17px;margin:0;letter-spacing:-.04em}.weather-heading p{font-size:11px;color:#728296;margin:5px 0 0}.weather-refresh{border:1px solid #d3e1df;border-radius:10px;padding:9px 12px;background:#fff;color:#284e54;font-size:11px;font-weight:800;white-space:nowrap;min-height:38px}.weather-refresh:disabled{opacity:.55;cursor:wait}
+.weather-current{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.weather-city{border:1px solid #e0e8e5;border-radius:14px;background:#fff;padding:14px 16px;min-width:0}.weather-city-top{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px}.weather-city-top strong{font-size:14px}.weather-label{font-size:10px;color:#7a8990}.weather-reading{display:flex;align-items:center;gap:12px;margin:9px 0}.weather-icon{font-size:30px;line-height:1.2}.weather-temp{font-size:32px;font-weight:900;letter-spacing:-.05em}.weather-condition{font-size:12px;color:#597080}.weather-meta{display:flex;flex-wrap:wrap;gap:5px 13px;color:#607789;font-size:11px;line-height:1.7}.weather-city-time{font-size:10px;color:#819198;margin:8px 0 0}.weather-section-label{font-size:12px;font-weight:800;margin:16px 0 9px;color:#526c78}.weather-forecast{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}.weather-day{border:1px solid #e1e9e6;border-radius:12px;background:rgba(255,255,255,.85);padding:12px;min-width:0}.weather-day b{font-size:12px}.weather-day-city{font-size:10px;color:#738797;margin-top:4px}.weather-day-reading{font-size:12px;margin:9px 0 6px;display:flex;gap:6px;align-items:center}.weather-day-icon{font-size:20px}.weather-low{color:#397ba9}.weather-high{color:#b4694d}.weather-day-rain{font-size:11px;color:#667d8c;margin-top:5px}.weather-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px 15px;font-size:10px;color:#7c8e99;line-height:1.7;margin-top:12px}.weather-foot a{text-decoration:underline;text-underline-offset:2px}.weather-status{margin:10px 0 0;font-size:11px;color:#607b88;line-height:1.6}.weather-status[data-error="true"]{color:#a26730}.weather-placeholder{font-size:12px;color:#7b8c95;padding:12px 0}.weather-selected{border-color:#99b8ad;background:#f3f9f6}
+@media(max-width:600px){.trip-weather{margin-top:16px;padding:16px 13px;border-radius:16px}.weather-heading h2{font-size:15px}.weather-heading p{font-size:10px}.weather-current{gap:8px}.weather-city{padding:12px 10px}.weather-reading{gap:7px;flex-wrap:wrap}.weather-icon{font-size:24px}.weather-temp{font-size:28px}.weather-condition{width:100%;font-size:11px}.weather-forecast{grid-template-columns:repeat(5,115px);overflow-x:auto;padding-bottom:7px;scroll-snap-type:x proximity}.weather-day{scroll-snap-align:start}.weather-meta{gap:3px 8px}.weather-city-top{align-items:start;flex-direction:column}.weather-refresh{padding:8px 9px}}
+@media print{.trip-weather{display:none}}
+
 </style>
 <link rel="stylesheet" href="./ledger.css">
 </head>
 <body>
 <header class="top"><div class="shell"><div class="topnav"><div class="brand">OSAKA <span>×</span> KYOTO <span> / TRAVEL LOG</span></div><div class="rightnav"><button class="ghostlight" onclick="window.print()">🖨️ 인쇄</button><button class="ghostlight" onclick="exportData()">↓ 백업</button></div></div><div class="hero"><div><div class="eyebrow">WINTER HOLIDAY IN JAPAN</div><h1>OSAKA <span style="color:#eac3a1">&</span><br> KYOTO <span style="font-weight:400;font-size:.55em">2026</span></h1><p>12.16 수 — 12.20 일 · 4박 5일 · 2인<br>느긋하게 시작하고, 밤에는 제대로 놀기 ✨</p></div><div class="stamp"><span class="torii">⛩️</span><b>4 NIGHTS</b><small>5 DAYS · JAPAN</small></div></div></div></header>
 <div class="shell"><div class="summarybar"><div class="stat"><div class="k">여행 날짜</div><div class="v">12월 16일 → 20일</div></div><div class="stat"><div class="k">여행 멤버</div><div class="v">여행자 2명</div></div><div class="stat"><div class="k">확정 예약</div><div class="v">USJ · 숙소 · 교통</div></div><div class="stat"><div class="k">예약 결제합계</div><div class="v">1,954,300원 <small>2인</small></div></div></div></div>
+
+<div class="shell">
+<section class="trip-weather" aria-labelledby="weather-title">
+  <div class="weather-heading"><div><h2 id="weather-title">🌤️ 오사카 · 교토 날씨</h2><p>지금 현지 날씨와 여행 날짜별 예보를 한눈에</p></div><button type="button" class="weather-refresh" id="weather-refresh">↻ 새로고침</button></div>
+  <div class="weather-current" id="weather-current"><div class="weather-city"><strong>오사카 · 난바</strong><div class="weather-placeholder">날씨 불러오는 중…</div></div><div class="weather-city"><strong>교토 · 교토역</strong><div class="weather-placeholder">날씨 불러오는 중…</div></div></div>
+  <div class="weather-section-label">12.16 — 12.20 여행 예보 · 18일은 오후 교토 기준</div>
+  <div class="weather-forecast" id="weather-forecast"><div class="weather-placeholder">여행 날짜 예보 확인 중…</div></div>
+  <p class="weather-status" id="weather-status" role="status" aria-live="polite">현지 날씨를 확인하고 있어요.</p>
+  <div class="weather-foot"><span>일본 현지 시각 · 15분마다 자동 확인 · 현재 날씨는 기상모델 추정값</span><span>예보는 바뀔 수 있어요 · <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">날씨: Open-Meteo</a></span></div>
+</section>
+</div>
+
 <main class="shell main"><div class="alert"><strong>🔗 공유용 여행 페이지</strong>링크로 일정을 볼 수 있어. 각자 수정한 내용은 해당 기기에만 저장되며 다른 사람에게 자동 동기화되지 않습니다. 예약번호 등 개인 정보는 제외했습니다.</div>
 <nav class="tabs" role="tablist" aria-label="일정 페이지"><button class="tab active" onclick="setView('itinerary',this)">🗓️ 날짜별 일정</button><button class="tab" onclick="setView('bookings',this)">🎟️ 예약·비용</button><button class="tab" onclick="setView('checklist',this)">✅ 여행 준비</button><button class="tab" onclick="setView('guide',this)">📍 여행 메모</button><button class="tab" data-ledger-tab onclick="setView('ledger',this)">💴 공유 가계부</button></nav>
 <section class="section active" id="itinerary"><div class="sectionhead"><div><h2>우리 여행 시간표</h2><p>확정된 시간은 고정, 나머지는 유동적으로. 장소 이름을 누르면 지도가 열려.</p></div><span class="pill navy" id="counter">D-16</span></div><div class="daygrid" id="daygrid"></div><div class="layout"><div class="panel timelinepanel"><div id="daycontent"></div></div><aside class="side"><div class="panel sidebox"><h3>🧭 오늘의 이동 동선</h3><div class="route" id="routes"></div><p class="tiny">‘이전 장소에서 길찾기’로 경로를 열 수 있어요. 도보·환승·대기 시간은 예상치이며, 플랫폼에서 역 출구까지의 이동은 추가로 필요할 수 있어요. 버스는 번호와 함께 목적지 방향도 확인하세요.</p></div><div class="panel sidebox"><h3>💡 일정 조정 팁</h3><p id="daytip"></p></div><div class="panel sidebox"><h3>✏️ 날짜별 내 메모</h3><textarea id="daynote" class="note" placeholder="가고 싶은 맛집, 쇼핑 메모, 변경 사항을 적어보세요."></textarea><p class="tiny">이 기기에 자동 저장돼. 다른 기기로 옮기려면 '백업'을 사용해.</p></div></aside></div></section>
@@ -1088,6 +1107,106 @@ function importData(ev){const f=ev.target.files?.[0];if(!f)return;const reader=n
 function showToast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.add('show');clearTimeout(window.__toast);window.__toast=setTimeout(()=>t.classList.remove('show'),2100)}
 function init(){load();renderDays();renderDay();renderChecks();renderPayments();calculate();let today=new Date(),start=new Date('2026-12-16T00:00:00+09:00');let diff=Math.ceil((start-today)/86400000);document.getElementById('counter').textContent=diff>0?'D-'+diff:diff===0?'여행 시작!':'여행 추억 🇯🇵';document.getElementById('daynote').addEventListener('input',e=>{notes[currentDay]=e.target.value;save()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeEditor()})}
 init();
+</script>
+<script>
+
+(function(){
+'use strict';
+const CITIES=[{key:'osaka',name:'오사카',area:'난바',lat:34.6687,lon:135.5013},{key:'kyoto',name:'교토',area:'교토역',lat:34.9858,lon:135.7588}];
+const TRIP=[{date:'2026-12-16',day:'수',key:'osaka'},{date:'2026-12-17',day:'목',key:'osaka'},{date:'2026-12-18',day:'금',key:'kyoto'},{date:'2026-12-19',day:'토',key:'kyoto'},{date:'2026-12-20',day:'일',key:'kyoto'}];
+const TTL=15*60*1000,CACHE='osaka_kyoto_weather_v1';
+let entries={},busy=false;
+const node=id=>document.getElementById(id);
+const safe=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const number=(v,suffix='°')=>typeof v==='number'&&Number.isFinite(v)?Math.round(v)+suffix:'—';
+const japanDate=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+function condition(code,isDay=1){
+  if(typeof code!=='number'||!Number.isFinite(code))return ['🌡️','정보 없음'];
+  if(code===0)return [isDay?'☀️':'🌙','맑음'];
+  if(code===1)return [isDay?'🌤️':'🌙','대체로 맑음'];
+  if(code===2)return ['⛅','구름 조금'];
+  if(code===3)return ['☁️','흐림'];
+  if([45,48].includes(code))return ['🌫️','안개'];
+  if([51,53,55].includes(code))return ['🌦️','이슬비'];
+  if([56,57,66,67].includes(code))return ['🌧️','어는 비'];
+  if([61,63,65].includes(code))return ['🌧️','비'];
+  if([71,73,75,77,85,86].includes(code))return ['🌨️','눈'];
+  if([80,81,82].includes(code))return ['🌦️','소나기'];
+  if([95,96,97,99].includes(code))return ['⛈️','뇌우'];
+  return ['🌡️','날씨 정보'];
+}
+function timeLabel(value){
+  if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(value))return '시각 확인 불가';
+  return value.slice(5,10).replace('-','/')+' '+value.slice(11,16);
+}
+function valid(payload){return !!(payload&&!payload.error&&payload.timezone==='Asia/Tokyo'&&payload.current&&typeof payload.current.time==='string'&&payload.daily&&Array.isArray(payload.daily.time));}
+function daily(entry,date){
+  const d=entry&&entry.payload&&entry.payload.daily;
+  const i=d&&d.time.indexOf(date);
+  if(!d||i<0)return null;
+  return {code:d.weather_code?.[i],low:d.temperature_2m_min?.[i],high:d.temperature_2m_max?.[i],rain:d.precipitation_probability_max?.[i]};
+}
+function render(){
+  const now=Date.now(),today=japanDate();
+  node('weather-current').innerHTML=CITIES.map(city=>{
+    const entry=entries[city.key],c=entry&&entry.payload.current;
+    if(!c)return '<article class="weather-city"><div class="weather-city-top"><strong>'+safe(city.name)+' · '+safe(city.area)+'</strong><span class="weather-label">현재</span></div><div class="weather-placeholder">날씨를 불러오지 못했어요.</div></article>';
+    const w=condition(c.weather_code,c.is_day),day=daily(entry,today);
+    const stale=now-entry.fetchedAt>TTL;
+    return '<article class="weather-city"><div class="weather-city-top"><strong>'+safe(city.name)+' · '+safe(city.area)+'</strong><span class="weather-label">'+(stale?'이전 정보':'현재')+'</span></div><div class="weather-reading"><span class="weather-icon" aria-hidden="true">'+w[0]+'</span><span class="weather-temp">'+number(c.temperature_2m,'°C')+'</span><span class="weather-condition">'+safe(w[1])+'</span></div><div class="weather-meta"><span>체감 '+number(c.apparent_temperature)+'</span><span>바람 '+(typeof c.wind_speed_10m==='number'&&Number.isFinite(c.wind_speed_10m)?c.wind_speed_10m.toFixed(1)+'m/s':'—')+'</span>'+(day?'<span>오늘 <span class="weather-low">'+number(day.low)+'</span> / <span class="weather-high">'+number(day.high)+'</span></span>':'')+'</div><p class="weather-city-time">'+(stale?'이전 자료 · ':'')+safe(timeLabel(c.time))+' 기준</p></article>';
+  }).join('');
+  node('weather-forecast').innerHTML=TRIP.map(item=>{
+    const entry=entries[item.key],d=daily(entry,item.date),city=CITIES.find(c=>c.key===item.key);
+    const label=item.date.slice(5).replace('-','.')+' '+item.day;
+    const empty=item.date<today?'예보 기간이 지났어요':'아직 예보가 없어요';
+    const w=d?condition(d.code):null;
+    return '<article class="weather-day'+(item.date===today?' weather-selected':'')+'"><b>'+label+'</b><div class="weather-day-city">'+city.name+(item.date==='2026-12-18'?' · 오후':'')+'</div>'+(d?'<div class="weather-day-reading"><span class="weather-day-icon" aria-hidden="true">'+w[0]+'</span><span>'+safe(w[1])+'</span></div><div><b class="weather-low">'+number(d.low)+'</b> <span class="weather-label">/</span> <b class="weather-high">'+number(d.high)+'</b></div><div class="weather-day-rain">강수확률 '+number(d.rain,'%')+'</div>':'<div class="weather-day-rain">'+empty+'</div>')+'</article>';
+  }).join('');
+}
+function readCache(){try{const saved=JSON.parse(localStorage.getItem(CACHE)||'null');if(saved)for(const city of CITIES){const e=saved[city.key];if(e&&valid(e.payload)&&Number.isFinite(e.fetchedAt)&&e.fetchedAt<=Date.now()&&Date.now()-e.fetchedAt<24*60*60*1000)entries[city.key]=e;}}catch(e){}}
+function writeCache(){try{localStorage.setItem(CACHE,JSON.stringify(entries));}catch(e){}}
+async function fetchCity(city){
+  const url=new URL('https://api.open-meteo.com/v1/forecast');
+  url.search=new URLSearchParams({latitude:city.lat,longitude:city.lon,current:'temperature_2m,apparent_temperature,weather_code,is_day,wind_speed_10m',daily:'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max',timezone:'Asia/Tokyo',forecast_days:'16',temperature_unit:'celsius',wind_speed_unit:'ms'}).toString();
+  const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),15000);
+  try{const response=await fetch(url.toString(),{signal:abort.signal});if(!response.ok)throw Error('Weather unavailable');const payload=await response.json();if(!valid(payload))throw Error('Invalid weather data');return {payload,fetchedAt:Date.now()};}
+  finally{clearTimeout(timer);}
+}
+async function refresh(force=false){
+  if(busy)return;
+  busy=true;const button=node('weather-refresh'),status=node('weather-status');
+  button.disabled=true;button.textContent='확인 중…';
+  const targets=CITIES.filter(c=>force||!entries[c.key]||Date.now()-entries[c.key].fetchedAt>=TTL);
+  if(targets.length){status.textContent='최신 날씨를 확인하고 있어요.';status.dataset.error='false';}
+  try{
+    const results=await Promise.allSettled(targets.map(fetchCity));const failed=[];
+    results.forEach((result,i)=>{if(result.status==='fulfilled')entries[targets[i].key]=result.value;else failed.push(targets[i].name);});
+    writeCache();render();
+    const available=CITIES.filter(c=>entries[c.key]);
+    const old=available.filter(c=>Date.now()-entries[c.key].fetchedAt>TTL);
+    if(failed.length||old.length){
+      status.dataset.error='true';
+      status.textContent=(failed.length?failed:old.map(c=>c.name)).join('·')+' 최신 날씨 연결이 지연되고 있어요. '+(available.length?'표시된 기준 시각을 확인하고 다시 눌러 주세요.':'새로고침으로 다시 시도해 주세요.');
+    }else{
+      status.dataset.error='false';
+      const checkedAt=Math.min(...available.map(c=>entries[c.key].fetchedAt));
+      status.textContent='최근 확인 '+new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Tokyo',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(checkedAt))+' · 파란색 최저 / 갈색 최고';
+    }
+  }catch(e){render();status.dataset.error='true';status.textContent='날씨를 불러오지 못했어요. 잠시 후 새로고침해 주세요.';}
+  finally{busy=false;button.disabled=false;button.textContent='↻ 새로고침';}
+}
+function init(){
+  if(!node('weather-current'))return;
+  readCache();if(Object.keys(entries).length)render();
+  node('weather-refresh').addEventListener('click',()=>refresh(true));
+  refresh();
+  setInterval(()=>{if(!document.hidden)refresh();},TTL);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
+  window.addEventListener('online',()=>refresh(true));
+}
+init();
+})();
+
 </script>
 <script type="module" src="./ledger.js"></script>
 </body></html>
