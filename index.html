@@ -33,6 +33,10 @@
 @media print{.travel-shortcuts{display:none}.entry-tax-cards{grid-template-columns:1fr}.entry-tax-guide{break-inside:avoid}}
 
 .tax-steps{margin-top:16px;padding:16px 18px;border:1px solid var(--line);border-radius:12px}.tax-steps h4{margin:0 0 10px;font-size:16px}.tax-steps ol{margin:0;padding-left:22px}.tax-steps li{padding:4px 0;line-height:1.85}.tax-steps p{margin:12px 0 0;line-height:1.8;color:var(--muted)}
+
+.transport-fare{margin:10px 0;padding:12px 14px;border:1px solid #d6e4e9;border-radius:12px;background:#f6fafc}.fare-title{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800;color:#285970;font-size:12px;margin-bottom:7px}.fare-title small{font-size:10px;color:var(--muted);font-weight:500}.fare-option{padding:8px 0;border-top:1px solid #e1eaee}.fare-option-line{display:flex;align-items:baseline;gap:6px 12px;flex-wrap:wrap;font-size:12px;line-height:1.7}.fare-option-line>b{min-width:110px;color:#315365}.fare-option-line>span{font-weight:700}.fare-split{font-weight:500;color:#5c7382}.fare-option p{font-size:11px;line-height:1.7;color:#637a89;margin:4px 0 0}.taxi-estimate .fare-option-line>b{color:#9a6a34}.fare-source-list{font-size:10px;color:#6d818b;line-height:1.8;border-top:1px solid #e1eaee;padding-top:5px}.fare-source-list summary{cursor:pointer}.fare-source-list a{display:inline-block;margin-right:12px;text-decoration:underline;text-underline-offset:2px}.walking-fare{font-size:11px;color:#647c78;line-height:1.6;margin:6px 0}.transport-budget{margin-top:22px;padding:18px 20px}.transport-budget>summary{display:flex;align-items:center;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;cursor:pointer;font-size:14px;font-weight:800}.transport-budget>summary>b{font-size:13px;color:var(--green)}.transport-budget>summary>span:before{content:'▸ ';color:var(--ochre)}.transport-budget[open]>summary>span:before{content:'▾ '}.transport-budget-body p{line-height:1.8}.fare-table-wrap{overflow-x:auto}.fare-table-wrap table{border-collapse:collapse;width:100%;font-size:12px;line-height:1.7}.fare-table-wrap th,.fare-table-wrap td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.fare-table-wrap th:first-child,.fare-table-wrap td:first-child,.fare-table-wrap td:nth-last-child(-n+2){white-space:nowrap}.fare-table-wrap thead{background:#f2f7f5}.fare-table-wrap .fare-total{font-weight:800;background:#f2f7f5}
+@media(max-width:600px){.transport-fare{padding:10px}.fare-option-line{gap:2px 8px}.fare-option-line>b{min-width:0;width:100%}.transport-budget{padding:15px}.fare-table-wrap th,.fare-table-wrap td{padding:8px 6px;font-size:11px}}
+
 </style>
 <link rel="stylesheet" href="./ledger.css">
 </head>
@@ -61,7 +65,15 @@
 <main class="shell main"><div class="alert"><strong>🔗 공유용 여행 페이지</strong>링크로 일정을 볼 수 있어. 각자 수정한 내용은 해당 기기에만 저장되며 다른 사람에게 자동 동기화되지 않습니다. 예약번호 등 개인 정보는 제외했습니다.</div>
 <nav class="tabs" role="tablist" aria-label="일정 페이지"><button type="button" class="tab active" role="tab" id="tab-itinerary" aria-controls="itinerary" aria-selected="true" onclick="setView('itinerary',this)">🗓️ 날짜별 일정</button><button type="button" class="tab" role="tab" id="tab-bookings" aria-controls="bookings" aria-selected="false" onclick="setView('bookings',this)">🎟️ 예약·비용</button><button type="button" class="tab" role="tab" id="tab-checklist" aria-controls="checklist" aria-selected="false" onclick="setView('checklist',this)">✅ 여행 준비</button><button type="button" class="tab" role="tab" id="tab-guide" aria-controls="guide" aria-selected="false" onclick="setView('guide',this)">📍 여행 메모</button><button type="button" class="tab" data-ledger-tab role="tab" id="tab-ledger" aria-controls="ledger" aria-selected="false" onclick="setView('ledger',this)">💴 공유 가계부</button></nav>
 <section class="section active" id="itinerary"><div class="sectionhead"><div><h2>우리 여행 시간표</h2><p>확정된 시간은 고정, 나머지는 유동적으로. 장소 이름을 누르면 지도가 열려.</p></div><span class="pill navy" id="counter">D-16</span></div><div class="daygrid" id="daygrid"></div><div class="layout"><div class="panel timelinepanel"><div id="daycontent"></div></div><aside class="side"><div class="panel sidebox"><h3>🧭 오늘의 이동 동선</h3><div class="route" id="routes"></div><p class="tiny">‘이전 장소에서 길찾기’로 경로를 열 수 있어요. 도보·환승·대기 시간은 예상치이며, 플랫폼에서 역 출구까지의 이동은 추가로 필요할 수 있어요. 버스는 번호와 함께 목적지 방향도 확인하세요.</p></div><div class="panel sidebox"><h3>💡 일정 조정 팁</h3><p id="daytip"></p></div><div class="panel sidebox"><h3>✏️ 날짜별 내 메모</h3><textarea id="daynote" class="note" placeholder="가고 싶은 맛집, 쇼핑 메모, 변경 사항을 적어보세요."></textarea><p class="tiny">이 기기에 자동 저장돼. 다른 기기로 옮기려면 '백업'을 사용해.</p></div></aside></div></section>
-<section class="section" id="bookings"><div class="sectionhead"><div><h2>예약 & 여행 경비</h2><p>이미 결제한 금액과 현지에서 지출할 금액을 구분했어.</p></div><span class="pill ok">결제 내역 기준</span></div><div class="money"><div class="smallcard"><div class="topline">지금까지 예약 결제 · 2인</div><div class="big">₩1,954,300</div><div class="round">1인당 ₩977,150</div></div><div class="smallcard"><div class="topline">현지 추가 비용</div><div class="big">별도</div><div class="round">현지 추가 지출은 여행 중 기록</div></div></div><div class="layout"><div class="panel moneytbl"><h3>🧾 결제 항목</h3><div id="payments"></div><p class="tiny">항공, 호텔, USJ, 유심, 공항 교통 및 주차까지 포함. 현지 식비·쇼핑·시내 교통비는 미포함.</p></div><div class="side"><div class="panel sidebox"><h3>💰 현지 지출 간단 계산</h3><div class="moneytbl" style="padding:0"><label>100엔당 원화 환산 <input id="fx" type="number" min="1" step="0.01" value="950" onchange="calculate()" /></label><label>현지 예산 총액 (엔) <input id="yenBudget" type="number" min="0" value="100000" onchange="calculate()" /></label><div class="focusbox"><div class="tiny">현지 예산 원화 환산</div><b id="converted">₩950,000</b><div class="tiny">실제 환율·카드 수수료는 달라질 수 있어.</div><div class="tiny" id="ledger-budget-status"></div></div></div></div><div class="panel sidebox"><h3>🔖 중요한 예약 시간</h3><p><b>야마토 운수 구로몬시장 영업소 수령</b><br>12/16 19:00 영업 종료 · 코드 060304 · 도착 알림 확인</p><p><b>USJ</b><br>12/17 호텔 08:15 출발 추천 (늦어도 09:00)<br>닌텐도 월드 13:50~14:50</p></div></div></div></section>
+<section class="section" id="bookings"><div class="sectionhead"><div><h2>예약 & 여행 경비</h2><p>이미 결제한 금액과 현지에서 지출할 금액을 구분했어.</p></div><span class="pill ok">결제 내역 기준</span></div><div class="money"><div class="smallcard"><div class="topline">지금까지 예약 결제 · 2인</div><div class="big">₩1,954,300</div><div class="round">1인당 ₩977,150</div></div><div class="smallcard"><div class="topline">현지 추가 비용</div><div class="big">별도</div><div class="round">현지 추가 지출은 여행 중 기록</div></div></div><div class="layout"><div class="panel moneytbl"><h3>🧾 결제 항목</h3><div id="payments"></div><p class="tiny">항공, 호텔, USJ, 유심, 공항 교통 및 주차까지 포함. 현지 식비·쇼핑·시내 교통비는 미포함.</p></div><div class="side"><div class="panel sidebox"><h3>💰 현지 지출 간단 계산</h3><div class="moneytbl" style="padding:0"><label>100엔당 원화 환산 <input id="fx" type="number" min="1" step="0.01" value="950" onchange="calculate()" /></label><label>현지 예산 총액 (엔) <input id="yenBudget" type="number" min="0" value="100000" onchange="calculate()" /></label><div class="focusbox"><div class="tiny">현지 예산 원화 환산</div><b id="converted">₩950,000</b><div class="tiny">실제 환율·카드 수수료는 달라질 수 있어.</div><div class="tiny" id="ledger-budget-status"></div></div></div></div><div class="panel sidebox"><h3>🔖 중요한 예약 시간</h3><p><b>야마토 운수 구로몬시장 영업소 수령</b><br>12/16 19:00 영업 종료 · 코드 060304 · 도착 알림 확인</p><p><b>USJ</b><br>12/17 호텔 08:15 출발 추천 (늦어도 09:00)<br>닌텐도 월드 13:50~14:50</p></div></div></div><details class="panel transport-budget" id="transport-budget"><summary><span>💴 추가 교통비 예상 · 라피트·하루카 제외</span><b>대중교통 기준 2인 ¥8,820</b></summary><div class="transport-budget-body"><p>기본 일정의 이동 구간을 모두 대중교통으로 이용하는 비교 예산이야. 1인 성인 편도 운임을 합산했고, 도보는 ¥0. 택시 선택 여부에 따라 달라져.</p><div class="fare-table-wrap"><table><thead><tr><th>날짜</th><th>계산 경로</th><th>1인</th><th>2인</th></tr></thead><tbody>
+<tr><td>12/16</td><td>신사이바시→우메다 + 우메다→난바</td><td>¥480</td><td>¥960</td></tr>
+<tr><td>12/17</td><td>난바↔USJ · 한신+JR 왕복</td><td>¥800</td><td>¥1,600</td></tr>
+<tr><td>12/18</td><td>난바→교토 + 청수사 일반 버스 + 산조→교토역 지하철</td><td>¥1,310</td><td>¥2,620</td></tr>
+<tr><td>12/19</td><td>교토→기타오지 지하철+금각사 버스 + 금각사→아라시야마 버스+란덴 + JR 교토 복귀</td><td>¥1,210</td><td>¥2,420</td></tr>
+<tr><td>12/20</td><td>JR 이나리 + 게이한 기온시조 + 시조→교토 지하철</td><td>¥610</td><td>¥1,220</td></tr>
+<tr class="fare-total"><th colspan="2">합계</th><td>¥4,410</td><td>¥8,820</td></tr></tbody></table></div>
+<p><b>19일 교토역→금각사와 금각사→아라시야마 두 구간만 택시로 바꾸면, 여행 전체 추가 교통비는 2인 약 ¥13,380~16,380.</b> 다른 구간은 위 대중교통 기준을 유지한 계산이야.</p>
+<p class="tiny">택시는 1대에 두 사람이 함께 타는 총액이며, 인당 금액은 반반 나눌 때의 참고값이야. 표시 범위는 계획용 예상액이고 정체·경로·회사·호출료·시간지정료 등에 따라 더 나올 수 있어. 22:00~05:00 MK 심야 할증 20%는 위 낮 시간 예산에 포함하지 않았어. 국내 자가용 유류·통행료, 추가 이동, 관광 입장료, 식비, IC카드 보증금, 패스·포인트 할인도 별도. 라피트·하루카는 기존 선결제 항목이므로 다시 더하지 않았어. 18일 산조 생략 후 시조→교토 지하철을 타면 1인 ¥40 감소, 19일 금각사 직행 버스를 고르면 1인 ¥260 감소. 자세한 대안·출처는 날짜별 이동 항목에서 확인해.</p></div></details></section>
 <section class="section" id="ledger">
   <div class="sectionhead"><div><h2>현지 지출 가계부</h2><p>일본에서 결제한 엔화 지출을 둘이 함께 기록해.</p></div></div>
   <div class="panel ledger-box">
@@ -957,6 +969,393 @@ function directionsUrl(a,b,mode){return 'https://www.google.com/maps/dir/?api=1&
 function directionsMode(e){return /^(🚄|🚇|🚆|🚕|🚋)/u.test(e.n)||['신사이바시 호카로 이동','청수사 이동','니시키시장으로 이동','교토역 복귀 · 캐리어 수령'].includes(e.n)?'transit':'walking';}
 const payments=[['왕복 항공권',784550,'동행자 A'],['USJ 입장권+익스프레스 5',547258,'동행자 B'],['베셀 인 난바 (2박)',229175,'동행자 B'],['교토타워 호텔 아넥스 (2박)',205502,'동행자 A'],['유심',18498,'동행자 B'],['난카이 라피트',25327,'동행자 B'],['JR 하루카',45190,'동행자 B'],['미니 주차',98800,'동행자 B']];
 
+const transportFareGuides={
+  "12.16": {
+    "🚇 신사이바시 → 우메다 스카이빌딩 이동": {
+      "options": [
+        {
+          "mode": "미도스지선",
+          "perPerson": 240,
+          "note": "신사이바시 → 우메다 편도. 역↔쇼핑·전망대 구간은 도보.",
+          "sources": [
+            {
+              "label": "오사카 메트로 공식 운임",
+              "url": "https://subway.osakametro.co.jp/guide/fare/fare/price.php"
+            }
+          ]
+        }
+      ]
+    },
+    "🚇 우메다 → 난바 복귀": {
+      "options": [
+        {
+          "mode": "미도스지선",
+          "perPerson": 240,
+          "note": "우메다 → 난바 편도. 호텔까지 도보.",
+          "sources": [
+            {
+              "label": "오사카 메트로 공식 운임",
+              "url": "https://subway.osakametro.co.jp/guide/fare/fare/price.php"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "12.17": {
+    "🚇 베셀 인 난바 출발": {
+      "options": [
+        {
+          "mode": "한신 + JR",
+          "perPerson": 400,
+          "note": "오사카난바 → 니시쿠조 ¥220 + 니시쿠조 → 유니버설시티 ¥180. 편도 합계이며 입장권·익스프레스에 포함되지 않는 별도 교통비.",
+          "sources": [
+            {
+              "label": "한신 공식 운임",
+              "url": "https://www.hanshin.co.jp/global/en/timetable_gare/"
+            },
+            {
+              "label": "JR서일본 운임표",
+              "url": "https://www.westjr.co.jp/press/article/items/240515_00_press_keihanshin_unchin.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    "🚇 난바 숙소 복귀": {
+      "options": [
+        {
+          "mode": "JR + 한신",
+          "perPerson": 400,
+          "note": "유니버설시티 → 니시쿠조 ¥180 + 니시쿠조 → 오사카난바 ¥220. 왕복 합계는 1인 ¥800 / 2인 ¥1,600.",
+          "sources": [
+            {
+              "label": "JR서일본 운임표",
+              "url": "https://www.westjr.co.jp/press/article/items/240515_00_press_keihanshin_unchin.pdf"
+            },
+            {
+              "label": "한신 공식 운임",
+              "url": "https://www.hanshin.co.jp/global/en/timetable_gare/"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "12.18": {
+    "🚆 난바 → 교토역": {
+      "options": [
+        {
+          "mode": "지하철 + JR 신쾌속",
+          "perPerson": 820,
+          "note": "난바 → 우메다 ¥240 + JR 오사카 → 교토 ¥580. 신쾌속 보통칸 기준, 별도 특급·지정석 요금 없음.",
+          "sources": [
+            {
+              "label": "오사카 메트로 공식 운임",
+              "url": "https://subway.osakametro.co.jp/guide/fare/fare/price.php"
+            },
+            {
+              "label": "JR 오사카·교토 운임",
+              "url": "https://www.westjr.co.jp/company/ir/library/fact/pdf/2025/fact2025.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    "청수사 이동": {
+      "options": [
+        {
+          "mode": "일반 시버스",
+          "perPerson": 230,
+          "note": "교토역 앞 → 206번 등 → 고조자카·기요미즈미치 하차 후 도보. 관광특급버스(¥500)와 구분.",
+          "sources": [
+            {
+              "label": "교토 시버스 공식 운임",
+              "url": "https://www2.city.kyoto.lg.jp/kotsu/webguide/ja/fare/fare_bus.html"
+            }
+          ]
+        },
+        {
+          "mode": "택시 예상",
+          "perVehicle": [
+            1500,
+            2500
+          ],
+          "note": "호텔·교토역 주변 → 청수사 접근 가능한 하차 지점의 계획용 범위. MK 교토역 출발 예시 ¥1,350 참고. 하차 후 오르막 도보가 남을 수 있음.",
+          "sources": [
+            {
+              "label": "MK 공식 구간별 예시",
+              "url": "https://www.mk-group.co.jp/kyoto/taxi/faq"
+            },
+            {
+              "label": "MK 공식 미터·추가요금",
+              "url": "https://www.mk-group.co.jp/kyoto/taxi/"
+            }
+          ]
+        }
+      ]
+    },
+    "🚆 교토역 북쪽 · 호텔 방면 복귀": {
+      "options": [
+        {
+          "mode": "지하철 · 산조 방문 후",
+          "perPerson": 260,
+          "note": "교토시야쿠쇼마에 → 가라스마오이케 환승 → 교토. 아래 날짜별 대중교통 합계는 이 경로로 계산.",
+          "sources": [
+            {
+              "label": "교토 지하철 공식 운임",
+              "url": "https://www2.city.kyoto.lg.jp/kotsu/webguide/ja/fare/fare_tika.html"
+            }
+          ]
+        },
+        {
+          "mode": "지하철 · 빈티지샵 생략 시",
+          "perPerson": 220,
+          "note": "폰토초 남쪽에서 시조역까지 걸어간 뒤 시조 → 교토.",
+          "sources": [
+            {
+              "label": "교토 지하철 공식 운임",
+              "url": "https://www2.city.kyoto.lg.jp/kotsu/webguide/ja/fare/fare_tika.html"
+            }
+          ]
+        },
+        {
+          "mode": "일반 시버스",
+          "perPerson": 230,
+          "note": "가까운 정류장의 교토역행 일반 시버스 1회. 환승하면 승차 횟수만큼 추가.",
+          "sources": [
+            {
+              "label": "교토 시버스 공식 운임",
+              "url": "https://www2.city.kyoto.lg.jp/kotsu/webguide/ja/fare/fare_bus.html"
+            }
+          ]
+        },
+        {
+          "mode": "택시 예상",
+          "perVehicle": [
+            1500,
+            2500
+          ],
+          "note": "폰토초·산조 → 교토역 북쪽 호텔의 계획용 범위. 정확한 승하차 지점·정체에 따라 변동.22시 이전 기준.",
+          "sources": [
+            {
+              "label": "MK 공식 구간별 예시",
+              "url": "https://www.mk-group.co.jp/kyoto/taxi/faq"
+            },
+            {
+              "label": "MK 공식 미터·추가요금",
+              "url": "https://www.mk-group.co.jp/kyoto/taxi/"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "12.19": {
+    "🚕 교토역 주변 → 금각사": {
+      "options": [
+        {
+          "mode": "지하철 + 시버스",
+          "perPerson": 490,
+          "note": "교토 → 기타오지 ¥260 + 기타오지 → 금각사도 일반 시버스 ¥230. 현재 교통 안내의 환승 경로.",
+          "sources": [
+            {
+              "label": "교토 지하철 공식 운임",
+              "url": "https://www2.city.kyoto.lg.jp/kotsu/webguide/ja/fare/fare_tika.html"
+            },
+            {
+              "label": "교토 시버스 공식 운임",
+              "url": "https://www2.city.kyoto.lg.jp/kotsu/webguide/ja/fare/fare_bus.html"
+            }
+          ]
+        },
+        {
+          "mode": "일반 시버스 직행",
+          "perPerson": 230,
+          "note": "교토역 앞 → 205번 금각사 방면 → 금각사도. 환승은 없지만 도로 정체에 영향을 받음.",
+          "sources": [
+            {
+              "label": "교토 시버스 공식 운임",
+              "url": "https://www2.city.kyoto.lg.jp/kotsu/webguide/ja/fare/fare_bus.html"
+            }
+          ]
+        },
+        {
+          "mode": "택시 예상",
+          "perVehicle": [
+            3500,
+            5000
+          ],
+          "note": "호텔·교토역 주변 → 금각사 계획용 범위. MK 공식 교토역 출발 예시 ¥3,350을 참고해 여유 예산으로 잡음.",
+          "sources": [
+            {
+              "label": "MK 공식 구간별 예시",
+              "url": "https://www.mk-group.co.jp/kyoto/taxi/faq"
+            },
+            {
+              "label": "MK 공식 미터·추가요금",
+              "url": "https://www.mk-group.co.jp/kyoto/taxi/"
+            }
+          ]
+        }
+      ]
+    },
+    "🚋 금각사 → 아라시야마 이동": {
+      "options": [
+        {
+          "mode": "시버스 + 란덴",
+          "perPerson": 480,
+          "note": "금각사도 → 기타노하쿠바이초 시버스 ¥230 + 란덴 기타노하쿠바이초 → 가타비라노쓰지 환승 → 아라시야마 ¥250. 란덴 내부 환승은 추가 요금 없음.",
+          "sources": [
+            {
+              "label": "교토 시버스 공식 운임",
+              "url": "https://www2.city.kyoto.lg.jp/kotsu/webguide/ja/fare/fare_bus.html"
+            },
+            {
+              "label": "란덴 공식 운임",
+              "url": "https://www.keifuku.co.jp/cms/randen_ticket/"
+            }
+          ]
+        },
+        {
+          "mode": "도보 + 란덴",
+          "perPerson": 250,
+          "note": "금각사 → 기타노하쿠바이초역까지 약20~30분 도보 후 란덴. 걷는 양이 늘어나는 대안.",
+          "sources": [
+            {
+              "label": "란덴 공식 운임",
+              "url": "https://www.keifuku.co.jp/cms/randen_ticket/"
+            }
+          ]
+        },
+        {
+          "mode": "택시 예상",
+          "perVehicle": [
+            3000,
+            4500
+          ],
+          "note": "금각사 → 아라시야마의 계획용 추산. 도로 약7~10km를 가정하고 MK 미터 운임을 참고한 범위이며 확정 견적이 아님.",
+          "sources": [
+            {
+              "label": "MK 공식 미터·추가요금",
+              "url": "https://www.mk-group.co.jp/kyoto/taxi/"
+            }
+          ]
+        }
+      ]
+    },
+    "🚆 아라시야마 → 교토역": {
+      "options": [
+        {
+          "mode": "JR 사가노선",
+          "perPerson": 240,
+          "note": "JR 사가아라시야마 → 교토 편도. 도게츠교·상점가 → JR역은 도보.",
+          "sources": [
+            {
+              "label": "JR서일본 운임표",
+              "url": "https://www.westjr.co.jp/press/article/items/240515_00_press_keihanshin_unchin.pdf"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "12.20": {
+    "🚆 교토역 → 이나리역": {
+      "options": [
+        {
+          "mode": "JR 나라선",
+          "perPerson": 150,
+          "note": "교토 → 이나리 편도. 이나리역에 정차하는 보통열차 이용.",
+          "sources": [
+            {
+              "label": "JR서일본 운임표",
+              "url": "https://www.westjr.co.jp/press/article/items/240515_00_press_keihanshin_unchin.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    "니시키시장으로 이동": {
+      "options": [
+        {
+          "mode": "게이한 전철",
+          "perPerson": 240,
+          "note": "후시미이나리 → 기온시조 편도. 신사↔게이한역, 기온시조↔니시키시장은 도보.",
+          "sources": [
+            {
+              "label": "게이한 공식 운임표",
+              "url": "https://www.keihan.co.jp/traffic/station/assets/pdf/fare/162.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    "교토역 복귀 · 캐리어 수령": {
+      "options": [
+        {
+          "mode": "지하철 가라스마선",
+          "perPerson": 220,
+          "note": "가와라마치·데라마치 → 시조역까지 도보 후 시조 → 교토.",
+          "sources": [
+            {
+              "label": "교토 지하철 공식 운임",
+              "url": "https://www2.city.kyoto.lg.jp/kotsu/webguide/ja/fare/fare_tika.html"
+            }
+          ]
+        },
+        {
+          "mode": "일반 시버스",
+          "perPerson": 230,
+          "note": "시조가와라마치 등 가까운 정류장 → 교토역행 일반 시버스 1회.",
+          "sources": [
+            {
+              "label": "교토 시버스 공식 운임",
+              "url": "https://www2.city.kyoto.lg.jp/kotsu/webguide/ja/fare/fare_bus.html"
+            }
+          ]
+        },
+        {
+          "mode": "택시 예상",
+          "perVehicle": [
+            1500,
+            2500
+          ],
+          "note": "가와라마치·데라마치 → 교토타워 호텔 아넥스 계획용 범위. 짐 수령·하루카 승차 여유에 맞춰 선택.",
+          "sources": [
+            {
+              "label": "MK 공식 구간별 예시",
+              "url": "https://www.mk-group.co.jp/kyoto/taxi/faq"
+            },
+            {
+              "label": "MK 공식 미터·추가요금",
+              "url": "https://www.mk-group.co.jp/kyoto/taxi/"
+            }
+          ]
+        }
+      ]
+    }
+  }
+};
+const walkingFareEvents={"12.16":["🏨 베셀 인 난바 체크인","🚶 야마토 운수 구로몬시장 영업소 방문 · 이동","🚶 베셀 인 난바 복귀 · 택배 보관","🚶 호텔 → 홋쿄쿠세이 신사이바시 본점","👟 호카 신사이바시 이동","🛍️ 신사이바시 PARCO / 다이마루 (택1)","🚶 공중정원 → HEP FIVE 이동","🌉 도톤보리·글리코상·에비스다리·야식"],"12.17":["유니버설시티역 · USJ 입구 도착","🚶 미니언 → 할리우드·입구 쪽 복귀","🦀 이소마루수산 난바미도스지점 · 늦은 저녁"],"12.18":["짐 맡기고 난바 야사카 신사 이동","🚶 카니도라쿠 도톤보리 본점으로 이동","호텔로 복귀 · 캐리어 찾기","🏨 교토타워 호텔 아넥스 짐 맡기기","산넨자카 · 니넨자카","📸 야사카의 탑","야사카 신사","기온 · 하나미코지","🍜 폰토초 저녁 · 가모가와","👜 SAMALANCA VINTAGE 교토 산조 (선택)","💄 마츠모토키요시 교토타워산도","🛍️ 돈키호테 교토 가라스마시치조"],"12.19":["🍁 천룡사 정원","🎋 아라시야마 대나무숲","아라시야마 거리 · 도게츠교","🛍️ 교토역 포르타·이세탄 쇼핑","🛍️ 다이소 · 스탠다드 프로덕츠 털기","교토 저녁 · 자유시간"],"12.20":["⛩️ 후시미이나리 신사 · 센본도리이","🍡 니시키시장 먹거리","👗 Little Trip to Heaven Kyoto 빈티지샵","👜 KINDAL 교토 빈티지·중고 브랜드","🛍️ 가와라마치·데라마치 자유 쇼핑","JR 교토역 · 하루카 탑승 준비"]};
+function renderTransportFare(day,event){
+ const entry=transportFareGuides[day]?.[event.n],number=n=>n.toLocaleString('ko-KR');
+ if(entry){
+  const links=new Map();
+  const rows=entry.options.map(option=>{
+   for(const source of option.sources||[])links.set(source.url,source.label);
+   const price=option.perVehicle
+    ? '1대·2인 합계 약 ¥'+number(option.perVehicle[0])+'~'+number(option.perVehicle[1])+' <span class="fare-split">(1인 분담 약 ¥'+number(option.perVehicle[0]/2)+'~'+number(option.perVehicle[1]/2)+')</span>'
+    : '1인 ¥'+number(option.perPerson)+' <span class="fare-split">/ 2인 ¥'+number(option.perPerson*2)+'</span>';
+   return '<div class="fare-option'+(option.perVehicle?' taxi-estimate':'')+'"><div class="fare-option-line"><b>'+esc(option.mode)+'</b><span>'+price+'</span></div><p>'+esc(option.note)+'</p></div>';
+  }).join('');
+  return '<div class="transport-fare"><div class="fare-title">💴 이동수단별 교통비 <small>성인·편도 기준</small></div>'+rows+'<details class="fare-source-list"><summary>운임 근거 · 2026.12.11 확인</summary>'+[...links].map(([url,label])=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>').join('')+'</details></div>';
+ }
+ if(walkingFareEvents[day]?.includes(event.n))return '<div class="walking-fare">🚶 해당 장소까지 도보 · 교통비 1인 ¥0 / 2인 ¥0</div>';
+ if(event.n.includes('에어포트 서비스')&&(/센터 방문|차량 찾기/.test(event.n)))return '<div class="walking-fare">🚗 국내 자가용 유류비·통행료는 경로 미확정으로 미산정 · 예약 주차비는 기존 선결제 내역 참고</div>';
+ return '';
+}
+
 const scheduleCosts = {
   '12.16': [
     [/한국 출발|서울 출발/, {paid:[0,4,7]}],
@@ -985,10 +1384,7 @@ function renderScheduleCost(day,event) {
   const cost = scheduleCosts[day]?.find(([pattern]) => pattern.test(event.n))?.[1];
   if (!cost) return '';
   const number = amount => amount.toLocaleString('ko-KR');
-  if (cost.fare) {
-    return '<div class="details schedule-cost"><b>전철 편도</b> · 1인 ¥' + number(cost.fare)
-      + ' / 2인 ¥' + number(cost.fare * 2) + ' · ' + esc(cost.note) + '</div>';
-  }
+  if (cost.fare) return ''; // 이동 요금은 renderTransportFare에서 이동수단별로 표시
   if (cost.paid) {
     return cost.paid.map(index => {
       const [name, amount] = payments[index];
@@ -1258,7 +1654,7 @@ function renderUsjLimitedGuide(day){
   return '<details class="limited-guide"><summary>🎟️ 한정 체험·운영기간·대체 후보 보기</summary><p class="tiny">2026/12/7 공식 안내 확인 · 예약 5개 우선, 바이오하자드는 정리권 기준, 사다코는 식사 후 대기시간을 보고 추가. 키노피오 카페는 당일 매장 접수이며 식사를 보장하지 않아. 다른 한정 체험은 기본 시간표에서 제외한 대체 후보야. 길거리 좀비·좀비 댄스는 11/8 종료, 현재는 크리스마스 시즌!</p><div class="limited-grid">'+usjLimitedExperiences.map(x=>'<article class="limited-card"><b>'+esc(x.name)+'</b><span class="pill">'+esc(x.kind)+'</span><p class="limited-date">'+esc(x.end)+'</p><p>'+esc(x.info)+'</p><a class="maplink" href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">↗ 공식 안내</a>'+(x.url2?' · <a class="maplink" href="'+esc(x.url2)+'" target="_blank" rel="noopener noreferrer">↗ 프리렌 라이드 안내</a>':'')+'</article>').join('')+'</div></details>';
 }
 
-function renderDay(){let d=data[currentDay];const entry=d.events.map((e,i)=>{const access=accessNote(d,e);const prev=d.events.slice(0,i).reverse().find(x=>x.p && x.p!==e.p);let typ=e.type==='confirmed'?'confirmed':e.type==='important'?'important':'';let badge=e.type==='confirmed'?'<span class="tag booked">예약 확정</span>':e.type==='important'?'<span class="tag must">우선</span>':e.type==='optional'?'<span class="tag flex">선택</span>':'';return `<div class="event ${typ}"><div class="time">${esc(e.t)}</div><div class="dot"></div><div class="entry"><div class="entrytop"><h4>${esc(e.n)}</h4><button class="mini" onclick="openEditor(${i})">수정</button></div><div class="details">${esc(e.d||'')}</div>${access?`<div class="transit-help"><b>🧭 이동·교통편</b><span>${esc(access)}</span></div>`:''}${renderScheduleCost(d.date,e)}<div class="subrow">${badge}${e.p?`<a class="maplink" href="${mapUrl(e.p)}" target="_blank" rel="noopener">↗ 지도 보기</a>`:''}${e.p&&prev?`<a class="maplink" href="${directionsUrl(prev.p,e.p,directionsMode(e))}" target="_blank" rel="noopener">↗ 이전 장소에서 길찾기</a>`:''}</div></div></div>`}).join('');document.getElementById('daycontent').innerHTML=`<div class="dayheading"><div><div class="kicker">DAY 0${currentDay+1} · DECEMBER ${16+currentDay}, 2026</div><h3>${esc(d.title)}</h3><div class="desc">${esc(d.desc)}</div></div><button class="btn s" onclick="openEditor(-1)">＋ 일정 추가</button></div>${currentDay===0?`<div class="alert"><strong>📦 16일 야마토 구로몬시장 영업소 수령이 최우선!</strong>야마토 19:00 수령 마감 → 호텔 보관 → 18시대 홋쿄쿠세이 오므라이스 → 호카 20:00 마감 → 우메다 야경 순서. PARCO·다이마루는 호카 대신 선택해. 식당 대기 시 쇼핑·마켓 체류를 조정하고, 배송 도착도 먼저 확인!</div>`:''}${currentDay===2?`<div class="alert"><strong>🧳 체크아웃은 오전 10시!</strong>10시 체크아웃 후 난바 야사카 신사 → 11시 카니도라쿠 본점 점심 목표(예약 미완료) → 짐 찾고 교토로 이동해. 신사이바시 쇼핑은 첫날로 이동.</div>`:''}${currentDay===4?`<div class="alert"><strong>🛍️ 일본 면세품이 있으면, 간사이공항에서 짐 부치기 전에 세관 확인!</strong>여권·면세품을 챙겨 Visit Japan Web(공항 전용 Wi-Fi) 또는 환급 키오스크로 확인한 뒤 수하물을 맡겨. <a href="https://www.vjw.digital.go.jp/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">비짓재팬 열기 ↗</a> · <a href="https://www.customs.go.jp/kaigairyoko/taxrefund/refund_korea.pdf" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">한국어 절차 안내 ↗</a></div>`:''}${renderUsjLimitedGuide(d)}<div class="timeline">${entry}</div>`;document.getElementById('routes').innerHTML=d.route.map((r,i)=>`<span><b style="color:#b18b60;margin-right:5px">${String(i+1).padStart(2,'0')}</b> ${esc(r)}</span>`).join('');document.getElementById('daytip').textContent=d.tip;document.getElementById('daynote').value=notes[currentDay]||''}
+function renderDay(){let d=data[currentDay];const entry=d.events.map((e,i)=>{const access=accessNote(d,e);const prev=d.events.slice(0,i).reverse().find(x=>x.p && x.p!==e.p);let typ=e.type==='confirmed'?'confirmed':e.type==='important'?'important':'';let badge=e.type==='confirmed'?'<span class="tag booked">예약 확정</span>':e.type==='important'?'<span class="tag must">우선</span>':e.type==='optional'?'<span class="tag flex">선택</span>':'';return `<div class="event ${typ}"><div class="time">${esc(e.t)}</div><div class="dot"></div><div class="entry"><div class="entrytop"><h4>${esc(e.n)}</h4><button class="mini" onclick="openEditor(${i})">수정</button></div><div class="details">${esc(e.d||'')}</div>${access?`<div class="transit-help"><b>🧭 이동·교통편</b><span>${esc(access)}</span></div>`:''}${renderTransportFare(d.date,e)}${renderScheduleCost(d.date,e)}<div class="subrow">${badge}${e.p?`<a class="maplink" href="${mapUrl(e.p)}" target="_blank" rel="noopener">↗ 지도 보기</a>`:''}${e.p&&prev?`<a class="maplink" href="${directionsUrl(prev.p,e.p,directionsMode(e))}" target="_blank" rel="noopener">↗ 이전 장소에서 길찾기</a>`:''}</div></div></div>`}).join('');document.getElementById('daycontent').innerHTML=`<div class="dayheading"><div><div class="kicker">DAY 0${currentDay+1} · DECEMBER ${16+currentDay}, 2026</div><h3>${esc(d.title)}</h3><div class="desc">${esc(d.desc)}</div></div><button class="btn s" onclick="openEditor(-1)">＋ 일정 추가</button></div>${currentDay===0?`<div class="alert"><strong>📦 16일 야마토 구로몬시장 영업소 수령이 최우선!</strong>야마토 19:00 수령 마감 → 호텔 보관 → 18시대 홋쿄쿠세이 오므라이스 → 호카 20:00 마감 → 우메다 야경 순서. PARCO·다이마루는 호카 대신 선택해. 식당 대기 시 쇼핑·마켓 체류를 조정하고, 배송 도착도 먼저 확인!</div>`:''}${currentDay===2?`<div class="alert"><strong>🧳 체크아웃은 오전 10시!</strong>10시 체크아웃 후 난바 야사카 신사 → 11시 카니도라쿠 본점 점심 목표(예약 미완료) → 짐 찾고 교토로 이동해. 신사이바시 쇼핑은 첫날로 이동.</div>`:''}${currentDay===4?`<div class="alert"><strong>🛍️ 일본 면세품이 있으면, 간사이공항에서 짐 부치기 전에 세관 확인!</strong>여권·면세품을 챙겨 Visit Japan Web(공항 전용 Wi-Fi) 또는 환급 키오스크로 확인한 뒤 수하물을 맡겨. <a href="https://www.vjw.digital.go.jp/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">비짓재팬 열기 ↗</a> · <a href="https://www.customs.go.jp/kaigairyoko/taxrefund/refund_korea.pdf" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">한국어 절차 안내 ↗</a></div>`:''}${renderUsjLimitedGuide(d)}<div class="timeline">${entry}</div>`;document.getElementById('routes').innerHTML=d.route.map((r,i)=>`<span><b style="color:#b18b60;margin-right:5px">${String(i+1).padStart(2,'0')}</b> ${esc(r)}</span>`).join('');document.getElementById('daytip').textContent=d.tip;document.getElementById('daynote').value=notes[currentDay]||''}
 function openEditor(i){document.getElementById('editindex').value=i;const e=i>=0?data[currentDay].events[i]:{t:'',n:'',d:'',p:'',type:'regular'};document.getElementById('modalTitle').textContent=i>=0?'일정 수정':'새 일정 추가';document.getElementById('editTime').value=e.t;document.getElementById('editTitle').value=e.n;document.getElementById('editDesc').value=e.d||'';document.getElementById('editAccess').value=e.access ?? (transitGuides[data[currentDay].date]?.[e.n] || '');document.getElementById('editPlace').value=e.p||'';document.getElementById('editType').value=e.type||'regular';document.getElementById('delbtn').style.display=i>=0?'inline-flex':'none';document.getElementById('modalwrap').classList.add('show');document.getElementById('editTime').focus()}
 function closeEditor(){document.getElementById('modalwrap').classList.remove('show')}
 function saveEvent(ev){ev.preventDefault();const i=Number(document.getElementById('editindex').value);const e={t:document.getElementById('editTime').value.trim(),n:document.getElementById('editTitle').value.trim(),d:document.getElementById('editDesc').value.trim(),access:document.getElementById('editAccess').value.trim(),p:document.getElementById('editPlace').value.trim(),type:document.getElementById('editType').value};if(i<0)data[currentDay].events.push(e);else data[currentDay].events[i]=e;save();renderDay();closeEditor();showToast('일정이 저장됐어!')}
