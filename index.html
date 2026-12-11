@@ -85,22 +85,23 @@
 <div id="modalwrap" class="modalwrap" onclick="if(event.target===this)closeEditor()"><div class="modal" role="dialog" aria-modal="true" aria-label="일정 편집"><h2 id="modalTitle">일정 수정</h2><form id="eventform" onsubmit="saveEvent(event)"><input type="hidden" id="editindex"/><div class="formrow"><label for="editTime">시간</label><input id="editTime" placeholder="예: 17:00~17:40" required/></div><div class="formrow"><label for="editTitle">일정 이름</label><input id="editTitle" required/></div><div class="formrow"><label for="editDesc">설명·주의사항</label><textarea id="editDesc" placeholder="예: 비가 오면 생략"></textarea></div><div class="formrow"><label for="editAccess">🧭 교통편·도보 안내 (선택)</label><textarea id="editAccess" rows="3" placeholder="어디에서 타고 내리는지, 도보 몇 분인지"></textarea></div><div class="formrow"><label for="editPlace">지도 검색어 (선택)</label><input id="editPlace" placeholder="예: HEP FIVE Osaka Japan" /></div><div class="formrow"><label for="editType">구분</label><select id="editType"><option value="regular">일반 일정</option><option value="important">중요 일정</option><option value="confirmed">예약 확정</option><option value="optional">선택 일정</option></select></div><div class="modalactions"><button type="button" class="btn outline" onclick="closeEditor()">닫기</button><div style="display:flex;gap:7px"><button type="button" id="delbtn" class="btn soft" style="display:none;color:#a54d4d" onclick="deleteEvent()">삭제</button><button type="submit" class="btn">저장</button></div></div></form></div></div><div id="toast" class="toast" role="status">저장됐어!</div>
 <script>
 const STORAGE='osaka_kyoto_public_2026_v1';
-const SITE_DATA_VERSION=12;
+const SITE_DATA_VERSION=13;
 const seedDays=[
   {
     "date": "12.16",
     "weekday": "수",
     "loc": "오사카 · 도착",
     "emoji": "📦",
-    "title": "택배 수령 · 호카·신사이바시 쇼핑 · 우메다 야경",
-    "desc": "오사카 의류·신발 쇼핑은 첫날에! 택배 수령·호텔 보관 후 HOKA와 PARCO 또는 다이마루 한 곳을 짧게 보고 우메다 야경으로. 화장품·과자·생활용품은 교토 밤 쇼핑으로 넘겨.",
-    "tip": "첫날 오후 도착이라 호카 + PARCO·다이마루 중 한 곳까지만. 백화점 두 곳을 모두 보기는 어려워. 야마토 19:00·HOKA 20:00 마감 우선. 지연되면 백화점과 크리스마스 마켓 체류부터 줄이고, 18일 오전 쇼핑은 기본 일정에서 제외. 돈키·드럭스토어는 18~19일 교토 저녁에. 배송 수령이 불가능하면 18일 오전 별도 재조정 필요.",
+    "title": "택배 수령 · 홋쿄쿠세이 오므라이스 · 호카 · 우메다",
+    "desc": "택배 수령·호텔 보관 후 가까운 홋쿄쿠세이 신사이바시 본점에서 이른 저녁. 호카 쇼핑 후 우메다 야경으로 연결. 파르코·다이마루는 호카 대신 고르는 선택지.",
+    "tip": "홋쿄쿠세이 본점 18:10~19:00 식사 목표(예약 미완료). 공식 현재 안내 11:30~21:30, 주문 마감은 방문 전 확인. 식당 대기가 길면 20:00에 닫는 호카 시간을 우선 재조정. 식사+호카+백화점을 모두 넣을 여유는 부족해 PARCO·다이마루는 호카 대체 선택으로 배치. 야마토 19:00 수령 마감이 최우선. 교통·식사 지연 시 크리스마스 마켓 체류 축소. 돈키·드럭스토어·다이소는 18~19일 교토 저녁에. 배송 수령이 불가능하면 18일 오전 별도 재조정 필요.",
     "route": [
       "간사이공항 → 라피트 → 난바",
       "베셀 인 난바 체크인",
       "야마토 운수 구로몬시장 영업소(060304) 택배 수령",
       "베셀 인 난바 복귀 · 물품 보관",
-      "HOKA → PARCO 또는 다이마루 한 곳",
+      "홋쿄쿠세이 신사이바시 본점 · 오므라이스 저녁",
+      "HOKA 우선 · PARCO/다이마루는 같은 시간대 대체 선택",
       "지하철로 우메다 이동",
       "스카이빌딩 크리스마스 마켓 · 공중정원",
       "HEP FIVE 관람차 → 난바 도톤보리"
@@ -155,43 +156,60 @@ const seedDays=[
         "type": "important"
       },
       {
-        "t": "18:00~18:20",
-        "n": "👟 호카 신사이바시 이동",
-        "d": "가까운 상점가를 지나 이동. 폐점 20:00 전에 도착하도록 서둘러",
-        "p": "HOKA Osaka Shinsaibashi Japan",
-        "type": "regular"
+        "t": "18:00~18:10",
+        "n": "🚶 호텔 → 홋쿄쿠세이 신사이바시 본점",
+        "d": "택배를 호텔에 둔 뒤 식당으로 이동. 베셀 인 난바에서 도보 약5~10분 예상.",
+        "p": "北極星 心斎橋本店 大阪市中央区西心斎橋2-7-27",
+        "type": "regular",
+        "access": "베셀 인 난바(道頓堀2-2-18) → 도톤보리강 북쪽·니시신사이바시 방향으로 도보 약5~10분 예상. 같은 이름의 다른 지점 대신 西心斎橋2-7-27 본점으로 지도 확인."
       },
       {
-        "t": "18:20~19:00",
+        "t": "18:10~19:00 목표",
+        "n": "🍳 홋쿄쿠세이 신사이바시 본점 · 오므라이스",
+        "d": "16일 저녁은 요청한 본점에서 오므라이스. 공식 현재 안내 11:30~21:30. 대기·주문·식사에 따라 종료시각 변동, 예약 미완료. 19:00 전후 식사를 마쳐 20:00 폐점인 호카로 이동. 긴 대기 시 직원에게 예상 대기를 확인하고 쇼핑·야경 순서 재조정.",
+        "p": "北極星 心斎橋本店 大阪市中央区西心斎橋2-7-27",
+        "type": "important",
+        "access": "주소 大阪市中央区西心斎橋2-7-27. 식후 HOKA(南船場3-5-11)까지 북쪽으로 도보 약15~20분 예상. 공식 매장 https://www.hokkyokusei.online/shinsaibashi · 주문 마감은 방문 전 재확인."
+      },
+      {
+        "t": "19:00~19:20",
+        "n": "👟 호카 신사이바시 이동",
+        "d": "홋쿄쿠세이 식후 호카까지 도보 약15~20분 예상. 20:00 마감 전에 쇼핑 시간 확보.",
+        "p": "HOKA Osaka Shinsaibashi Japan",
+        "type": "regular",
+        "access": "홋쿄쿠세이 신사이바시 본점(西心斎橋2-7-27) → HOKA(南船場3-5-11) 북쪽 방향으로 도보 약15~20분 예상. 신사이바시스지 상점가 또는 미도스지 주변 길 이용, 지도 경로 확인."
+      },
+      {
+        "t": "19:20~19:55",
         "n": "👟 HOKA 신사이바시 쇼핑",
-        "d": "필수 신발 쇼핑 우선. 모델·사이즈를 미리 골라 두고 약 40분 배정. 이어서 근처 PARCO 또는 다이마루 한 곳만 보기.",
+        "d": "20:00 폐점 전 신발 쇼핑 약35분. 모델·사이즈를 미리 골라 두기. 오므라이스 식사 후 쇼핑이므로 피팅·구매할 품목 위주로 집중. 식당 대기가 길면 확보 시간이 줄어들 수 있음.",
         "p": "HOKA Osaka Shinsaibashi Japan",
         "type": "important"
       },
       {
-        "t": "19:00~19:45",
+        "t": "19:20~19:55 · 호카 대체",
         "n": "🛍️ 신사이바시 PARCO / 다이마루 (택1)",
-        "d": "오사카에서 살 의류·잡화 쇼핑을 첫날에 집중. 두 곳을 다 보지 않고 한 곳만 약 45분. 화장품·과자·생활용품은 교토 돈키·드럭스토어로 넘기기. 지연 시 이 구간부터 축소.",
+        "d": "호카 쇼핑을 생략할 때 대신 선택. 파르코·다이마루 중 한 건물에서 보고 싶은 매장 위주로 약35분. 일반 쇼핑층 20:00 마감. 첫날 식사·야경 시간을 지키기 위한 대체 선택지.",
         "p": "Shinsaibashi PARCO Osaka Japan",
         "type": "optional",
-        "access": "HOKA 南船場3-5-11 → 신사이바시 PARCO·다이마루 방면 남쪽으로 도보 약 5~10분 예상. 쇼핑과 이동을 합쳐 약 45분 배정. 두 건물은 바로 인접."
+        "access": "홋쿄쿠세이 본점 → 신사이바시 PARCO·다이마루 도보 약10~15분 예상. 두 건물은 인접. 호카와 같은 시간대의 대체 선택이며19:55 전후 우메다로 출발."
       },
       {
-        "t": "19:45~20:25",
+        "t": "19:55~20:35",
         "n": "🚇 신사이바시 → 우메다 스카이빌딩 이동",
         "d": "미도스지선 신사이바시→우메다 이동 뒤 스카이빌딩까지 도보. 환승·길 찾기 여유 포함",
         "p": "Umeda Sky Building Osaka Japan",
         "type": "regular"
       },
       {
-        "t": "20:25~20:45",
+        "t": "20:35~20:50",
         "n": "🎄 크리스마스 마켓 · 트리 구경",
-        "d": "트리 사진·간단한 저녁 먹거리. 음식 주문 21:30, 부스 22:00 종료. 쇼핑·교통이 밀리면 마켓은 짧게 보고 전망대·관람차 시간 우선.",
+        "d": "저녁은 홋쿄쿠세이에서 먹고, 여기서는 트리 사진·가벼운 먹거리 위주 약15분. 음식 주문21:30·부스22:00 종료 안내. 쇼핑·교통이 밀리면 짧게 보고 전망대·관람차 시간 확보.",
         "p": "Umeda Sky Building Christmas Market Osaka Japan",
         "type": "important"
       },
       {
-        "t": "20:45~21:30",
+        "t": "20:50~21:30",
         "n": "🌃 우메다 공중정원 전망대",
         "d": "22:00 마지막 입장 · 22:30 종료. 줄이 길면 체류 시간을 줄이고 관람차 시간 확보",
         "p": "Kuchu Teien Observatory Osaka Japan",
@@ -233,8 +251,8 @@ const seedDays=[
     "loc": "오사카 · USJ",
     "emoji": "🍄",
     "title": "USJ · 예약 5개 우선 · 점심 먼저 · 공포 체험은 저녁",
-    "desc": "09:00 출발. 해리포터 → 11시대 점심 → 다이너소어 → 13:50 닌텐도 월드 → 16:30 미니언. 17시대 식사·휴식 후 입구 쪽 공포 체험을 선택.",
-    "tip": "예약5개+공포2개+공연 모두 완료를 보장하는 일정이 아님. 점심11:10~12:10 60분, 17:15~18:00 식사·휴식을 먼저 확보. 키노피오 카페는 당일 매장 접수라 점심을 보장하지 않아. 13:50/14:20/16:30 고정, 바이오하자드는18:20 이후 정리권 우선 검토하되 실제 배부시간 우선. 사다코는 대기30분 이하이고 식사·공연·폐장 여유가 있을 때만(30분은 예측이 아닌 선택 기준). 지연 시 사진·굿즈·공연을 줄이고 식사를 빼지 않기. 12/17 식당 운영·공연표는 공식 앱·현장 확인.",
+    "desc": "09:00 출발. 해리포터 → 11시대 점심 → 다이너소어 → 13:50 닌텐도 월드 → 16:30 미니언. 17시대 가벼운 식사·휴식 후 공포 체험을 선택하고, 난바 복귀 후 24시간 영업 이소마루수산에서 저녁.",
+    "tip": "예약5개+공포2개+공연 모두 완료를 보장하는 일정이 아님. 점심11:10~12:10 60분, 17:15~18:00 가벼운 식사·휴식을 먼저 확보. 키노피오 카페는 당일 매장 접수라 점심을 보장하지 않아. 13:50/14:20/16:30 고정, 바이오하자드는18:20 이후 정리권 우선 검토하되 실제 배부시간 우선. 사다코는 대기30분 이하이고 식사·공연·폐장 여유가 있을 때만(30분은 예측이 아닌 선택 기준). 지연 시 사진·굿즈·공연을 줄이고 식사를 빼지 않기. 12/17 식당 운영·공연표는 공식 앱·현장 확인. 난바 복귀 후 이소마루수산 난바미도스지점에서22시대 저녁(공식24시간 영업·예약 미완료).",
     "route": [
       "09:00 베셀 인 난바 출발 → 오사카난바·니시쿠조 환승",
       "입장 후 바이오하자드18:20 이후 e정리권 검토",
@@ -244,7 +262,7 @@ const seedDays=[
       "15:50 미니언 이동 → 16:30 미니언 블라스트",
       "17시대 식사·휴식 → 할리우드·입구 쪽 이동",
       "바이오하자드 → 사다코 또는 공연(선택) → 퇴장",
-      "22시대 난바 본쿠라야 · 늦은 저녁(선택)"
+      "22시대 이소마루수산 난바미도스지점 · 늦은 저녁"
     ],
     "events": [
       {
@@ -342,8 +360,8 @@ const seedDays=[
       },
       {
         "t": "17:15~18:00 목표",
-        "n": "🍜 저녁 식사",
-        "d": "미니언 후 가까운 해피니스 카페 또는 드래곤즈 펄 중 영업·대기 맞는 곳에서 식사·앉아서 휴식. 22시대 난바 저녁을 먹을 거면 양은 가볍게 조절. 주문·자리·식사에45분 배정, 모바일 주문은 좌석 예약이 아님. 닫았거나 혼잡하면 할리우드의 멜즈·스튜디오 스타즈 등 실제 영업 식당으로 변경하고 사다코를 줄이기.",
+        "n": "🥪 가벼운 식사 · 앉아서 휴식",
+        "d": "미니언 후 가까운 해피니스 카페 또는 드래곤즈 펄 중 실제 영업·대기 맞는 곳에서 가볍게 먹고 앉아서 휴식. 난바 복귀 후22시대 이소마루수산 저녁이 있어 양 조절. 주문·자리·식사에45분 배정, 모바일 주문은 좌석 예약이 아님. 닫았거나 혼잡하면 할리우드의 멜즈·스튜디오 스타즈 등 영업 식당으로 변경하고 사다코를 줄이기.",
         "type": "regular",
         "access": "미니언 파크 → 인접 샌프란시스코 구역 해피니스 카페·드래곤즈 펄까지 도보 약5~10분 예상. 12/17 식당 운영·현장 대기 확인. 식당은 파크보다 일찍 닫을 수 있어19시 이후까지 식사를 미루지 않기. 주문 안내 https://www.usj.co.jp/web/ja/jp/restaurants/mobile-order",
         "p": "Happiness Cafe Universal Studios Japan"
@@ -396,12 +414,12 @@ const seedDays=[
         "type": "regular"
       },
       {
-        "t": "22:00~23:00 목표",
-        "n": "🍳 본쿠라야 센니치마에 · 늦은 저녁",
-        "d": "USJ 퇴장 후 난바 복귀 시간에 맞춰 유동적으로. 목요일 17:00~익일05:00, 음식 주문 마감04:00 안내. 오코노미야키·야키소바를 나눠 먹기. 예약 미완료, 대기·당일 운영 확인. 피곤하면 식사량·체류시간 줄이기.",
-        "p": "ぼんくら家 千日前店 大阪市中央区千日前2-6-3",
-        "type": "optional",
-        "access": "유니버설시티 → 니시쿠조 환승 → 한신 오사카난바역 → 센니치마에까지 도보 이동. 식당은 千日前2-6-3, 식후 베셀 인 난바까지 도보 약 10~15분 예상. 공식 매장·메뉴 https://www.hotpepper.jp/strJ000718131/"
+        "t": "22:00~23:15 목표",
+        "n": "🦀 이소마루수산 난바미도스지점 · 늦은 저녁",
+        "d": "USJ 후 요청한 이소마루수산에서 해산물 저녁. 공식24시간 영업·연중무휴라 퇴장이 늦어져도 마감 부담이 적음. 조개구이·게딱지 내장구이·회 등 메뉴 중 선택. 예약 미완료, 당일 대기·임시 운영변경 확인. 본쿠라야 대신 이 식당으로 변경.",
+        "p": "磯丸水産 なんば御堂筋店 大阪府大阪市中央区道頓堀1-9-13 1・2F",
+        "type": "important",
+        "access": "유니버설시티 → 니시쿠조 환승 → 한신 오사카난바역 → 난바 지하14번 출구 바로 근처. 주소 道頓堀1-9-13 1・2F. 식당 ↔ 베셀 인 난바 도보 약3~7분 예상. 먼저 호텔에 짐을 두고 방문해도 가까운 권역. 공식 https://isomaru.jp/1451/"
       }
     ]
   },
@@ -1077,8 +1095,30 @@ function migrateDaisoPlans(ds){
  for(const saved of day.events)if(!next.events.some(e=>e.n===saved.n)){const old=oldByName.get(saved.n);if(!old||JSON.stringify(old)!==JSON.stringify(saved))out.push(cp(saved));}
  day.events=out;
 }
+const previousRestaurantPlans=[{"date":"12.16","weekday":"수","loc":"오사카 · 도착","emoji":"📦","title":"택배 수령 · 호카·신사이바시 쇼핑 · 우메다 야경","desc":"오사카 의류·신발 쇼핑은 첫날에! 택배 수령·호텔 보관 후 HOKA와 PARCO 또는 다이마루 한 곳을 짧게 보고 우메다 야경으로. 화장품·과자·생활용품은 교토 밤 쇼핑으로 넘겨.","tip":"첫날 오후 도착이라 호카 + PARCO·다이마루 중 한 곳까지만. 백화점 두 곳을 모두 보기는 어려워. 야마토 19:00·HOKA 20:00 마감 우선. 지연되면 백화점과 크리스마스 마켓 체류부터 줄이고, 18일 오전 쇼핑은 기본 일정에서 제외. 돈키·드럭스토어는 18~19일 교토 저녁에. 배송 수령이 불가능하면 18일 오전 별도 재조정 필요.","route":["간사이공항 → 라피트 → 난바","베셀 인 난바 체크인","야마토 운수 구로몬시장 영업소(060304) 택배 수령","베셀 인 난바 복귀 · 물품 보관","HOKA → PARCO 또는 다이마루 한 곳","지하철로 우메다 이동","스카이빌딩 크리스마스 마켓 · 공중정원","HEP FIVE 관람차 → 난바 도톤보리"],"events":[{"t":"12:40","n":"✈️ 한국 출발","d":"항공권 확정 출발시각. 실제 도착·입국 소요시간에 따라 이후 일정 조정","type":"confirmed"},{"t":"14시대~15:30","n":"🛬 간사이공항 도착 · 입국심사 · 수하물","d":"예상 시간대야. 비행기 지연·입국심사 대기시간에 따라 변동 가능","p":"Kansai International Airport Osaka Japan","type":"regular"},{"t":"15:30~16:30","n":"🚄 난카이 라피트 → 난바 이동","d":"승차권 구매 완료. 지정 열차 시간과 플랫폼을 확인해","p":"Nankai Namba Station Osaka Japan","type":"regular"},{"t":"16:30~16:45","n":"🏨 베셀 인 난바 체크인","d":"짐 내려놓고 수령 안내·배송조회 확인 후 바로 출발","p":"Vessel Inn Namba Osaka Japan","type":"important"},{"t":"16:45~17:05","n":"🚶 야마토 운수 구로몬시장 영업소 방문 · 이동","d":"호텔에서 도보 약 17~20분. 영업소 코드 060304 · 주소 大阪府大阪市中央区日本橋1丁目14-10 · 수요일 09:00~19:00. 택배 도착 확인 필수","p":"ヤマト運輸 黒門市場営業所 大阪 日本橋1丁目14-10","type":"important"},{"t":"17:05~17:25","n":"📦 야마토 운수 구로몬시장 영업소 택배 수령","d":"첫날 최우선! 19:00 영업 종료. 운송장 번호·신분증을 챙기고 택배가 실제 영업소에 도착했는지 먼저 확인해. 수령 시간은 배송 확정 전의 계획이야","p":"ヤマト運輸 黒門市場営業所 大阪 日本橋1丁目14-10","type":"important"},{"t":"17:25~18:00","n":"🚶 베셀 인 난바 복귀 · 택배 보관","d":"받은 물품을 호텔에서 안전하게 보관하고 쇼핑·야경 준비","p":"Vessel Inn Namba Osaka Japan","type":"important"},{"t":"18:00~18:20","n":"👟 호카 신사이바시 이동","d":"가까운 상점가를 지나 이동. 폐점 20:00 전에 도착하도록 서둘러","p":"HOKA Osaka Shinsaibashi Japan","type":"regular"},{"t":"18:20~19:00","n":"👟 HOKA 신사이바시 쇼핑","d":"필수 신발 쇼핑 우선. 모델·사이즈를 미리 골라 두고 약 40분 배정. 이어서 근처 PARCO 또는 다이마루 한 곳만 보기.","p":"HOKA Osaka Shinsaibashi Japan","type":"important"},{"t":"19:00~19:45","n":"🛍️ 신사이바시 PARCO / 다이마루 (택1)","d":"오사카에서 살 의류·잡화 쇼핑을 첫날에 집중. 두 곳을 다 보지 않고 한 곳만 약 45분. 화장품·과자·생활용품은 교토 돈키·드럭스토어로 넘기기. 지연 시 이 구간부터 축소.","p":"Shinsaibashi PARCO Osaka Japan","type":"optional","access":"HOKA 南船場3-5-11 → 신사이바시 PARCO·다이마루 방면 남쪽으로 도보 약 5~10분 예상. 쇼핑과 이동을 합쳐 약 45분 배정. 두 건물은 바로 인접."},{"t":"19:45~20:25","n":"🚇 신사이바시 → 우메다 스카이빌딩 이동","d":"미도스지선 신사이바시→우메다 이동 뒤 스카이빌딩까지 도보. 환승·길 찾기 여유 포함","p":"Umeda Sky Building Osaka Japan","type":"regular"},{"t":"20:25~20:45","n":"🎄 크리스마스 마켓 · 트리 구경","d":"트리 사진·간단한 저녁 먹거리. 음식 주문 21:30, 부스 22:00 종료. 쇼핑·교통이 밀리면 마켓은 짧게 보고 전망대·관람차 시간 우선.","p":"Umeda Sky Building Christmas Market Osaka Japan","type":"important"},{"t":"20:45~21:30","n":"🌃 우메다 공중정원 전망대","d":"22:00 마지막 입장 · 22:30 종료. 줄이 길면 체류 시간을 줄이고 관람차 시간 확보","p":"Kuchu Teien Observatory Osaka Japan","type":"important"},{"t":"21:30~21:55","n":"🚶 공중정원 → HEP FIVE 이동","d":"도보 약 20~25분. 신호대기·혼잡 감안","p":"HEP FIVE Osaka Japan","type":"regular"},{"t":"21:55~22:25","n":"🎡 HEP FIVE 관람차","d":"매우 중요한 일정! 마지막 탑승 22:45이므로 대기시간까지 고려","p":"HEP FIVE Ferris Wheel Osaka Japan","type":"important"},{"t":"22:25~23:05","n":"🚇 우메다 → 난바 복귀","d":"미도스지선 이용. 막차 시간과 현지 교통상황 확인","p":"Namba Station Osaka Japan","type":"regular"},{"t":"23:05 이후","n":"🌉 도톤보리·글리코상·에비스다리·야식","d":"도톤보리 야경·야식은 체력에 따라 선택. 돈키 쇼핑은 여기서 필수로 넣지 않고 18~19일 교토 호텔 근처로 배치. 다음 날 USJ를 위해 늦은 밤 쇼핑은 생략 가능.","p":"Dotonbori Ebisu Bridge Osaka Japan","type":"optional"}]},{"date":"12.17","weekday":"목","loc":"오사카 · USJ","emoji":"🍄","title":"USJ · 예약 5개 우선 · 점심 먼저 · 공포 체험은 저녁","desc":"09:00 출발. 해리포터 → 11시대 점심 → 다이너소어 → 13:50 닌텐도 월드 → 16:30 미니언. 17시대 식사·휴식 후 입구 쪽 공포 체험을 선택.","tip":"예약5개+공포2개+공연 모두 완료를 보장하는 일정이 아님. 점심11:10~12:10 60분, 17:15~18:00 식사·휴식을 먼저 확보. 키노피오 카페는 당일 매장 접수라 점심을 보장하지 않아. 13:50/14:20/16:30 고정, 바이오하자드는18:20 이후 정리권 우선 검토하되 실제 배부시간 우선. 사다코는 대기30분 이하이고 식사·공연·폐장 여유가 있을 때만(30분은 예측이 아닌 선택 기준). 지연 시 사진·굿즈·공연을 줄이고 식사를 빼지 않기. 12/17 식당 운영·공연표는 공식 앱·현장 확인.","route":["09:00 베셀 인 난바 출발 → 오사카난바·니시쿠조 환승","입장 후 바이오하자드18:20 이후 e정리권 검토","해리포터 → 호그스미드에서11시대 점심","쥬라기 공원 · 플라잉 다이너소어","13:50 마리오카트 → 14:20 동키콩 → 사진·굿즈","15:50 미니언 이동 → 16:30 미니언 블라스트","17시대 식사·휴식 → 할리우드·입구 쪽 이동","바이오하자드 → 사다코 또는 공연(선택) → 퇴장","22시대 난바 본쿠라야 · 늦은 저녁(선택)"],"events":[{"t":"08:00~08:50","n":"기상 · 아침 · 준비","d":"입장 QR·익스프레스 패스·보조배터리와 USJ 공식 앱 준비. 입장권 2인분을 앱에 등록해 정리권 신청 준비. 출발 전 아침을 먹기. 11시대 점심·17시대 식사 계획이므로 난바 복귀까지 굶는 일정이 아님.","type":"regular"},{"t":"09:00","n":"🚇 베셀 인 난바 출발","d":"09:00 숙소 출발 기준. 오사카난바 → 니시쿠조 → 유니버설시티. 입장 대기에 따라 오전 일정 조정.","p":"Vessel Inn Namba Osaka Japan","type":"important"},{"t":"09:40~09:55","n":"유니버설시티역 · USJ 입구 도착","d":"이동은 약 35~50분 예상. 입장 대기와 운영시간은 당일 상황에 따라 달라짐","p":"Universal Studios Japan Osaka Japan","type":"regular"},{"t":"09:50~10:10","n":"🎟️ USJ 입장 · 앱에서 대기시간 확인","d":"입장 후 바이오하자드 e정리권부터 확인. 17시대 식사 후 이동 가능한18:20 이후를 우선 검토하되 실제 배부시간에 맞춰 변경. 13:50/14:20/16:30 확정시간과 점심·이동 여유부터 지키기.","p":"Universal Studios Japan Osaka Japan","type":"important"},{"t":"10:10~11:10","n":"🏰 해리포터 포비든 저니","d":"입장 후 해리포터 구역으로 바로 이동. 구매한 시간 자유 익스프레스 이용 계획. 이동·입구 확인·탑승 여유를 포함한 목표 구간으로, 오전 일반 대기 놀이기구는 추가하지 않기.","p":"Harry Potter Forbidden Journey Universal Studios Japan","type":"important","access":"파크 입구 → 센트럴파크·해리포터 구역 입구 → 호그스미드 → 호그와트 성까지 도보 약 15~20분 예상. 공식 앱 지도와 현장 안내에 따라 이동."},{"t":"11:10~12:10 목표","n":"🍗 스리 브룸스틱스 · 이른 점심","d":"해리포터 후 같은 호그스미드에서 점심·휴식60분 배정. 버터맥주·사진도 같은 동선에. 좌석 예약이 아닌 퀵서비스·모바일 주문 대상이며 주문해도 좌석 보장 아님. 11:30까지 식사를 시작하기 어려울 만큼 줄이 길면 직원에게 대기를 확인하고 가까운 간편식으로 변경. 12:10 전후 출발 목표.","p":"Three Broomsticks Universal Studios Japan","type":"regular","access":"포비든 저니 출구 → 스리 브룸스틱스 도보 약1~5분 예상. 다음 다이너소어까지 도보 약10~15분 예상. 12/17 식당 운영·주문 가능 여부는 당일 확인. 공식 https://www.usj.co.jp/web/ja/jp/restaurants/three-broomsticks"},{"t":"12:10~13:05 목표","n":"🦅 플라잉 다이너소어","d":"점심 후 쥬라기 공원 이동·시간 자유 익스프레스 이용에55분 배정. 완료 보장시간이 아님. 오전이 밀리면13:50 닌텐도 예약 우선, 다이너소어는 직원에게 티켓 유효시간을 확인해 오후 사진·굿즈 구간과 교체 검토.","p":"The Flying Dinosaur Universal Studios Japan","type":"important","access":"호그스미드 → 쥬라기 공원 도보 약10~15분 예상. 이동·익스프레스 대기·탑승 포함 목표 구간이며13:05 전후 닌텐도 입구로 이동. 지연 시 확정 입장시간 우선."},{"t":"13:05~13:40","n":"닌텐도 월드 입구 이동 · 주변 구경","d":"13:50 입장 시작을 대비해 미리 인근 도착","p":"Super Nintendo World Universal Studios Japan","type":"regular"},{"t":"13:50~14:20","n":"🏎️ 마리오카트: 쿠파의 도전장","d":"슈퍼 닌텐도 월드 입장 13:50~14:50 · 익스프레스 확정","p":"Mario Kart Koopa Challenge Universal Studios Japan","type":"confirmed"},{"t":"14:20~14:50","n":"🦍 동키콩 마인카트","d":"익스프레스 패스 확정","p":"Donkey Kong Mine Cart Madness Universal Studios Japan","type":"confirmed"},{"t":"14:50~15:50","n":"🍄 닌텐도 월드 사진 · 굿즈","d":"예약2개 완료 후 사진·굿즈. 키노피오 카페는 입장 후 직원·매장QR로 당일 접수 확인만 하고, 미니언 이동 전 식사를 마칠 수 있을 때만 선택. 1시간 안에 입점·주문·식사가 끝난다고 가정하지 않기. 이용 시 사진·굿즈 생략. 카페 예약만으로 구역 재입장이 가능하다고 가정하지 않기.","p":"Super Nintendo World Universal Studios Japan","type":"regular"},{"t":"15:50~16:20","n":"미니언 파크 이동","d":"여유 있게 이동해 예약시간 지키기","p":"Minion Park Universal Studios Japan","type":"regular"},{"t":"16:30~17:00","n":"💛 미니언 블라스트","d":"익스프레스 패스 확정","p":"Minion Blast Universal Studios Japan","type":"confirmed"},{"t":"17:15~18:00 목표","n":"🍜 저녁 식사","d":"미니언 후 가까운 해피니스 카페 또는 드래곤즈 펄 중 영업·대기 맞는 곳에서 식사·앉아서 휴식. 22시대 난바 저녁을 먹을 거면 양은 가볍게 조절. 주문·자리·식사에45분 배정, 모바일 주문은 좌석 예약이 아님. 닫았거나 혼잡하면 할리우드의 멜즈·스튜디오 스타즈 등 실제 영업 식당으로 변경하고 사다코를 줄이기.","type":"regular","access":"미니언 파크 → 인접 샌프란시스코 구역 해피니스 카페·드래곤즈 펄까지 도보 약5~10분 예상. 12/17 식당 운영·현장 대기 확인. 식당은 파크보다 일찍 닫을 수 있어19시 이후까지 식사를 미루지 않기. 주문 안내 https://www.usj.co.jp/web/ja/jp/restaurants/mobile-order","p":"Happiness Cafe Universal Studios Japan"},{"t":"18:00~18:20","n":"🚶 미니언 → 할리우드·입구 쪽 복귀","d":"17시대 식사·휴식 후 할리우드·입구 쪽으로 한 번에 이동. 실제 바이오하자드 e정리권 시각 우선.","p":"Hollywood Area Universal Studios Japan","type":"regular","access":"식사한 샌프란시스코 구역 → 뉴욕 구역 → 할리우드·입구 쪽 도보 약15~20분 예상. 실제 행사 입구·정리권에 맞춰 이동."},{"t":"18:20~19:10 목표","n":"🧟 바이오하자드 레퀴엠 · 더 다이브","d":"18:20은 미예약 목표, 실제 받은e정리권이 이용 기준. 식사 후 입구 쪽으로 돌아와 체험. 정리권이 더 이르면 식사와 순서를 바꾸되 밥을 생략하지 않기. 현장 대기·진행에 따라 종료시각 변동. 12/27까지·기존 익스프레스5 확인 구성에 미포함.","type":"important","p":"Resident Evil Requiem The Dive Universal Studios Japan","access":"직전 ‘미니언 → 할리우드 구역’ 이동을 마치고 당일 공식 앱에 표시된 바이오하자드 입구로 이동. 공식 장소 안내는 스테이지 18. 정리권 지정시각에 맞춰 대기열 입장하며 체험 종료시각은 확정되지 않음."},{"t":"19:10~20:10 조건부","n":"👻 사다코의 저주 · 다크 호러 라이드","d":"바이오하자드 후 대기30분 이하이며 식사 완료·이동·폐장 여유가 있을 때만 추가. 30분은 실제 예측이 아닌 선택 기준. 1시간 안에 이동·대기·탑승이 다 끝나는 것을 보장하지 않아. 크리스마스 공연과 겹치면 둘 중 하나 선택. 공포2개·공연 모두 필수로 잡지 않기.","p":"Space Fantasy The Ride Universal Studios Japan","type":"optional","access":"바이오하자드 행사장 → 할리우드 구역 스페이스 판타지 더 라이드(사다코)로 이동. 정확한 행사 입구는 당일 앱 지도에서 확인하고, 구역 내 도보 약 5~10분을 예상 여유로 확보. 이 이동은 공포 체험 순서를 바꾸면 반대로 진행."},{"t":"저녁 · 공연표 기준","n":"🎄 크리스마스 야간 쇼","d":"12/17 실제 공연표 기준으로 선택. 바이오하자드 정리권·사다코와 겹치면 공연과 공포 중 우선순위 결정. 17시대 식사 후 결정하며, 20시 공연이 있다는 뜻이 아님. 12/17 공식 공연표 미확인.","p":"Gramercy Park Universal Studios Japan","type":"optional","access":"저녁 식사 장소 → 당일 앱에 표시된 야간 쇼 장소로 이동. 식당과 공연 위치를 확인한 뒤 도보·자리 대기 시간 확보. 정확한 공연 시각·장소는 공식 스케줄 우선."},{"t":"20:10~21:00","n":"🛍️ 출구 방향 쇼핑 · 퇴장","d":"공연을 선택했다면 종료 후 출구로 이동, 생략했다면 입구 주변 기념품 쇼핑. 이 시간에는 세일러문·프리렌·새 코스터를 추가하지 않아 동선과 폐장 여유를 확보. 공포 체험이 밀리면 쇼핑부터 줄이기.","p":"Universal Studios Japan Osaka Japan","type":"optional","access":"할리우드·입구 주변에서 기념품 구경 후 출구로 이동. 퇴장 후 유니버설시티역까지 도보 약 5~8분. 공연을 선택하면 실제 공연 종료시각에 맞춰 조정."},{"t":"21:00~21:50","n":"🚇 난바 숙소 복귀","d":"유니버설시티 → 니시쿠조 → 오사카난바. 인파에 따라 늦어질 수 있음","p":"Vessel Inn Namba Osaka Japan","type":"regular"},{"t":"22:00~23:00 목표","n":"🍳 본쿠라야 센니치마에 · 늦은 저녁","d":"USJ 퇴장 후 난바 복귀 시간에 맞춰 유동적으로. 목요일 17:00~익일05:00, 음식 주문 마감04:00 안내. 오코노미야키·야키소바를 나눠 먹기. 예약 미완료, 대기·당일 운영 확인. 피곤하면 식사량·체류시간 줄이기.","p":"ぼんくら家 千日前店 大阪市中央区千日前2-6-3","type":"optional","access":"유니버설시티 → 니시쿠조 환승 → 한신 오사카난바역 → 센니치마에까지 도보 이동. 식당은 千日前2-6-3, 식후 베셀 인 난바까지 도보 약 10~15분 예상. 공식 매장·메뉴 https://www.hotpepper.jp/strJ000718131/"}]}];
+function migrateRestaurantPlans(ds){
+ const cp=v=>JSON.parse(JSON.stringify(v));
+ const renamed={'🥪 가벼운 식사 · 앉아서 휴식':'🍜 저녁 식사','🦀 이소마루수산 난바미도스지점 · 늦은 저녁':'🍳 본쿠라야 센니치마에 · 늦은 저녁'};
+ for(const prev of previousRestaurantPlans){
+  const day=ds.find(d=>d.date===prev.date),next=seedDays.find(d=>d.date===prev.date);
+  if(!day||!Array.isArray(day.events))continue;
+  for(const k of ['title','desc','tip','route'])if(JSON.stringify(day[k])===JSON.stringify(prev[k]))day[k]=cp(next[k]);
+  const oldByName=new Map(prev.events.map(e=>[e.n,e])),savedByName=new Map(day.events.map(e=>[e.n,e])),out=[],used=new Set();
+  for(const fresh of next.events){
+   const oldName=renamed[fresh.n]||fresh.n,before=oldByName.get(oldName),saved=savedByName.get(fresh.n)||savedByName.get(oldName);
+   if(before&&!saved)continue;
+   if(!saved){out.push(cp(fresh));continue;}
+   used.add(saved.n);
+   const merged=cp(saved);
+   if(before)for(const k of new Set([...Object.keys(before),...Object.keys(fresh)]))if(JSON.stringify(saved[k])===JSON.stringify(before[k])){if(fresh[k]===undefined)delete merged[k];else merged[k]=cp(fresh[k]);}
+   out.push(merged);
+  }
+  for(const saved of day.events)if(!used.has(saved.n)&&!next.events.some(e=>e.n===saved.n)){const before=oldByName.get(saved.n);if(!before||JSON.stringify(before)!==JSON.stringify(saved))out.push(cp(saved));}
+  day.events=out;
+ }
+}
 function normalizeVintageName(ds){for(const day of ds||[])for(const e of day.events||[]){if(e.n?.includes('SALAMANCA VINTAGE'))e.n=e.n.replace('SALAMANCA VINTAGE','SAMALANCA VINTAGE');if(e.p?.includes('SALAMANCA VINTAGE'))e.p=e.p.replace('SALAMANCA VINTAGE','SAMALANCA VINTAGE');}}
-function load(){try{const x=JSON.parse(localStorage.getItem(STORAGE)||'null');if(x){if(Array.isArray(x.data)&&x.data.length===5){data=x.data;if((x.version||1)<3){for(const i of [0,2,3,4])data[i]=JSON.parse(JSON.stringify(seedDays[i]));if((x.version||1)<2)data[1]=JSON.parse(JSON.stringify(seedDays[1]));}else if((x.version||1)<5){data[0]=JSON.parse(JSON.stringify(seedDays[0]));}if((x.version||1)<6)migrateShoppingPlans(data);if((x.version||1)<8)migrateUsjLimitedPlans(data);if((x.version||1)<9)migrateUsjRoutePlans(data);if((x.version||1)<10)migrateDiningShoppingPlans(data);if((x.version||1)<11)migrateUsjMealPlans(data);if((x.version||1)<12)migrateDaisoPlans(data);normalizeVintageName(data);if(needsDayOneMigration(data[0]))data[0]=JSON.parse(JSON.stringify(seedDays[0]));}notes=x.notes||{};checked=x.checked||{};if(x.fx)document.getElementById('fx').value=x.fx;if(x.yenBudget)document.getElementById('yenBudget').value=x.yenBudget}}catch(e){}}
+function load(){try{const x=JSON.parse(localStorage.getItem(STORAGE)||'null');if(x){if(Array.isArray(x.data)&&x.data.length===5){data=x.data;if((x.version||1)<3){for(const i of [0,2,3,4])data[i]=JSON.parse(JSON.stringify(seedDays[i]));if((x.version||1)<2)data[1]=JSON.parse(JSON.stringify(seedDays[1]));}else if((x.version||1)<5){data[0]=JSON.parse(JSON.stringify(seedDays[0]));}if((x.version||1)<6)migrateShoppingPlans(data);if((x.version||1)<8)migrateUsjLimitedPlans(data);if((x.version||1)<9)migrateUsjRoutePlans(data);if((x.version||1)<10)migrateDiningShoppingPlans(data);if((x.version||1)<11)migrateUsjMealPlans(data);if((x.version||1)<12)migrateDaisoPlans(data);if((x.version||1)<13)migrateRestaurantPlans(data);normalizeVintageName(data);if(needsDayOneMigration(data[0]))data[0]=JSON.parse(JSON.stringify(seedDays[0]));}notes=x.notes||{};checked=x.checked||{};if(x.fx)document.getElementById('fx').value=x.fx;if(x.yenBudget)document.getElementById('yenBudget').value=x.yenBudget}}catch(e){}}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function mapUrl(p){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p)}
 function setView(v,btn){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===btn));document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===v));if(v==='checklist')renderChecks();if(v==='bookings'){renderPayments();calculate();}window.scrollTo({top:275,behavior:'smooth'})}
@@ -1145,7 +1185,7 @@ function checkKey(g,i){return `${g}-${i}`};function isChecked(g,i,def){let k=che
 function checkToggle(g,i,v){checked[checkKey(g,i)]=v;save();renderChecks()}
 function renderChecks(){let done=0,total=0;document.getElementById('checks').innerHTML=checkGroups.map((g,gi)=>`<div class="panel checkgroup"><h3>${esc(g.title)}</h3>${g.items.map((x,ii)=>{total++;let c=isChecked(gi,ii,x[1]);if(c)done++;return `<label class="checkline ${c?'checked':''}"><input type="checkbox" ${c?'checked':''} onchange="checkToggle(${gi},${ii},this.checked)"/><span>${esc(x[0])}</span></label>`}).join('')}</div>`).join('');document.getElementById('checkcount').textContent=done+'/'+total+' 완료';document.getElementById('pct').textContent=Math.round(done/total*100)+'% 완료';document.getElementById('bar').style.width=(done/total*100)+'%'}
 function exportData(){notes[currentDay]=document.getElementById('daynote').value;let str=JSON.stringify({version:SITE_DATA_VERSION,data,notes,checked,fx:document.getElementById('fx').value,yenBudget:document.getElementById('yenBudget').value,createdAt:new Date().toISOString()},null,2);let a=document.createElement('a'),blob=new Blob([str],{type:'application/json'});a.href=URL.createObjectURL(blob);a.download='osaka_kyoto_2026_backup.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000);showToast('여행 데이터 백업을 저장했어!')}
-function importData(ev){const f=ev.target.files?.[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{try{let x=JSON.parse(reader.result);if(!Array.isArray(x.data)||x.data.length!==5)throw Error('올바른 여행 데이터가 아니야');data=x.data;if((x.version||1)<3){for(const i of [0,2,3,4])data[i]=JSON.parse(JSON.stringify(seedDays[i]));if((x.version||1)<2)data[1]=JSON.parse(JSON.stringify(seedDays[1]));}else if((x.version||1)<5){data[0]=JSON.parse(JSON.stringify(seedDays[0]));}if((x.version||1)<6)migrateShoppingPlans(data);if((x.version||1)<8)migrateUsjLimitedPlans(data);if((x.version||1)<9)migrateUsjRoutePlans(data);if((x.version||1)<10)migrateDiningShoppingPlans(data);if((x.version||1)<11)migrateUsjMealPlans(data);if((x.version||1)<12)migrateDaisoPlans(data);normalizeVintageName(data);if(needsDayOneMigration(data[0]))data[0]=JSON.parse(JSON.stringify(seedDays[0]));notes=x.notes||{};checked=x.checked||{};if(x.fx)document.getElementById('fx').value=x.fx;if(x.yenBudget)document.getElementById('yenBudget').value=x.yenBudget;currentDay=0;save();renderDays();renderDay();renderChecks();renderPayments();calculate();showToast('백업을 복원했어!')}catch(e){alert('백업 파일을 열 수 없어: '+e.message)}};reader.readAsText(f);ev.target.value=''}
+function importData(ev){const f=ev.target.files?.[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{try{let x=JSON.parse(reader.result);if(!Array.isArray(x.data)||x.data.length!==5)throw Error('올바른 여행 데이터가 아니야');data=x.data;if((x.version||1)<3){for(const i of [0,2,3,4])data[i]=JSON.parse(JSON.stringify(seedDays[i]));if((x.version||1)<2)data[1]=JSON.parse(JSON.stringify(seedDays[1]));}else if((x.version||1)<5){data[0]=JSON.parse(JSON.stringify(seedDays[0]));}if((x.version||1)<6)migrateShoppingPlans(data);if((x.version||1)<8)migrateUsjLimitedPlans(data);if((x.version||1)<9)migrateUsjRoutePlans(data);if((x.version||1)<10)migrateDiningShoppingPlans(data);if((x.version||1)<11)migrateUsjMealPlans(data);if((x.version||1)<12)migrateDaisoPlans(data);if((x.version||1)<13)migrateRestaurantPlans(data);normalizeVintageName(data);if(needsDayOneMigration(data[0]))data[0]=JSON.parse(JSON.stringify(seedDays[0]));notes=x.notes||{};checked=x.checked||{};if(x.fx)document.getElementById('fx').value=x.fx;if(x.yenBudget)document.getElementById('yenBudget').value=x.yenBudget;currentDay=0;save();renderDays();renderDay();renderChecks();renderPayments();calculate();showToast('백업을 복원했어!')}catch(e){alert('백업 파일을 열 수 없어: '+e.message)}};reader.readAsText(f);ev.target.value=''}
 function showToast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.add('show');clearTimeout(window.__toast);window.__toast=setTimeout(()=>t.classList.remove('show'),2100)}
 function init(){load();renderDays();renderDay();renderChecks();renderPayments();calculate();let today=new Date(),start=new Date('2026-12-16T00:00:00+09:00');let diff=Math.ceil((start-today)/86400000);document.getElementById('counter').textContent=diff>0?'D-'+diff:diff===0?'여행 시작!':'여행 추억 🇯🇵';document.getElementById('daynote').addEventListener('input',e=>{notes[currentDay]=e.target.value;save()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeEditor()})}
 init();
