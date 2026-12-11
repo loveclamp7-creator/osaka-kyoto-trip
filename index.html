@@ -85,7 +85,7 @@
 <div id="modalwrap" class="modalwrap" onclick="if(event.target===this)closeEditor()"><div class="modal" role="dialog" aria-modal="true" aria-label="일정 편집"><h2 id="modalTitle">일정 수정</h2><form id="eventform" onsubmit="saveEvent(event)"><input type="hidden" id="editindex"/><div class="formrow"><label for="editTime">시간</label><input id="editTime" placeholder="예: 17:00~17:40" required/></div><div class="formrow"><label for="editTitle">일정 이름</label><input id="editTitle" required/></div><div class="formrow"><label for="editDesc">설명·주의사항</label><textarea id="editDesc" placeholder="예: 비가 오면 생략"></textarea></div><div class="formrow"><label for="editAccess">🧭 교통편·도보 안내 (선택)</label><textarea id="editAccess" rows="3" placeholder="어디에서 타고 내리는지, 도보 몇 분인지"></textarea></div><div class="formrow"><label for="editPlace">지도 검색어 (선택)</label><input id="editPlace" placeholder="예: HEP FIVE Osaka Japan" /></div><div class="formrow"><label for="editType">구분</label><select id="editType"><option value="regular">일반 일정</option><option value="important">중요 일정</option><option value="confirmed">예약 확정</option><option value="optional">선택 일정</option></select></div><div class="modalactions"><button type="button" class="btn outline" onclick="closeEditor()">닫기</button><div style="display:flex;gap:7px"><button type="button" id="delbtn" class="btn soft" style="display:none;color:#a54d4d" onclick="deleteEvent()">삭제</button><button type="submit" class="btn">저장</button></div></div></form></div></div><div id="toast" class="toast" role="status">저장됐어!</div>
 <script>
 const STORAGE='osaka_kyoto_public_2026_v1';
-const SITE_DATA_VERSION=13;
+const SITE_DATA_VERSION=14;
 const seedDays=[
   {
     "date": "12.16",
@@ -93,9 +93,11 @@ const seedDays=[
     "loc": "오사카 · 도착",
     "emoji": "📦",
     "title": "택배 수령 · 홋쿄쿠세이 오므라이스 · 호카 · 우메다",
-    "desc": "택배 수령·호텔 보관 후 가까운 홋쿄쿠세이 신사이바시 본점에서 이른 저녁. 호카 쇼핑 후 우메다 야경으로 연결. 파르코·다이마루는 호카 대신 고르는 선택지.",
-    "tip": "홋쿄쿠세이 본점 18:10~19:00 식사 목표(예약 미완료). 공식 현재 안내 11:30~21:30, 주문 마감은 방문 전 확인. 식당 대기가 길면 20:00에 닫는 호카 시간을 우선 재조정. 식사+호카+백화점을 모두 넣을 여유는 부족해 PARCO·다이마루는 호카 대체 선택으로 배치. 야마토 19:00 수령 마감이 최우선. 교통·식사 지연 시 크리스마스 마켓 체류 축소. 돈키·드럭스토어·다이소는 18~19일 교토 저녁에. 배송 수령이 불가능하면 18일 오전 별도 재조정 필요.",
+    "desc": "09:00 MINI 에어포트 서비스 센터 방문 후 인천공항 제2터미널로 이동해12:40 출국. 오사카 도착 후 택배 수령·호텔 보관 → 홋쿄쿠세이 저녁 → 호카 → 우메다 야경.",
+    "tip": "출국일12/16 09:00 MINI 에어포트 서비스 센터 방문 예약. 센터 위치·차량 인계·공항 이동 안내는 예약 확인서를 참고하고 인천공항 제2터미널 BX0331편12:40 출발 준비. 홋쿄쿠세이 본점18:10~19:00 식사 목표(예약 미완료). 식당 대기가 길면20:00에 닫는 호카 시간을 우선 재조정. PARCO·다이마루는 호카 대체 선택. 야마토19:00 수령 마감이 최우선. 교통·식사 지연 시 크리스마스 마켓 체류 축소. 돈키·드럭스토어·다이소는18~19일 교토 저녁에.",
     "route": [
+      "09:00 MINI 에어포트 서비스 센터 방문 · 차량 인계",
+      "인천공항 제2터미널 · BX0331 12:40 출국",
       "간사이공항 → 라피트 → 난바",
       "베셀 인 난바 체크인",
       "야마토 운수 구로몬시장 영업소(060304) 택배 수령",
@@ -108,10 +110,27 @@ const seedDays=[
     ],
     "events": [
       {
+        "t": "09:00",
+        "n": "🚗 MINI 에어포트 서비스 센터 방문 · 차량 맡기기",
+        "d": "예약 완료된 출국일 센터 방문시각. 2인 이용. 예약 안내에 따라 센터에서 차량 인계 후 인천공항 제2터미널로 이동. 센터 방문시각과 공항 도착시각은 구분.",
+        "type": "confirmed",
+        "access": "집 → 예약 확인서에 안내된 에어포트 서비스 센터. 센터 주소·차량 인계 장소·공항 이동 방법과 소요시간은 예약 안내로 확인. 방문09:00에 맞춰 출발하고 예약 확인서는 휴대폰으로 준비."
+      },
+      {
+        "t": "차량 인계 후~출국 전",
+        "n": "🛫 인천공항 제2터미널 이동 · 출국 준비",
+        "d": "출국공항은 인천국제공항 제2터미널. BX0331편12:40 출발에 맞춰 체크인·수하물 위탁·보안검색·출국심사·탑승구 이동. 센터→공항 이동시간은 예약 안내 기준으로 여유 확보.",
+        "p": "인천국제공항 제2여객터미널",
+        "type": "regular",
+        "access": "에어포트 서비스 센터 → 예약 안내에 따른 공항 이동 → 인천공항 제2여객터미널. 체크인 카운터·수하물 마감·탑승 시작시각은 항공권과 당일 전광판 확인."
+      },
+      {
         "t": "12:40",
         "n": "✈️ 한국 출발",
-        "d": "항공권 확정 출발시각. 실제 도착·입국 소요시간에 따라 이후 일정 조정",
-        "type": "confirmed"
+        "d": "BX0331 · 인천국제공항 제2터미널 출발. 항공권 확정 출발시각12:40. 실제 도착·입국 소요시간에 따라 오사카 이후 일정 조정.",
+        "type": "confirmed",
+        "p": "인천국제공항 제2여객터미널",
+        "access": "09:00 에어포트 서비스 센터 방문 후 인천공항 제2터미널에서 출국 수속.12:40 항공편 출발이며, 항공사 탑승·수하물 마감 안내에 맞춰 이동."
       },
       {
         "t": "14시대~15:30",
@@ -696,14 +715,16 @@ const seedDays=[
     "loc": "교토 → 귀국",
     "emoji": "✈️",
     "title": "후시미이나리 · 니시키시장 · 쇼핑",
-    "desc": "마지막 날은 09시 전후 출발해서 신사·시장·가와라마치 쇼핑까지. 오후엔 공항으로.",
-    "tip": "교토 호텔 체크아웃 11:00 이전. 후시미이나리·니시키시장 이후 데라마치/가와라마치 동선에서 빈티지샵 2곳만 짧게! 14:30에는 쇼핑 종료하고 짐 찾으러 가자. 하루카 16:00은 목표시각이므로 실제 티켓 조건 확인이 필요해.",
+    "desc": "마지막 날은 09시 전후 출발해서 신사·시장·가와라마치 쇼핑까지. 오후엔 공항으로. 귀국 후 인천공항 제1터미널에서 입국·수하물 수령을 마치고 MINI 에어포트 서비스 차량을 찾아 귀가.",
+    "tip": "교토 호텔 체크아웃 11:00 이전. 후시미이나리·니시키시장 이후 데라마치/가와라마치 동선에서 빈티지샵 2곳만 짧게! 14:30에는 쇼핑 종료하고 짐 찾으러 가자. 하루카 16:00은 목표시각이므로 실제 티켓 조건 확인이 필요해. 귀국편RS0380은 인천공항 제1터미널 도착. 에어포트 서비스 화면의12/20 22:45는 선택 가능한 최대시각으로 입력한 값이며 차량 수령 약속시각이 아님. 실제 도착·입국심사·수하물 수령 후 예약 안내에 따라 차량 찾기. 실제 항공편 지연·도착일 변경 시 그 시각에 맞춰 이동.",
     "route": [
       "교토타워 호텔 아넥스 체크아웃 · 짐 맡기기",
       "JR 교토 → 이나리역 · 후시미이나리",
       "니시키시장 → Little Trip to Heaven → KINDAL Kyoto → 데라마치",
       "호텔 짐 찾기 · 교토역",
-      "하루카 → 간사이공항 → 귀국"
+      "하루카 → 간사이공항 → RS0380 귀국편",
+      "인천공항 제1터미널 · 입국심사·수하물 수령",
+      "실제 귀국 후 MINI 에어포트 서비스 차량 수령 · 귀가"
     ],
     "events": [
       {
@@ -793,9 +814,24 @@ const seedDays=[
       {
         "t": "21:40",
         "n": "✈️ 귀국편 출발",
-        "d": "항공권 예약 확정시간",
+        "d": "RS0380 · 간사이공항21:40 출발, 인천국제공항 제1터미널 도착. 항공권 예약 확정 출발시간. 한국 도착·차량 수령시각은 실제 운항과 입국 수속에 따라 유동적.",
         "p": "Kansai International Airport Osaka Japan",
         "type": "confirmed"
+      },
+      {
+        "t": "귀국편 실제 도착 후",
+        "n": "🛬 인천공항 제1터미널 · 입국·수하물 수령",
+        "d": "RS0380 실제 도착 후 입국심사·수하물 수령·세관 통과. 한국 도착시각은 항공권·당일 운항 기준.",
+        "p": "인천국제공항 제1여객터미널",
+        "type": "regular",
+        "access": "귀국 항공편 인천공항 제1터미널 도착 → 입국심사 → 수하물 수령 → 세관 → 도착장. 지연·수속 대기에 따라 이후 차량 수령시간 조정."
+      },
+      {
+        "t": "입국·수하물 수령 후",
+        "n": "🚗 MINI 에어포트 서비스 차량 찾기 · 귀가",
+        "d": "입국·수하물 수령을 마친 뒤 예약 안내에 따라 연락·이동해 차량을 찾고 귀가. 차량 수령시각은 실제 입국 완료시각에 맞춰 유동적으로.",
+        "type": "important",
+        "access": "인천공항 제1터미널 도착장 → 예약 안내의 연락·이동 방법에 따라 에어포트 서비스 차량 수령 장소로 이동 → 차량 확인 후 귀가. 실제 공항 도착·입국 완료시각을 기준으로 진행."
       }
     ]
   }
@@ -1117,8 +1153,28 @@ function migrateRestaurantPlans(ds){
   day.events=out;
  }
 }
+const previousAirportPlans=[{"date":"12.16","weekday":"수","loc":"오사카 · 도착","emoji":"📦","title":"택배 수령 · 홋쿄쿠세이 오므라이스 · 호카 · 우메다","desc":"택배 수령·호텔 보관 후 가까운 홋쿄쿠세이 신사이바시 본점에서 이른 저녁. 호카 쇼핑 후 우메다 야경으로 연결. 파르코·다이마루는 호카 대신 고르는 선택지.","tip":"홋쿄쿠세이 본점 18:10~19:00 식사 목표(예약 미완료). 공식 현재 안내 11:30~21:30, 주문 마감은 방문 전 확인. 식당 대기가 길면 20:00에 닫는 호카 시간을 우선 재조정. 식사+호카+백화점을 모두 넣을 여유는 부족해 PARCO·다이마루는 호카 대체 선택으로 배치. 야마토 19:00 수령 마감이 최우선. 교통·식사 지연 시 크리스마스 마켓 체류 축소. 돈키·드럭스토어·다이소는 18~19일 교토 저녁에. 배송 수령이 불가능하면 18일 오전 별도 재조정 필요.","route":["간사이공항 → 라피트 → 난바","베셀 인 난바 체크인","야마토 운수 구로몬시장 영업소(060304) 택배 수령","베셀 인 난바 복귀 · 물품 보관","홋쿄쿠세이 신사이바시 본점 · 오므라이스 저녁","HOKA 우선 · PARCO/다이마루는 같은 시간대 대체 선택","지하철로 우메다 이동","스카이빌딩 크리스마스 마켓 · 공중정원","HEP FIVE 관람차 → 난바 도톤보리"],"events":[{"t":"12:40","n":"✈️ 한국 출발","d":"항공권 확정 출발시각. 실제 도착·입국 소요시간에 따라 이후 일정 조정","type":"confirmed"},{"t":"14시대~15:30","n":"🛬 간사이공항 도착 · 입국심사 · 수하물","d":"예상 시간대야. 비행기 지연·입국심사 대기시간에 따라 변동 가능","p":"Kansai International Airport Osaka Japan","type":"regular"},{"t":"15:30~16:30","n":"🚄 난카이 라피트 → 난바 이동","d":"승차권 구매 완료. 지정 열차 시간과 플랫폼을 확인해","p":"Nankai Namba Station Osaka Japan","type":"regular"},{"t":"16:30~16:45","n":"🏨 베셀 인 난바 체크인","d":"짐 내려놓고 수령 안내·배송조회 확인 후 바로 출발","p":"Vessel Inn Namba Osaka Japan","type":"important"},{"t":"16:45~17:05","n":"🚶 야마토 운수 구로몬시장 영업소 방문 · 이동","d":"호텔에서 도보 약 17~20분. 영업소 코드 060304 · 주소 大阪府大阪市中央区日本橋1丁目14-10 · 수요일 09:00~19:00. 택배 도착 확인 필수","p":"ヤマト運輸 黒門市場営業所 大阪 日本橋1丁目14-10","type":"important"},{"t":"17:05~17:25","n":"📦 야마토 운수 구로몬시장 영업소 택배 수령","d":"첫날 최우선! 19:00 영업 종료. 운송장 번호·신분증을 챙기고 택배가 실제 영업소에 도착했는지 먼저 확인해. 수령 시간은 배송 확정 전의 계획이야","p":"ヤマト運輸 黒門市場営業所 大阪 日本橋1丁目14-10","type":"important"},{"t":"17:25~18:00","n":"🚶 베셀 인 난바 복귀 · 택배 보관","d":"받은 물품을 호텔에서 안전하게 보관하고 쇼핑·야경 준비","p":"Vessel Inn Namba Osaka Japan","type":"important"},{"t":"18:00~18:10","n":"🚶 호텔 → 홋쿄쿠세이 신사이바시 본점","d":"택배를 호텔에 둔 뒤 식당으로 이동. 베셀 인 난바에서 도보 약5~10분 예상.","p":"北極星 心斎橋本店 大阪市中央区西心斎橋2-7-27","type":"regular","access":"베셀 인 난바(道頓堀2-2-18) → 도톤보리강 북쪽·니시신사이바시 방향으로 도보 약5~10분 예상. 같은 이름의 다른 지점 대신 西心斎橋2-7-27 본점으로 지도 확인."},{"t":"18:10~19:00 목표","n":"🍳 홋쿄쿠세이 신사이바시 본점 · 오므라이스","d":"16일 저녁은 요청한 본점에서 오므라이스. 공식 현재 안내 11:30~21:30. 대기·주문·식사에 따라 종료시각 변동, 예약 미완료. 19:00 전후 식사를 마쳐 20:00 폐점인 호카로 이동. 긴 대기 시 직원에게 예상 대기를 확인하고 쇼핑·야경 순서 재조정.","p":"北極星 心斎橋本店 大阪市中央区西心斎橋2-7-27","type":"important","access":"주소 大阪市中央区西心斎橋2-7-27. 식후 HOKA(南船場3-5-11)까지 북쪽으로 도보 약15~20분 예상. 공식 매장 https://www.hokkyokusei.online/shinsaibashi · 주문 마감은 방문 전 재확인."},{"t":"19:00~19:20","n":"👟 호카 신사이바시 이동","d":"홋쿄쿠세이 식후 호카까지 도보 약15~20분 예상. 20:00 마감 전에 쇼핑 시간 확보.","p":"HOKA Osaka Shinsaibashi Japan","type":"regular","access":"홋쿄쿠세이 신사이바시 본점(西心斎橋2-7-27) → HOKA(南船場3-5-11) 북쪽 방향으로 도보 약15~20분 예상. 신사이바시스지 상점가 또는 미도스지 주변 길 이용, 지도 경로 확인."},{"t":"19:20~19:55","n":"👟 HOKA 신사이바시 쇼핑","d":"20:00 폐점 전 신발 쇼핑 약35분. 모델·사이즈를 미리 골라 두기. 오므라이스 식사 후 쇼핑이므로 피팅·구매할 품목 위주로 집중. 식당 대기가 길면 확보 시간이 줄어들 수 있음.","p":"HOKA Osaka Shinsaibashi Japan","type":"important"},{"t":"19:20~19:55 · 호카 대체","n":"🛍️ 신사이바시 PARCO / 다이마루 (택1)","d":"호카 쇼핑을 생략할 때 대신 선택. 파르코·다이마루 중 한 건물에서 보고 싶은 매장 위주로 약35분. 일반 쇼핑층 20:00 마감. 첫날 식사·야경 시간을 지키기 위한 대체 선택지.","p":"Shinsaibashi PARCO Osaka Japan","type":"optional","access":"홋쿄쿠세이 본점 → 신사이바시 PARCO·다이마루 도보 약10~15분 예상. 두 건물은 인접. 호카와 같은 시간대의 대체 선택이며19:55 전후 우메다로 출발."},{"t":"19:55~20:35","n":"🚇 신사이바시 → 우메다 스카이빌딩 이동","d":"미도스지선 신사이바시→우메다 이동 뒤 스카이빌딩까지 도보. 환승·길 찾기 여유 포함","p":"Umeda Sky Building Osaka Japan","type":"regular"},{"t":"20:35~20:50","n":"🎄 크리스마스 마켓 · 트리 구경","d":"저녁은 홋쿄쿠세이에서 먹고, 여기서는 트리 사진·가벼운 먹거리 위주 약15분. 음식 주문21:30·부스22:00 종료 안내. 쇼핑·교통이 밀리면 짧게 보고 전망대·관람차 시간 확보.","p":"Umeda Sky Building Christmas Market Osaka Japan","type":"important"},{"t":"20:50~21:30","n":"🌃 우메다 공중정원 전망대","d":"22:00 마지막 입장 · 22:30 종료. 줄이 길면 체류 시간을 줄이고 관람차 시간 확보","p":"Kuchu Teien Observatory Osaka Japan","type":"important"},{"t":"21:30~21:55","n":"🚶 공중정원 → HEP FIVE 이동","d":"도보 약 20~25분. 신호대기·혼잡 감안","p":"HEP FIVE Osaka Japan","type":"regular"},{"t":"21:55~22:25","n":"🎡 HEP FIVE 관람차","d":"매우 중요한 일정! 마지막 탑승 22:45이므로 대기시간까지 고려","p":"HEP FIVE Ferris Wheel Osaka Japan","type":"important"},{"t":"22:25~23:05","n":"🚇 우메다 → 난바 복귀","d":"미도스지선 이용. 막차 시간과 현지 교통상황 확인","p":"Namba Station Osaka Japan","type":"regular"},{"t":"23:05 이후","n":"🌉 도톤보리·글리코상·에비스다리·야식","d":"도톤보리 야경·야식은 체력에 따라 선택. 돈키 쇼핑은 여기서 필수로 넣지 않고 18~19일 교토 호텔 근처로 배치. 다음 날 USJ를 위해 늦은 밤 쇼핑은 생략 가능.","p":"Dotonbori Ebisu Bridge Osaka Japan","type":"optional"}]},{"date":"12.20","weekday":"일","loc":"교토 → 귀국","emoji":"✈️","title":"후시미이나리 · 니시키시장 · 쇼핑","desc":"마지막 날은 09시 전후 출발해서 신사·시장·가와라마치 쇼핑까지. 오후엔 공항으로.","tip":"교토 호텔 체크아웃 11:00 이전. 후시미이나리·니시키시장 이후 데라마치/가와라마치 동선에서 빈티지샵 2곳만 짧게! 14:30에는 쇼핑 종료하고 짐 찾으러 가자. 하루카 16:00은 목표시각이므로 실제 티켓 조건 확인이 필요해.","route":["교토타워 호텔 아넥스 체크아웃 · 짐 맡기기","JR 교토 → 이나리역 · 후시미이나리","니시키시장 → Little Trip to Heaven → KINDAL Kyoto → 데라마치","호텔 짐 찾기 · 교토역","하루카 → 간사이공항 → 귀국"],"events":[{"t":"08:00~09:00","n":"기상 · 짐 정리 · 체크아웃","d":"체크아웃 11시 전에 완료, 캐리어 보관 요청","p":"Kyoto Tower Hotel Annex Kyoto Japan","type":"important"},{"t":"09:00~09:25","n":"🚆 교토역 → 이나리역","d":"JR 나라선 보통열차(이나리 정차편) 이용","p":"Fushimi Inari Taisha Kyoto Japan","type":"regular"},{"t":"09:25~10:45","n":"⛩️ 후시미이나리 신사 · 센본도리이","d":"정상까지 오르지 않고 중간까지 구경하고 내려오기","p":"Fushimi Inari Taisha Kyoto Japan","type":"important"},{"t":"10:45~11:20","n":"니시키시장으로 이동","d":"게이한 전철·도보 또는 환승, 정체 여유 확보","p":"Nishiki Market Kyoto Japan","type":"regular"},{"t":"11:20~12:20","n":"🍡 니시키시장 먹거리","d":"점심 겸 시장 구경. 일요일 혼잡 예상","p":"Nishiki Market Kyoto Japan","type":"important"},{"t":"12:20~12:55","n":"👗 Little Trip to Heaven Kyoto 빈티지샵","d":"니시키시장 근처 데라마치 상점가에서 유럽 감성 빈티지 옷·가방·액세서리 구경. 일요일 11:00~21:00 안내","p":"Little Trip to Heaven Kyoto 296 Higashidaimonjicho Kyoto Japan","type":"optional"},{"t":"13:00~13:35","n":"👜 KINDAL 교토 빈티지·중고 브랜드","d":"데라마치 상점가 안에서 중고 디자이너 의류·가방·소품 둘러보기. 일요일 11:00~20:00 안내","p":"kindal Kyoto 282 Enpukujimaecho Kyoto Japan","type":"optional"},{"t":"13:35~14:30","n":"🛍️ 가와라마치·데라마치 자유 쇼핑","d":"앞 두 빈티지샵이 취향이 아니면 생략하고 상점가·다카시마야·드럭스토어 위주로 구경. 늦어도 14:30 출발","p":"Shijo Kawaramachi Kyoto Japan","type":"important"},{"t":"14:30~15:20","n":"교토역 복귀 · 캐리어 수령","d":"대중교통/짐 수령 시간을 넉넉히 확보","p":"Kyoto Tower Hotel Annex Kyoto Japan","type":"important"},{"t":"15:20~15:50","n":"JR 교토역 · 하루카 탑승 준비","d":"홈 확인·간식·화장실. 구매 티켓의 실제 이용조건 확인","p":"Kyoto Station Kyoto Japan","type":"regular"},{"t":"16:00 전후","n":"🚄 JR 하루카 → 간사이공항","d":"기존 구매권 이용 예정. 실제 탑승 열차를 확인해","p":"Kyoto Station Kyoto Japan","type":"important"},{"t":"17:20 전후","n":"간사이공항 도착 목표","d":"출국·면세·식사에 충분한 여유 확보","p":"Kansai International Airport Osaka Japan","type":"regular"},{"t":"21:40","n":"✈️ 귀국편 출발","d":"항공권 예약 확정시간","p":"Kansai International Airport Osaka Japan","type":"confirmed"}]}];
+function migrateAirportPlans(ds){
+ const cp=v=>JSON.parse(JSON.stringify(v));
+ for(const prev of previousAirportPlans){
+  const day=ds.find(d=>d.date===prev.date),next=seedDays.find(d=>d.date===prev.date);
+  if(!day||!Array.isArray(day.events))continue;
+  for(const k of ['title','desc','tip','route'])if(JSON.stringify(day[k])===JSON.stringify(prev[k]))day[k]=cp(next[k]);
+  const oldByName=new Map(prev.events.map(e=>[e.n,e])),savedByName=new Map(day.events.map(e=>[e.n,e])),out=[];
+  for(const fresh of next.events){
+   const before=oldByName.get(fresh.n),saved=savedByName.get(fresh.n);
+   if(before&&!saved)continue;
+   if(!saved){out.push(cp(fresh));continue;}
+   const merged=cp(saved);
+   if(before)for(const k of new Set([...Object.keys(before),...Object.keys(fresh)]))if(JSON.stringify(saved[k])===JSON.stringify(before[k])){if(fresh[k]===undefined)delete merged[k];else merged[k]=cp(fresh[k]);}
+   out.push(merged);
+  }
+  for(const saved of day.events)if(!next.events.some(e=>e.n===saved.n)){const before=oldByName.get(saved.n);if(!before||JSON.stringify(before)!==JSON.stringify(saved))out.push(cp(saved));}
+  day.events=out;
+ }
+}
 function normalizeVintageName(ds){for(const day of ds||[])for(const e of day.events||[]){if(e.n?.includes('SALAMANCA VINTAGE'))e.n=e.n.replace('SALAMANCA VINTAGE','SAMALANCA VINTAGE');if(e.p?.includes('SALAMANCA VINTAGE'))e.p=e.p.replace('SALAMANCA VINTAGE','SAMALANCA VINTAGE');}}
-function load(){try{const x=JSON.parse(localStorage.getItem(STORAGE)||'null');if(x){if(Array.isArray(x.data)&&x.data.length===5){data=x.data;if((x.version||1)<3){for(const i of [0,2,3,4])data[i]=JSON.parse(JSON.stringify(seedDays[i]));if((x.version||1)<2)data[1]=JSON.parse(JSON.stringify(seedDays[1]));}else if((x.version||1)<5){data[0]=JSON.parse(JSON.stringify(seedDays[0]));}if((x.version||1)<6)migrateShoppingPlans(data);if((x.version||1)<8)migrateUsjLimitedPlans(data);if((x.version||1)<9)migrateUsjRoutePlans(data);if((x.version||1)<10)migrateDiningShoppingPlans(data);if((x.version||1)<11)migrateUsjMealPlans(data);if((x.version||1)<12)migrateDaisoPlans(data);if((x.version||1)<13)migrateRestaurantPlans(data);normalizeVintageName(data);if(needsDayOneMigration(data[0]))data[0]=JSON.parse(JSON.stringify(seedDays[0]));}notes=x.notes||{};checked=x.checked||{};if(x.fx)document.getElementById('fx').value=x.fx;if(x.yenBudget)document.getElementById('yenBudget').value=x.yenBudget}}catch(e){}}
+function load(){try{const x=JSON.parse(localStorage.getItem(STORAGE)||'null');if(x){if(Array.isArray(x.data)&&x.data.length===5){data=x.data;if((x.version||1)<3){for(const i of [0,2,3,4])data[i]=JSON.parse(JSON.stringify(seedDays[i]));if((x.version||1)<2)data[1]=JSON.parse(JSON.stringify(seedDays[1]));}else if((x.version||1)<5){data[0]=JSON.parse(JSON.stringify(seedDays[0]));}if((x.version||1)<6)migrateShoppingPlans(data);if((x.version||1)<8)migrateUsjLimitedPlans(data);if((x.version||1)<9)migrateUsjRoutePlans(data);if((x.version||1)<10)migrateDiningShoppingPlans(data);if((x.version||1)<11)migrateUsjMealPlans(data);if((x.version||1)<12)migrateDaisoPlans(data);if((x.version||1)<13)migrateRestaurantPlans(data);if((x.version||1)<14)migrateAirportPlans(data);normalizeVintageName(data);if(needsDayOneMigration(data[0]))data[0]=JSON.parse(JSON.stringify(seedDays[0]));}notes=x.notes||{};checked=x.checked||{};if(x.fx)document.getElementById('fx').value=x.fx;if(x.yenBudget)document.getElementById('yenBudget').value=x.yenBudget}}catch(e){}}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function mapUrl(p){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p)}
 function setView(v,btn){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===btn));document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===v));if(v==='checklist')renderChecks();if(v==='bookings'){renderPayments();calculate();}window.scrollTo({top:275,behavior:'smooth'})}
@@ -1185,7 +1241,7 @@ function checkKey(g,i){return `${g}-${i}`};function isChecked(g,i,def){let k=che
 function checkToggle(g,i,v){checked[checkKey(g,i)]=v;save();renderChecks()}
 function renderChecks(){let done=0,total=0;document.getElementById('checks').innerHTML=checkGroups.map((g,gi)=>`<div class="panel checkgroup"><h3>${esc(g.title)}</h3>${g.items.map((x,ii)=>{total++;let c=isChecked(gi,ii,x[1]);if(c)done++;return `<label class="checkline ${c?'checked':''}"><input type="checkbox" ${c?'checked':''} onchange="checkToggle(${gi},${ii},this.checked)"/><span>${esc(x[0])}</span></label>`}).join('')}</div>`).join('');document.getElementById('checkcount').textContent=done+'/'+total+' 완료';document.getElementById('pct').textContent=Math.round(done/total*100)+'% 완료';document.getElementById('bar').style.width=(done/total*100)+'%'}
 function exportData(){notes[currentDay]=document.getElementById('daynote').value;let str=JSON.stringify({version:SITE_DATA_VERSION,data,notes,checked,fx:document.getElementById('fx').value,yenBudget:document.getElementById('yenBudget').value,createdAt:new Date().toISOString()},null,2);let a=document.createElement('a'),blob=new Blob([str],{type:'application/json'});a.href=URL.createObjectURL(blob);a.download='osaka_kyoto_2026_backup.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000);showToast('여행 데이터 백업을 저장했어!')}
-function importData(ev){const f=ev.target.files?.[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{try{let x=JSON.parse(reader.result);if(!Array.isArray(x.data)||x.data.length!==5)throw Error('올바른 여행 데이터가 아니야');data=x.data;if((x.version||1)<3){for(const i of [0,2,3,4])data[i]=JSON.parse(JSON.stringify(seedDays[i]));if((x.version||1)<2)data[1]=JSON.parse(JSON.stringify(seedDays[1]));}else if((x.version||1)<5){data[0]=JSON.parse(JSON.stringify(seedDays[0]));}if((x.version||1)<6)migrateShoppingPlans(data);if((x.version||1)<8)migrateUsjLimitedPlans(data);if((x.version||1)<9)migrateUsjRoutePlans(data);if((x.version||1)<10)migrateDiningShoppingPlans(data);if((x.version||1)<11)migrateUsjMealPlans(data);if((x.version||1)<12)migrateDaisoPlans(data);if((x.version||1)<13)migrateRestaurantPlans(data);normalizeVintageName(data);if(needsDayOneMigration(data[0]))data[0]=JSON.parse(JSON.stringify(seedDays[0]));notes=x.notes||{};checked=x.checked||{};if(x.fx)document.getElementById('fx').value=x.fx;if(x.yenBudget)document.getElementById('yenBudget').value=x.yenBudget;currentDay=0;save();renderDays();renderDay();renderChecks();renderPayments();calculate();showToast('백업을 복원했어!')}catch(e){alert('백업 파일을 열 수 없어: '+e.message)}};reader.readAsText(f);ev.target.value=''}
+function importData(ev){const f=ev.target.files?.[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{try{let x=JSON.parse(reader.result);if(!Array.isArray(x.data)||x.data.length!==5)throw Error('올바른 여행 데이터가 아니야');data=x.data;if((x.version||1)<3){for(const i of [0,2,3,4])data[i]=JSON.parse(JSON.stringify(seedDays[i]));if((x.version||1)<2)data[1]=JSON.parse(JSON.stringify(seedDays[1]));}else if((x.version||1)<5){data[0]=JSON.parse(JSON.stringify(seedDays[0]));}if((x.version||1)<6)migrateShoppingPlans(data);if((x.version||1)<8)migrateUsjLimitedPlans(data);if((x.version||1)<9)migrateUsjRoutePlans(data);if((x.version||1)<10)migrateDiningShoppingPlans(data);if((x.version||1)<11)migrateUsjMealPlans(data);if((x.version||1)<12)migrateDaisoPlans(data);if((x.version||1)<13)migrateRestaurantPlans(data);if((x.version||1)<14)migrateAirportPlans(data);normalizeVintageName(data);if(needsDayOneMigration(data[0]))data[0]=JSON.parse(JSON.stringify(seedDays[0]));notes=x.notes||{};checked=x.checked||{};if(x.fx)document.getElementById('fx').value=x.fx;if(x.yenBudget)document.getElementById('yenBudget').value=x.yenBudget;currentDay=0;save();renderDays();renderDay();renderChecks();renderPayments();calculate();showToast('백업을 복원했어!')}catch(e){alert('백업 파일을 열 수 없어: '+e.message)}};reader.readAsText(f);ev.target.value=''}
 function showToast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.add('show');clearTimeout(window.__toast);window.__toast=setTimeout(()=>t.classList.remove('show'),2100)}
 function init(){load();renderDays();renderDay();renderChecks();renderPayments();calculate();let today=new Date(),start=new Date('2026-12-16T00:00:00+09:00');let diff=Math.ceil((start-today)/86400000);document.getElementById('counter').textContent=diff>0?'D-'+diff:diff===0?'여행 시작!':'여행 추억 🇯🇵';document.getElementById('daynote').addEventListener('input',e=>{notes[currentDay]=e.target.value;save()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeEditor()})}
 init();
