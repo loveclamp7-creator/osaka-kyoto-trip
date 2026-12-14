@@ -140,7 +140,7 @@
 <div id="modalwrap" class="modalwrap" onclick="if(event.target===this)closeEditor()"><div class="modal" role="dialog" aria-modal="true" aria-label="일정 편집"><h2 id="modalTitle">일정 수정</h2><form id="eventform" onsubmit="saveEvent(event)"><input type="hidden" id="editindex"/><div class="formrow"><label for="editTime">시간</label><input id="editTime" placeholder="예: 17:00~17:40" required/></div><div class="formrow"><label for="editTitle">일정 이름</label><input id="editTitle" required/></div><div class="formrow"><label for="editDesc">설명·주의사항</label><textarea id="editDesc" placeholder="예: 비가 오면 생략"></textarea></div><div class="formrow"><label for="editAccess">🧭 교통편·도보 안내 (선택)</label><textarea id="editAccess" rows="3" placeholder="어디에서 타고 내리는지, 도보 몇 분인지"></textarea></div><div class="formrow"><label for="editPlace">지도 검색어 (선택)</label><input id="editPlace" placeholder="예: HEP FIVE Osaka Japan" /></div><div class="formrow"><label for="editType">구분</label><select id="editType"><option value="regular">일반 일정</option><option value="important">중요 일정</option><option value="confirmed">예약 확정</option><option value="optional">선택 일정</option></select></div><div class="modalactions"><button type="button" class="btn outline" onclick="closeEditor()">닫기</button><div style="display:flex;gap:7px"><button type="button" id="delbtn" class="btn soft" style="display:none;color:#a54d4d" onclick="deleteEvent()">삭제</button><button type="submit" class="btn">저장</button></div></div></form></div></div><div id="toast" class="toast" role="status">저장됐어!</div>
 <script>
 const STORAGE='osaka_kyoto_public_2026_v1';
-const SITE_DATA_VERSION=14;
+const SITE_DATA_VERSION=15;
 const seedDays=[
   {
     "date": "12.16",
@@ -503,8 +503,8 @@ const seedDays=[
     "loc": "오사카 → 교토",
     "emoji": "⛩️",
     "title": "난바 야사카 · 카니도라쿠 점심 · 청수사 · 기온",
-    "desc": "10:00 체크아웃·짐 보관 → 난바 야사카 → 11:00 카니도라쿠 본점 점심 목표 → 짐 찾고 13시 전후 교토 출발. 신사이바시 쇼핑은 첫날로 이동. 밤에는 호텔 근처 드럭스토어·돈키.",
-    "tip": "카니도라쿠 11:00은 예약 전 목표이며 좌석 미확보. 식사는 90분 배정, 점심 히요리 1인5,500엔 후보(음료 별도). 18일 오전 쇼핑을 빼야 청수사 오후 관광이 가능해. 늦잠·식사 지연 시 산조 빈티지샵부터 생략. 교토 밤 쇼핑은 마츠키요23:00 마감 → 돈키 익일01:00 마감 순서, 귀가는 자정 전 목표.",
+    "desc": "10:00 체크아웃·짐 보관 → 난바 야사카 → 11:00 카니도라쿠 본점 점심 예약 확정 → 짐 찾고 13시 전후 교토 출발. 신사이바시 쇼핑은 첫날로 이동. 밤에는 호텔 근처 드럭스토어·돈키.",
+    "tip": "카니도라쿠 도톤보리 본점 11:00, 2명 예약 확정. 메뉴는 당일 주문. 식사는 90분 배정, 점심 히요리 1인5,500엔 후보(음료 별도). 18일 오전 쇼핑을 빼야 청수사 오후 관광이 가능해. 늦잠·식사 지연 시 산조 빈티지샵부터 생략. 교토 밤 쇼핑은 마츠키요23:00 마감 → 돈키 익일01:00 마감 순서, 귀가는 자정 전 목표.",
     "route": [
       "10:00 체크아웃 · 캐리어 호텔 보관",
       "난바 야사카 신사 → 카니도라쿠 도톤보리 본점",
@@ -549,10 +549,10 @@ const seedDays=[
       {
         "t": "11:00~12:30 목표",
         "n": "🦀 카니도라쿠 도톤보리 본점 · 점심",
-        "d": "예약 전 계획·좌석 미확보! 점심 히요리 1인5,500엔 후보: 게 전채·회·차완무시·그라탱·튀김·솥밥·디저트. 2인 음식값11,000엔 + 음료. 90분은 일정상 배정 시간이며 제공시간 보장 아님. 교토 이동 때문에 12:30 전후 마무리 목표.",
+        "d": "11:00, 2명 예약 확정. 메뉴는 당일 주문. 점심 히요리 1인5,500엔 후보: 게 전채·회·차완무시·그라탱·튀김·솥밥·디저트. 2인 음식값11,000엔 + 음료. 90분은 일정상 배정 시간이며 제공시간 보장 아님. 교토 이동 때문에 12:30 전후 마무리 목표.",
         "p": "かに道楽 道頓堀本店 大阪市中央区道頓堀1-6-18",
-        "type": "important",
-        "access": "본점11:00 개점, 점심 메뉴 주문16:00까지. 예약·메뉴 https://r.gnavi.co.jp/plan/k9cjc4t20000/plan-reserve/plan/plan_list/ 。여행일11시2인 좌석은 별도 확인 필요."
+        "type": "confirmed",
+        "access": "입구에서 예약 확인 메일 제시. 메뉴는 현장에서 주문. 점심 메뉴 주문은 16:00까지."
       },
       {
         "t": "12:30~13:00",
@@ -770,15 +770,15 @@ const seedDays=[
     "loc": "교토 → 귀국",
     "emoji": "✈️",
     "title": "후시미이나리 · 니시키시장 · 쇼핑",
-    "desc": "마지막 날은 09시 전후 출발해서 신사·시장·가와라마치 쇼핑까지. 오후엔 공항으로. 귀국 후 인천공항 제1터미널에서 입국·수하물 수령을 마치고 MINI 에어포트 서비스 차량을 찾아 귀가.",
-    "tip": "교토 호텔 체크아웃 11:00 이전. 후시미이나리·니시키시장 이후 데라마치/가와라마치 동선에서 빈티지샵 2곳만 짧게! 14:30에는 쇼핑 종료하고 짐 찾으러 가자. 하루카 16:00은 목표시각이므로 실제 티켓 조건 확인이 필요해. 귀국편RS0380은 인천공항 제1터미널 도착. 에어포트 서비스 화면의12/20 22:45는 선택 가능한 최대시각으로 입력한 값이며 차량 수령 약속시각이 아님. 실제 도착·입국심사·수하물 수령 후 예약 안내에 따라 차량 찾기. 실제 항공편 지연·도착일 변경 시 그 시각에 맞춰 이동.",
+    "desc": "마지막 날은 09시 전후 출발해서 신사·시장·가와라마치 쇼핑까지. 오후엔 공항으로. 귀국 후 인천공항 제2터미널에서 입국·수하물 수령을 마치고 MINI 에어포트 서비스 차량을 찾아 귀가.",
+    "tip": "교토 호텔 체크아웃 11:00 이전. 후시미이나리·니시키시장 이후 데라마치/가와라마치 동선에서 빈티지샵 2곳만 짧게! 14:30에는 쇼핑 종료하고 짐 찾으러 가자. 하루카 16:00은 목표시각이므로 실제 티켓 조건 확인이 필요해. 귀국편 RS0380은 인천공항 제2터미널 도착 예정. 전자항공권에서 최종 확인. 에어포트 서비스 화면의12/20 22:45는 선택 가능한 최대시각으로 입력한 값이며 차량 수령 약속시각이 아님. 실제 도착·입국심사·수하물 수령 후 예약 안내에 따라 차량 찾기. 실제 항공편 지연·도착일 변경 시 그 시각에 맞춰 이동.",
     "route": [
       "교토타워 호텔 아넥스 체크아웃 · 짐 맡기기",
       "JR 교토 → 이나리역 · 후시미이나리",
       "니시키시장 → Little Trip to Heaven → KINDAL Kyoto → 데라마치",
       "호텔 짐 찾기 · 교토역",
       "하루카 → 간사이공항 → RS0380 귀국편",
-      "인천공항 제1터미널 · 입국심사·수하물 수령",
+      "인천공항 제2터미널 · 입국심사·수하물 수령",
       "실제 귀국 후 MINI 에어포트 서비스 차량 수령 · 귀가"
     ],
     "events": [
@@ -869,24 +869,24 @@ const seedDays=[
       {
         "t": "21:40",
         "n": "✈️ 귀국편 출발",
-        "d": "RS0380 · 간사이공항21:40 출발, 인천국제공항 제1터미널 도착. 항공권 예약 확정 출발시간. 한국 도착·차량 수령시각은 실제 운항과 입국 수속에 따라 유동적.",
+        "d": "RS0380 · 간사이공항21:40 출발, 인천국제공항 제2터미널 도착 예정(전자항공권 확인). 항공권 예약 확정 출발시간. 한국 도착·차량 수령시각은 실제 운항과 입국 수속에 따라 유동적.",
         "p": "Kansai International Airport Osaka Japan",
         "type": "confirmed"
       },
       {
         "t": "귀국편 실제 도착 후",
-        "n": "🛬 인천공항 제1터미널 · 입국·수하물 수령",
+        "n": "🛬 인천공항 제2터미널 · 입국·수하물 수령",
         "d": "RS0380 실제 도착 후 입국심사·수하물 수령·세관 통과. 한국 도착시각은 항공권·당일 운항 기준.",
-        "p": "인천국제공항 제1여객터미널",
+        "p": "인천국제공항 제2여객터미널",
         "type": "regular",
-        "access": "귀국 항공편 인천공항 제1터미널 도착 → 입국심사 → 수하물 수령 → 세관 → 도착장. 지연·수속 대기에 따라 이후 차량 수령시간 조정."
+        "access": "귀국 항공편 인천공항 제2터미널 도착 → 입국심사 → 수하물 수령 → 세관 → 도착장. 지연·수속 대기에 따라 이후 차량 수령시간 조정."
       },
       {
         "t": "입국·수하물 수령 후",
         "n": "🚗 MINI 에어포트 서비스 차량 찾기 · 귀가",
         "d": "입국·수하물 수령을 마친 뒤 예약 안내에 따라 연락·이동해 차량을 찾고 귀가. 차량 수령시각은 실제 입국 완료시각에 맞춰 유동적으로.",
         "type": "important",
-        "access": "인천공항 제1터미널 도착장 → 예약 안내의 연락·이동 방법에 따라 에어포트 서비스 차량 수령 장소로 이동 → 차량 확인 후 귀가. 실제 공항 도착·입국 완료시각을 기준으로 진행."
+        "access": "인천공항 제2터미널 도착장 → 예약 안내의 연락·이동 방법에 따라 에어포트 서비스 차량 수령 장소로 이동 → 차량 확인 후 귀가. 실제 공항 도착·입국 완료시각을 기준으로 진행."
       }
     ]
   }
@@ -1613,7 +1613,22 @@ function migrateAirportPlans(ds){
  }
 }
 function normalizeVintageName(ds){for(const day of ds||[])for(const e of day.events||[]){if(e.n?.includes('SALAMANCA VINTAGE'))e.n=e.n.replace('SALAMANCA VINTAGE','SAMALANCA VINTAGE');if(e.p?.includes('SALAMANCA VINTAGE'))e.p=e.p.replace('SALAMANCA VINTAGE','SAMALANCA VINTAGE');}}
-function load(){try{const x=JSON.parse(localStorage.getItem(STORAGE)||'null');if(x){if(Array.isArray(x.data)&&x.data.length===5){data=x.data;if((x.version||1)<3){for(const i of [0,2,3,4])data[i]=JSON.parse(JSON.stringify(seedDays[i]));if((x.version||1)<2)data[1]=JSON.parse(JSON.stringify(seedDays[1]));}else if((x.version||1)<5){data[0]=JSON.parse(JSON.stringify(seedDays[0]));}if((x.version||1)<6)migrateShoppingPlans(data);if((x.version||1)<8)migrateUsjLimitedPlans(data);if((x.version||1)<9)migrateUsjRoutePlans(data);if((x.version||1)<10)migrateDiningShoppingPlans(data);if((x.version||1)<11)migrateUsjMealPlans(data);if((x.version||1)<12)migrateDaisoPlans(data);if((x.version||1)<13)migrateRestaurantPlans(data);if((x.version||1)<14)migrateAirportPlans(data);normalizeVintageName(data);if(needsDayOneMigration(data[0]))data[0]=JSON.parse(JSON.stringify(seedDays[0]));}notes=x.notes||{};checked=x.checked||{};if(x.fx)document.getElementById('fx').value=x.fx;if(x.yenBudget)document.getElementById('yenBudget').value=x.yenBudget}}catch(e){}}
+function migrateBookingFacts(ds){
+  const changes=[["12.18",null,"desc","10:00 체크아웃·짐 보관 → 난바 야사카 → 11:00 카니도라쿠 본점 점심 목표 → 짐 찾고 13시 전후 교토 출발. 신사이바시 쇼핑은 첫날로 이동. 밤에는 호텔 근처 드럭스토어·돈키.","10:00 체크아웃·짐 보관 → 난바 야사카 → 11:00 카니도라쿠 본점 점심 예약 확정 → 짐 찾고 13시 전후 교토 출발. 신사이바시 쇼핑은 첫날로 이동. 밤에는 호텔 근처 드럭스토어·돈키."],["12.18",null,"tip","카니도라쿠 11:00은 예약 전 목표이며 좌석 미확보. 식사는 90분 배정, 점심 히요리 1인5,500엔 후보(음료 별도). 18일 오전 쇼핑을 빼야 청수사 오후 관광이 가능해. 늦잠·식사 지연 시 산조 빈티지샵부터 생략. 교토 밤 쇼핑은 마츠키요23:00 마감 → 돈키 익일01:00 마감 순서, 귀가는 자정 전 목표.","카니도라쿠 도톤보리 본점 11:00, 2명 예약 확정. 메뉴는 당일 주문. 식사는 90분 배정, 점심 히요리 1인5,500엔 후보(음료 별도). 18일 오전 쇼핑을 빼야 청수사 오후 관광이 가능해. 늦잠·식사 지연 시 산조 빈티지샵부터 생략. 교토 밤 쇼핑은 마츠키요23:00 마감 → 돈키 익일01:00 마감 순서, 귀가는 자정 전 목표."],["12.18","🦀 카니도라쿠 도톤보리 본점 · 점심","d","예약 전 계획·좌석 미확보! 점심 히요리 1인5,500엔 후보: 게 전채·회·차완무시·그라탱·튀김·솥밥·디저트. 2인 음식값11,000엔 + 음료. 90분은 일정상 배정 시간이며 제공시간 보장 아님. 교토 이동 때문에 12:30 전후 마무리 목표.","11:00, 2명 예약 확정. 메뉴는 당일 주문. 점심 히요리 1인5,500엔 후보: 게 전채·회·차완무시·그라탱·튀김·솥밥·디저트. 2인 음식값11,000엔 + 음료. 90분은 일정상 배정 시간이며 제공시간 보장 아님. 교토 이동 때문에 12:30 전후 마무리 목표."],["12.18","🦀 카니도라쿠 도톤보리 본점 · 점심","type","important","confirmed"],["12.18","🦀 카니도라쿠 도톤보리 본점 · 점심","access","본점11:00 개점, 점심 메뉴 주문16:00까지. 예약·메뉴 https://r.gnavi.co.jp/plan/k9cjc4t20000/plan-reserve/plan/plan_list/ 。여행일11시2인 좌석은 별도 확인 필요.","입구에서 예약 확인 메일 제시. 메뉴는 현장에서 주문. 점심 메뉴 주문은 16:00까지."],["12.20",null,"desc","마지막 날은 09시 전후 출발해서 신사·시장·가와라마치 쇼핑까지. 오후엔 공항으로. 귀국 후 인천공항 제1터미널에서 입국·수하물 수령을 마치고 MINI 에어포트 서비스 차량을 찾아 귀가.","마지막 날은 09시 전후 출발해서 신사·시장·가와라마치 쇼핑까지. 오후엔 공항으로. 귀국 후 인천공항 제2터미널에서 입국·수하물 수령을 마치고 MINI 에어포트 서비스 차량을 찾아 귀가."],["12.20",null,"tip","교토 호텔 체크아웃 11:00 이전. 후시미이나리·니시키시장 이후 데라마치/가와라마치 동선에서 빈티지샵 2곳만 짧게! 14:30에는 쇼핑 종료하고 짐 찾으러 가자. 하루카 16:00은 목표시각이므로 실제 티켓 조건 확인이 필요해. 귀국편RS0380은 인천공항 제1터미널 도착. 에어포트 서비스 화면의12/20 22:45는 선택 가능한 최대시각으로 입력한 값이며 차량 수령 약속시각이 아님. 실제 도착·입국심사·수하물 수령 후 예약 안내에 따라 차량 찾기. 실제 항공편 지연·도착일 변경 시 그 시각에 맞춰 이동.","교토 호텔 체크아웃 11:00 이전. 후시미이나리·니시키시장 이후 데라마치/가와라마치 동선에서 빈티지샵 2곳만 짧게! 14:30에는 쇼핑 종료하고 짐 찾으러 가자. 하루카 16:00은 목표시각이므로 실제 티켓 조건 확인이 필요해. 귀국편 RS0380은 인천공항 제2터미널 도착 예정. 전자항공권에서 최종 확인. 에어포트 서비스 화면의12/20 22:45는 선택 가능한 최대시각으로 입력한 값이며 차량 수령 약속시각이 아님. 실제 도착·입국심사·수하물 수령 후 예약 안내에 따라 차량 찾기. 실제 항공편 지연·도착일 변경 시 그 시각에 맞춰 이동."],["12.20",null,"route",["교토타워 호텔 아넥스 체크아웃 · 짐 맡기기","JR 교토 → 이나리역 · 후시미이나리","니시키시장 → Little Trip to Heaven → KINDAL Kyoto → 데라마치","호텔 짐 찾기 · 교토역","하루카 → 간사이공항 → RS0380 귀국편","인천공항 제1터미널 · 입국심사·수하물 수령","실제 귀국 후 MINI 에어포트 서비스 차량 수령 · 귀가"],["교토타워 호텔 아넥스 체크아웃 · 짐 맡기기","JR 교토 → 이나리역 · 후시미이나리","니시키시장 → Little Trip to Heaven → KINDAL Kyoto → 데라마치","호텔 짐 찾기 · 교토역","하루카 → 간사이공항 → RS0380 귀국편","인천공항 제2터미널 · 입국심사·수하물 수령","실제 귀국 후 MINI 에어포트 서비스 차량 수령 · 귀가"]],["12.20","✈️ 귀국편 출발","d","RS0380 · 간사이공항21:40 출발, 인천국제공항 제1터미널 도착. 항공권 예약 확정 출발시간. 한국 도착·차량 수령시각은 실제 운항과 입국 수속에 따라 유동적.","RS0380 · 간사이공항21:40 출발, 인천국제공항 제2터미널 도착 예정(전자항공권 확인). 항공권 예약 확정 출발시간. 한국 도착·차량 수령시각은 실제 운항과 입국 수속에 따라 유동적."],["12.20","🛬 인천공항 제1터미널 · 입국·수하물 수령","p","인천국제공항 제1여객터미널","인천국제공항 제2여객터미널"],["12.20","🛬 인천공항 제1터미널 · 입국·수하물 수령","access","귀국 항공편 인천공항 제1터미널 도착 → 입국심사 → 수하물 수령 → 세관 → 도착장. 지연·수속 대기에 따라 이후 차량 수령시간 조정.","귀국 항공편 인천공항 제2터미널 도착 → 입국심사 → 수하물 수령 → 세관 → 도착장. 지연·수속 대기에 따라 이후 차량 수령시간 조정."],["12.20","🛬 인천공항 제1터미널 · 입국·수하물 수령","n","🛬 인천공항 제1터미널 · 입국·수하물 수령","🛬 인천공항 제2터미널 · 입국·수하물 수령"],["12.20","🚗 MINI 에어포트 서비스 차량 찾기 · 귀가","access","인천공항 제1터미널 도착장 → 예약 안내의 연락·이동 방법에 따라 에어포트 서비스 차량 수령 장소로 이동 → 차량 확인 후 귀가. 실제 공항 도착·입국 완료시각을 기준으로 진행.","인천공항 제2터미널 도착장 → 예약 안내의 연락·이동 방법에 따라 에어포트 서비스 차량 수령 장소로 이동 → 차량 확인 후 귀가. 실제 공항 도착·입국 완료시각을 기준으로 진행."]];
+  const events=new Map();
+  for(const [date,name,key,before,after] of changes){
+    const day=ds.find(d=>d.date===date);
+    if(!day)continue;
+    const id=date+'|'+name;
+    if(name&&!events.has(id))events.set(id,day.events?.find(e=>e.n===name));
+    const item=name?events.get(id):day;
+    if(item&&JSON.stringify(item[key])===JSON.stringify(before))item[key]=after;
+    else if(!name&&key==='route'&&Array.isArray(item?.route)){
+      item.route=item.route.map(step=>{const i=before.indexOf(step);return i<0?step:after[i];});
+    }
+  }
+}
+function load(){try{const x=JSON.parse(localStorage.getItem(STORAGE)||'null');if(x){if(Array.isArray(x.data)&&x.data.length===5){data=x.data;if((x.version||1)<3){for(const i of [0,2,3,4])data[i]=JSON.parse(JSON.stringify(seedDays[i]));if((x.version||1)<2)data[1]=JSON.parse(JSON.stringify(seedDays[1]));}else if((x.version||1)<5){data[0]=JSON.parse(JSON.stringify(seedDays[0]));}if((x.version||1)<6)migrateShoppingPlans(data);if((x.version||1)<8)migrateUsjLimitedPlans(data);if((x.version||1)<9)migrateUsjRoutePlans(data);if((x.version||1)<10)migrateDiningShoppingPlans(data);if((x.version||1)<11)migrateUsjMealPlans(data);if((x.version||1)<12)migrateDaisoPlans(data);if((x.version||1)<13)migrateRestaurantPlans(data);if((x.version||1)<14)migrateAirportPlans(data);if((x.version||1)<15)migrateBookingFacts(data);normalizeVintageName(data);if(needsDayOneMigration(data[0]))data[0]=JSON.parse(JSON.stringify(seedDays[0]));}notes=x.notes||{};checked=x.checked||{};if(x.fx)document.getElementById('fx').value=x.fx;if(x.yenBudget)document.getElementById('yenBudget').value=x.yenBudget}}catch(e){}}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function mapUrl(p){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p)}
 function setView(v,btn){document.querySelectorAll('.tab').forEach(x=>{const active=x===btn;x.classList.toggle('active',active);x.setAttribute('aria-selected',String(active));});document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===v));if(v==='shopping'){const f=document.getElementById('shopping-frame');if(!f.getAttribute('src'))f.src='shopping.html?v=20261214-3';}if(v==='checklist')renderChecks();if(v==='bookings'){renderPayments();calculate();}}
