@@ -113,7 +113,7 @@
 <div id="modalwrap" class="modalwrap" onclick="if(event.target===this)closeEditor()"><div class="modal" role="dialog" aria-modal="true" aria-label="일정 편집"><h2 id="modalTitle">일정 수정</h2><form id="eventform" onsubmit="saveEvent(event)"><input type="hidden" id="editindex"/><div class="formrow"><label for="editTime">시간</label><input id="editTime" placeholder="예: 17:00~17:40" required/></div><div class="formrow"><label for="editTitle">일정 이름</label><input id="editTitle" required/></div><div class="formrow"><label for="editDesc">설명·주의사항</label><textarea id="editDesc" placeholder="예: 비가 오면 생략"></textarea></div><div class="formrow"><label for="editAccess">🧭 교통편·도보 안내 (선택)</label><textarea id="editAccess" rows="3" placeholder="어디에서 타고 내리는지, 도보 몇 분인지"></textarea></div><div class="formrow"><label for="editPlace">지도 검색어 (선택)</label><input id="editPlace" placeholder="예: HEP FIVE Osaka Japan" /></div><div class="formrow"><label for="editType">구분</label><select id="editType"><option value="regular">일반 일정</option><option value="important">중요 일정</option><option value="confirmed">예약 확정</option><option value="optional">선택 일정</option></select></div><div class="modalactions"><button type="button" class="btn outline" onclick="closeEditor()">닫기</button><div style="display:flex;gap:7px"><button type="button" id="delbtn" class="btn soft" style="display:none;color:#a54d4d" onclick="deleteEvent()">삭제</button><button type="submit" class="btn">저장</button></div></div></form></div></div><div id="toast" class="toast" role="status">저장됐어!</div>
 <script>
 const STORAGE='osaka_kyoto_public_2026_v1';
-const SITE_DATA_VERSION=18;
+const SITE_DATA_VERSION=19;
 const seedDays=[
   {
     "date": "12.16",
@@ -456,18 +456,17 @@ const seedDays=[
     "weekday": "금",
     "loc": "오사카 → 교토",
     "emoji": "⛩️",
-    "title": "난바 야사카 · 카니도라쿠 점심 · 청수사 · 기온",
-    "desc": "10:00 체크아웃·짐 보관 → 난바 야사카 → 11:00 카니도라쿠 본점 점심 예약 확정 → 짐 찾고 13시 전후 교토 출발. 신사이바시 쇼핑은 첫날로 이동. 밤에는 호텔 근처 드럭스토어·돈키.",
-    "tip": "카니도라쿠 도톤보리 본점 11:00, 2명 예약 확정. 메뉴는 당일 주문. 식사는 90분 배정, 점심 히요리 1인5,500엔 후보(음료 별도). 18일 오전 쇼핑을 빼야 청수사 오후 관광이 가능해. 늦잠·식사 지연 시 산조 빈티지샵부터 생략. 교토 밤 쇼핑은 마츠키요23:00 마감 → 돈키 익일01:00 마감 순서, 귀가는 자정 전 목표.",
+    "title": "청수사 주변 완료 · 206번 기온 → 짧은 골목 구경 → 실내 쇼핑",
+    "desc": "12/18 저녁 현장 업데이트: 청수사·산넨자카·니넨자카·야사카의 탑·야사카 신사 구경 완료. 현재206번 탑승, 기온(祇園)에서 하차 후 하나미코지를 짧게 보고 가와라마치 실내 쇼핑·저녁으로 이어가기.",
+    "tip": "206번은 기온(祇園 / Gion)에서 하차. 시조가와라마치까지 바로 가는 버스가 아니야. 기온은 전통 목조 찻집·거리 풍경을 보는 곳으로 특정 입장시설이 필수인 일정은 아님. 하나미코지 산책은10~15분만, 너무 추우면 생략하고 시조거리를 서쪽으로 걸어 시조대교를 건너 다카시마야로 이동. 폰토초·가모가와 장시간 야외 산책과 산조 빈티지샵은 오늘 필수에서 제외. 다카시마야 백화점·T8은20:00까지, 7층 식당가는21:30까지(매장별 주문마감 다름). 마츠키요·돈키 추가 구매는 필요한 것 있을 때만.",
     "route": [
-      "10:00 체크아웃 · 캐리어 호텔 보관",
-      "난바 야사카 신사 → 카니도라쿠 도톤보리 본점",
-      "호텔에서 짐 찾기 → 13시 전후 난바 출발",
-      "미도스지선 우메다·JR 오사카→교토",
-      "교토타워 호텔 아넥스 짐 맡기기",
-      "청수사 → 산넨자카·니넨자카 → 야사카의 탑",
-      "야사카 신사 → 기온 → 폰토초 저녁",
-      "교토역 북쪽 복귀 → 마츠키요 → 돈키 → 호텔"
+      "완료: 카니도라쿠 점심 → 교토 호텔",
+      "완료: 청수사·산넨자카·니넨자카·야사카의 탑·야사카 신사",
+      "현재206번 → 기온(祇園 / Gion) 하차",
+      "하나미코지 전통 골목10~15분만(추우면 생략)",
+      "시조거리 서쪽 → 시조대교 → 교토 다카시마야",
+      "20:00 전까지 실내 쇼핑 → 저녁",
+      "호텔 복귀 · 추가 드럭스토어는 선택"
     ],
     "events": [
       {
@@ -487,15 +486,15 @@ const seedDays=[
       },
       {
         "t": "10:20~10:40",
-        "n": "🦁 난바 야사카 신사",
-        "d": "사자머리 신전 사진·짧은 산책. 참배 접수 09:00~16:50",
+        "n": "✅ 🦁 난바 야사카 신사",
+        "d": "현장 확인: 오늘 구경 완료. 이전 시간은 계획 시간이며 실제 완료시각은 따로 확정하지 않음.",
         "p": "Namba Yasaka Shrine Osaka Japan",
         "type": "important"
       },
       {
         "t": "10:40~11:00",
         "n": "🚶 카니도라쿠 도톤보리 본점으로 이동",
-        "d": "신사에서 도톤보리 본점까지 도보 약 15~20분 예상. 11시 점심 입장 목표.",
+        "d": "11:00 2인 예약으로 방문 완료. 카나타(かなた) 코스 ¥6,930 × 2 = ¥13,860, 12:42 B 카드 결제. 현지 지출 메모 반영.",
         "p": "かに道楽 道頓堀本店 大阪市中央区道頓堀1-6-18",
         "type": "regular",
         "access": "난바 야사카 신사에서 북쪽 난바역·도톤보리 방향으로 도보 이동. 카니도라쿠 본점 주소는 道頓堀1-6-18. 11:00 도착 목표이며 지도 경로·신호에 따라 조정."
@@ -526,7 +525,7 @@ const seedDays=[
       {
         "t": "14:20~14:40",
         "n": "🏨 교토타워 호텔 아넥스 짐 맡기기",
-        "d": "12/18~20 숙박. 체크인 시간이 아니면 캐리어 보관",
+        "d": "교토 호텔 도착 완료. 14:30 A 카드로 현장 숙박 관련 비용 ¥1,200 결제, 현지 지출 메모 반영.",
         "p": "Kyoto Tower Hotel Annex Kyoto Japan",
         "type": "confirmed"
       },
@@ -539,76 +538,87 @@ const seedDays=[
       },
       {
         "t": "15:30~16:20",
-        "n": "⛩️ 청수사",
-        "d": "겨울엔 일몰이 빨라 낮에 먼저 방문. 18시까지 개방",
+        "n": "✅ ⛩️ 청수사",
+        "d": "현장 확인: 오늘 구경 완료. 이전 시간은 계획 시간이며 실제 완료시각은 따로 확정하지 않음.",
         "p": "Kiyomizudera Kyoto Japan",
         "type": "important"
       },
       {
         "t": "16:20~16:55",
-        "n": "산넨자카 · 니넨자카",
-        "d": "전통 골목·가게·말차 간식·사진",
+        "n": "✅ 산넨자카 · 니넨자카",
+        "d": "현장 확인: 오늘 구경 완료. 이전 시간은 계획 시간이며 실제 완료시각은 따로 확정하지 않음.",
         "p": "Sannenzaka Ninenzaka Kyoto Japan",
         "type": "important"
       },
       {
         "t": "16:55~17:10",
-        "n": "📸 야사카의 탑",
-        "d": "해질 무렵~밤 골목 사진. 게 점심으로 교토 도착이 늦어져 낮 사진은 청수사에서 우선 찍기.",
+        "n": "✅ 📸 야사카의 탑",
+        "d": "현장 확인: 오늘 구경 완료. 이전 시간은 계획 시간이며 실제 완료시각은 따로 확정하지 않음.",
         "p": "Hokanji Yasaka Pagoda Kyoto Japan",
         "type": "important"
       },
       {
         "t": "17:10~17:35",
-        "n": "야사카 신사",
-        "d": "기온으로 이어지는 동선",
+        "n": "✅ 야사카 신사",
+        "d": "현장 확인: 오늘 구경 완료. 이전 시간은 계획 시간이며 실제 완료시각은 따로 확정하지 않음.",
         "p": "Yasaka Shrine Kyoto Japan",
         "type": "regular"
       },
       {
-        "t": "17:35~18:25",
-        "n": "기온 · 하나미코지",
-        "d": "저녁 거리 산책 · 작은 가게들 구경",
-        "p": "Gion Hanamikoji Kyoto Japan",
-        "type": "regular"
+        "t": "지금 · 206번 탑승",
+        "n": "🚌 206번 → 기온(祇園) 하차",
+        "d": "하차 정류장 이름 祇園 / Gion. 206번은 시조가와라마치까지 바로 가지 않으니 기온에서 내린 뒤 도보로 이동. 버스 안내방송·전광판의 祇園 확인.",
+        "p": "Gion Bus Stop Kyoto Japan",
+        "type": "important",
+        "access": "히가시야마나나조(東山七条)에서 기온 방향206번 탑승. 기온(祇園) 정류장에서 하차."
       },
       {
-        "t": "18:30~20:00",
-        "n": "🍜 폰토초 저녁 · 가모가와",
-        "d": "예약한 식당이 없으면 현장 영업시간 확인",
-        "p": "Pontocho Alley Kyoto Japan",
-        "type": "regular"
+        "t": "기온 도착 후 10~15분 · 선택",
+        "n": "🏮 기온 · 하나미코지 짧은 구경",
+        "d": "오늘 기온에서 볼 것: 하나미코지 본길의 전통 목조 찻집·격자 창·저녁 거리 분위기. 특정 시설 입장이 아닌 짧은 거리 산책이야. 많이 걸었고 추우면 즉시 생략하고 실내 쇼핑으로 이동. 사진·출입은 현장 표지에 따르기.",
+        "p": "Hanamikoji Street Kyoto Japan",
+        "type": "optional",
+        "access": "기온 하차 위치에서 시조거리·하나미코지 교차로 방향으로 이동. 본길 초입만 짧게 보고 시조거리로 돌아오기. 청수사·야사카 신사로 다시 가지 않기."
       },
       {
-        "t": "20:10~20:40 (선택)",
-        "n": "👜 SAMALANCA VINTAGE 교토 산조 (선택)",
-        "d": "폰토초 저녁이20시 전에 끝나고 체력이 남을 때만. 21:00 종료 안내. 호텔 근처 밤 쇼핑이 우선이면 바로 교토역으로 복귀하고 이 매장은 생략.",
-        "p": "SAMALANCA VINTAGE Kyoto Sanjo 14-3 Ishibashicho Kyoto Japan",
-        "type": "optional"
+        "t": "기온 출발 후 도보 약10~15분",
+        "n": "🚶 시조거리 → 다카시마야 실내로",
+        "d": "시조거리를 서쪽(가모가와 방향)으로 걸어 시조대교를 건너 직진. 시조가와라마치 교차로의 교토 다카시마야로 들어가 몸 녹이기. 하나미코지 구경 시간은 별도.",
+        "p": "Kyoto Takashimaya Shopping Center Kyoto Japan",
+        "type": "important",
+        "access": "기온 → 시조거리 서쪽 → 시조대교(四条大橋) → 시조가와라마치(四条河原町) → 다카시마야. 도보 약10~15분은 출발 위치·신호에 따라 변동."
       },
       {
-        "t": "20:40~21:30",
-        "n": "🚆 교토역 북쪽 · 호텔 방면 복귀",
-        "d": "산조 빈티지샵 생략 시 폰토초 식사 후 바로 복귀해 여유 확보. 귀가 동선은 현장 위치에 맞춰 버스 또는 전철 선택.",
+        "t": "도착 후~20:00 · 쇼핑 마감",
+        "n": "🛍️ 교토 다카시마야·T8 실내 쇼핑",
+        "d": "우선 화장실·휴식 후 관심 있는 층만 보기. 지하 식품관에서 교토 과자·선물, 화장품·의류·잡화 매장 선택. 백화점·T8 일반 매장20:00 마감(예외 매장 있음). 배고프면 쇼핑보다 저녁 먼저.",
+        "p": "Kyoto Takashimaya Shopping Center Kyoto Japan",
+        "type": "regular",
+        "access": "시조가와라마치 교차로 다카시마야 S.C. 건물 안에서 이동. 공식 영업시간 https://www.takashimaya.co.jp/kyoto/departmentstore/businesshours/"
+      },
+      {
+        "t": "19:00~20:30 목표 · 배고프면 앞당기기",
+        "n": "🍽️ 실내 저녁 · 다카시마야 식당가",
+        "d": "오늘은 추워서 폰토초·가모가와 야외 배회를 고정 일정에서 빼고 실내 식사 우선. 7층 다이닝가든 교카이로는21:30까지, 주문마감·대기는 매장별 확인. 음식 종류는 현장에서 선택. 쇼핑과 식사 순서는 바꿔도 돼.",
+        "p": "Kyoto Takashimaya Shopping Center Kyoto Japan",
+        "type": "regular",
+        "access": "다카시마야7층 식당가. 공식 https://www.takashimaya.co.jp/kyoto/specialtystores/restaurant/"
+      },
+      {
+        "t": "저녁 후 · 약30~45분 여유",
+        "n": "🏨 교토타워 호텔 아넥스 복귀",
+        "d": "오늘은 더 많은 관광지·산조 빈티지샵을 넣지 않고 호텔 복귀. 전철·버스 선택은 출발 위치와 당일 안내 기준. 원하면 호텔 근처 마츠키요·돈키만 짧게 추가.",
         "p": "Kyoto Tower Hotel Annex Kyoto Japan",
         "type": "regular",
-        "access": "폰토초·산조 → 교토역 방면으로 버스 또는 전철 이동, 환승·도보 포함 약35~50분 예상. 호텔은 교토역 북쪽 가라스마 중앙출구 쪽. 짐은 숙소에 내려놓고 가볍게 쇼핑."
+        "access": "다카시마야 지하에서 한큐 교토가와라마치 → 가라스마, 지하철 시조역 환승 → 교토역 → 호텔 도보. 환승·대기·도보 포함 약30~45분 계획."
       },
       {
-        "t": "21:30~22:10",
-        "n": "💄 마츠모토키요시 교토타워산도",
-        "d": "화장품·드럭스토어 쇼핑. 공식10:00~23:00, 24시간 아님. 마감이 더 이른 마츠키요부터 보고 돈키로. 여행일 판매 품목·면세 접수시간은 매장 확인.",
-        "p": "マツモトキヨシ 京都タワーサンド店 京都市下京区東塩小路町721-1",
+        "t": "호텔 복귀 후 · 필요한 경우만",
+        "n": "💄 마츠키요 / 돈키 추가 쇼핑 · 선택",
+        "d": "이미 구매한 물건과 중복 쇼핑은 생략 가능. 추가 구매가 있을 때 마츠키요 교토타워산도23:00 마감 → 돈키 가라스마시치조 익일01:00 마감 순서. 피곤하면 호텔 휴식, 내일 다이소 일정 유지.",
+        "p": "Kyoto Tower Sando Kyoto Japan",
         "type": "optional",
-        "access": "교토타워 호텔 아넥스 東塩小路町595-1 → 교토타워산도1층 東塩小路町721-1까지 도보 약5~7분 예상. 공식 https://www.matsukiyococokara-online.com/map?kid=10001691"
-      },
-      {
-        "t": "22:10~23:10",
-        "n": "🛍️ 돈키호테 교토 가라스마시치조",
-        "d": "과자·기념품·생활용품 쇼핑은 밤에. 공식09:00~익일01:00, 24시간 아님. 아반티점과 다른 매장! 호텔 북동쪽 가까운 지점으로 선택. 다음 날 금각사·아라시야마를 위해23시대 귀가 목표. 피곤하면19일 밤으로 이동.",
-        "p": "ドン・キホーテ 京都烏丸七条店 京都市下京区東境町187",
-        "type": "optional",
-        "access": "마츠키요 교토타워산도 → 가라스마시치조 돈키까지 도보 약3~5분, 돈키 → 교토타워 호텔 아넥스까지 도보 약5~8분 예상. 공식 https://www.donki.com/store/shop_detail.php?shop_id=653"
+        "access": "호텔 근처 매장만 선택. 기존 구매내역을 먼저 확인하고 필요한 품목만 보기."
       }
     ]
   },
@@ -1596,7 +1606,7 @@ function migrateArrivalShoppingPlans(ds){
  }
 }
 
-function load(){try{const x=JSON.parse(localStorage.getItem(STORAGE)||'null');if(x){if(Array.isArray(x.data)&&x.data.length===5){data=x.data;if((x.version||1)<3){for(const i of [0,2,3,4])data[i]=JSON.parse(JSON.stringify(seedDays[i]));if((x.version||1)<2)data[1]=JSON.parse(JSON.stringify(seedDays[1]));}else if((x.version||1)<5){data[0]=JSON.parse(JSON.stringify(seedDays[0]));}if((x.version||1)<6)migrateShoppingPlans(data);if((x.version||1)<8)migrateUsjLimitedPlans(data);if((x.version||1)<9)migrateUsjRoutePlans(data);if((x.version||1)<10)migrateDiningShoppingPlans(data);if((x.version||1)<11)migrateUsjMealPlans(data);if((x.version||1)<12)migrateDaisoPlans(data);if((x.version||1)<13)migrateRestaurantPlans(data);if((x.version||1)<14)migrateAirportPlans(data);if((x.version||1)<15)migrateBookingFacts(data);if((x.version||1)<16)migrateArrivalShoppingPlans(data);if((x.version||1)<17){const at=data.findIndex(d=>d.date==='12.16');if(at>=0)data[at]=JSON.parse(JSON.stringify(seedDays[0]));}if((x.version||1)<18){const at=data.findIndex(d=>d.date==='12.17');if(at>=0)data[at]=JSON.parse(JSON.stringify(seedDays[1]));}normalizeVintageName(data);if(needsDayOneMigration(data[0]))data[0]=JSON.parse(JSON.stringify(seedDays[0]));}notes=x.notes||{};checked=x.checked||{};if(x.fx)document.getElementById('fx').value=x.fx;if(x.yenBudget)document.getElementById('yenBudget').value=x.yenBudget}}catch(e){}}
+function load(){try{const x=JSON.parse(localStorage.getItem(STORAGE)||'null');if(x){if(Array.isArray(x.data)&&x.data.length===5){data=x.data;if((x.version||1)<3){for(const i of [0,2,3,4])data[i]=JSON.parse(JSON.stringify(seedDays[i]));if((x.version||1)<2)data[1]=JSON.parse(JSON.stringify(seedDays[1]));}else if((x.version||1)<5){data[0]=JSON.parse(JSON.stringify(seedDays[0]));}if((x.version||1)<6)migrateShoppingPlans(data);if((x.version||1)<8)migrateUsjLimitedPlans(data);if((x.version||1)<9)migrateUsjRoutePlans(data);if((x.version||1)<10)migrateDiningShoppingPlans(data);if((x.version||1)<11)migrateUsjMealPlans(data);if((x.version||1)<12)migrateDaisoPlans(data);if((x.version||1)<13)migrateRestaurantPlans(data);if((x.version||1)<14)migrateAirportPlans(data);if((x.version||1)<15)migrateBookingFacts(data);if((x.version||1)<16)migrateArrivalShoppingPlans(data);if((x.version||1)<17){const at=data.findIndex(d=>d.date==='12.16');if(at>=0)data[at]=JSON.parse(JSON.stringify(seedDays[0]));}if((x.version||1)<18){const at=data.findIndex(d=>d.date==='12.17');if(at>=0)data[at]=JSON.parse(JSON.stringify(seedDays[1]));}if((x.version||1)<19){const at=data.findIndex(d=>d.date==='12.18');if(at>=0)data[at]=JSON.parse(JSON.stringify(seedDays[2]));}normalizeVintageName(data);if(needsDayOneMigration(data[0]))data[0]=JSON.parse(JSON.stringify(seedDays[0]));}notes=x.notes||{};checked=x.checked||{};if(x.fx)document.getElementById('fx').value=x.fx;if(x.yenBudget)document.getElementById('yenBudget').value=x.yenBudget}}catch(e){}}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function mapUrl(p){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p)}
 function setView(v,btn){document.querySelectorAll('.tab').forEach(x=>{const active=x===btn;x.classList.toggle('active',active);x.setAttribute('aria-selected',String(active));});document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===v));if(v==='shopping'){const f=document.getElementById('shopping-frame');if(!f.getAttribute('src'))f.src='shopping.html?v=20261217-photo-fix';}if(v==='checklist')renderChecks();if(v==='bookings'){renderPayments();calculate();}}
@@ -1713,7 +1723,7 @@ function checkKey(g,i){return `${g}-${i}`};function isChecked(g,i,def){let k=che
 function checkToggle(g,i,v){checked[checkKey(g,i)]=v;save();renderChecks()}
 function renderChecks(){let done=0,total=0;document.getElementById('checks').innerHTML=checkGroups.map((g,gi)=>`<div class="panel checkgroup"><h3>${esc(g.title)}</h3>${g.items.map((x,ii)=>{total++;let c=isChecked(gi,ii,x[1]);if(c)done++;return `<label class="checkline ${c?'checked':''}"><input type="checkbox" ${c?'checked':''} onchange="checkToggle(${gi},${ii},this.checked)"/><span>${esc(x[0])}${x[2]?` <a class="check-site-link" href="${esc(x[2])}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">공식 사이트 ↗</a>`:''}</span></label>`}).join('')}</div>`).join('');document.getElementById('checkcount').textContent=done+'/'+total+' 완료';document.getElementById('pct').textContent=Math.round(done/total*100)+'% 완료';document.getElementById('bar').style.width=(done/total*100)+'%'}
 function exportData(){notes[currentDay]=document.getElementById('daynote').value;let str=JSON.stringify({version:SITE_DATA_VERSION,data,notes,checked,fx:document.getElementById('fx').value,yenBudget:document.getElementById('yenBudget').value,createdAt:new Date().toISOString()},null,2);let a=document.createElement('a'),blob=new Blob([str],{type:'application/json'});a.href=URL.createObjectURL(blob);a.download='osaka_kyoto_2026_backup.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000);showToast('여행 데이터 백업을 저장했어!')}
-function importData(ev){const f=ev.target.files?.[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{try{let x=JSON.parse(reader.result);if(!Array.isArray(x.data)||x.data.length!==5)throw Error('올바른 여행 데이터가 아니야');data=x.data;if((x.version||1)<3){for(const i of [0,2,3,4])data[i]=JSON.parse(JSON.stringify(seedDays[i]));if((x.version||1)<2)data[1]=JSON.parse(JSON.stringify(seedDays[1]));}else if((x.version||1)<5){data[0]=JSON.parse(JSON.stringify(seedDays[0]));}if((x.version||1)<6)migrateShoppingPlans(data);if((x.version||1)<8)migrateUsjLimitedPlans(data);if((x.version||1)<9)migrateUsjRoutePlans(data);if((x.version||1)<10)migrateDiningShoppingPlans(data);if((x.version||1)<11)migrateUsjMealPlans(data);if((x.version||1)<12)migrateDaisoPlans(data);if((x.version||1)<13)migrateRestaurantPlans(data);if((x.version||1)<14)migrateAirportPlans(data);if((x.version||1)<16)migrateArrivalShoppingPlans(data);if((x.version||1)<17){const at=data.findIndex(d=>d.date==='12.16');if(at>=0)data[at]=JSON.parse(JSON.stringify(seedDays[0]));}if((x.version||1)<18){const at=data.findIndex(d=>d.date==='12.17');if(at>=0)data[at]=JSON.parse(JSON.stringify(seedDays[1]));}normalizeVintageName(data);if(needsDayOneMigration(data[0]))data[0]=JSON.parse(JSON.stringify(seedDays[0]));notes=x.notes||{};checked=x.checked||{};if(x.fx)document.getElementById('fx').value=x.fx;if(x.yenBudget)document.getElementById('yenBudget').value=x.yenBudget;currentDay=0;save();renderDays();renderDay();renderChecks();renderPayments();calculate();showToast('백업을 복원했어!')}catch(e){alert('백업 파일을 열 수 없어: '+e.message)}};reader.readAsText(f);ev.target.value=''}
+function importData(ev){const f=ev.target.files?.[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{try{let x=JSON.parse(reader.result);if(!Array.isArray(x.data)||x.data.length!==5)throw Error('올바른 여행 데이터가 아니야');data=x.data;if((x.version||1)<3){for(const i of [0,2,3,4])data[i]=JSON.parse(JSON.stringify(seedDays[i]));if((x.version||1)<2)data[1]=JSON.parse(JSON.stringify(seedDays[1]));}else if((x.version||1)<5){data[0]=JSON.parse(JSON.stringify(seedDays[0]));}if((x.version||1)<6)migrateShoppingPlans(data);if((x.version||1)<8)migrateUsjLimitedPlans(data);if((x.version||1)<9)migrateUsjRoutePlans(data);if((x.version||1)<10)migrateDiningShoppingPlans(data);if((x.version||1)<11)migrateUsjMealPlans(data);if((x.version||1)<12)migrateDaisoPlans(data);if((x.version||1)<13)migrateRestaurantPlans(data);if((x.version||1)<14)migrateAirportPlans(data);if((x.version||1)<16)migrateArrivalShoppingPlans(data);if((x.version||1)<17){const at=data.findIndex(d=>d.date==='12.16');if(at>=0)data[at]=JSON.parse(JSON.stringify(seedDays[0]));}if((x.version||1)<18){const at=data.findIndex(d=>d.date==='12.17');if(at>=0)data[at]=JSON.parse(JSON.stringify(seedDays[1]));}if((x.version||1)<19){const at=data.findIndex(d=>d.date==='12.18');if(at>=0)data[at]=JSON.parse(JSON.stringify(seedDays[2]));}normalizeVintageName(data);if(needsDayOneMigration(data[0]))data[0]=JSON.parse(JSON.stringify(seedDays[0]));notes=x.notes||{};checked=x.checked||{};if(x.fx)document.getElementById('fx').value=x.fx;if(x.yenBudget)document.getElementById('yenBudget').value=x.yenBudget;currentDay=0;save();renderDays();renderDay();renderChecks();renderPayments();calculate();showToast('백업을 복원했어!')}catch(e){alert('백업 파일을 열 수 없어: '+e.message)}};reader.readAsText(f);ev.target.value=''}
 function showToast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.add('show');clearTimeout(window.__toast);window.__toast=setTimeout(()=>t.classList.remove('show'),2100)}
 function init(){load();renderDays();renderDay();renderChecks();renderPayments();calculate();let today=new Date(),start=new Date('2026-12-16T00:00:00+09:00');let diff=Math.ceil((start-today)/86400000);document.getElementById('counter').textContent=diff>0?'D-'+diff:diff===0?'여행 시작!':'여행 추억 🇯🇵';document.getElementById('daynote').addEventListener('input',e=>{notes[currentDay]=e.target.value;save()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeEditor()})}
 init();
