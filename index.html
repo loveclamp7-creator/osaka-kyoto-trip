@@ -113,7 +113,7 @@
 <div id="modalwrap" class="modalwrap" onclick="if(event.target===this)closeEditor()"><div class="modal" role="dialog" aria-modal="true" aria-label="일정 편집"><h2 id="modalTitle">일정 수정</h2><form id="eventform" onsubmit="saveEvent(event)"><input type="hidden" id="editindex"/><div class="formrow"><label for="editTime">시간</label><input id="editTime" placeholder="예: 17:00~17:40" required/></div><div class="formrow"><label for="editTitle">일정 이름</label><input id="editTitle" required/></div><div class="formrow"><label for="editDesc">설명·주의사항</label><textarea id="editDesc" placeholder="예: 비가 오면 생략"></textarea></div><div class="formrow"><label for="editAccess">🧭 교통편·도보 안내 (선택)</label><textarea id="editAccess" rows="3" placeholder="어디에서 타고 내리는지, 도보 몇 분인지"></textarea></div><div class="formrow"><label for="editPlace">지도 검색어 (선택)</label><input id="editPlace" placeholder="예: HEP FIVE Osaka Japan" /></div><div class="formrow"><label for="editType">구분</label><select id="editType"><option value="regular">일반 일정</option><option value="important">중요 일정</option><option value="confirmed">예약 확정</option><option value="optional">선택 일정</option></select></div><div class="modalactions"><button type="button" class="btn outline" onclick="closeEditor()">닫기</button><div style="display:flex;gap:7px"><button type="button" id="delbtn" class="btn soft" style="display:none;color:#a54d4d" onclick="deleteEvent()">삭제</button><button type="submit" class="btn">저장</button></div></div></form></div></div><div id="toast" class="toast" role="status">저장됐어!</div>
 <script>
 const STORAGE='osaka_kyoto_public_2026_v1';
-const SITE_DATA_VERSION=22;
+const SITE_DATA_VERSION=23;
 const seedDays=[
   {
     "date": "12.16",
@@ -634,121 +634,105 @@ const seedDays=[
     "weekday": "토",
     "loc": "교토 · 북서부",
     "emoji": "🏯",
-    "title": "11시 출발 · 금각사 → 아라시야마 → 쇼핑·다이소",
-    "desc": "12/19 10:03 현재 기상 확인.11:00 호텔 출발 목표. 이동·식사까지 포함한 예상 시간표이며17시 전후 교토역 복귀·못 한 쇼핑과 다이소 우선. 천룡사·교토타워는 선택.",
-    "tip": "모든 시각은 예약이 아닌 목표이며11시 출발 기준. 호텔→금각사 대중교통 약60~75분, 금각사→아라시야마 약50~65분 계획. 금각사와 아라시야마는 가능하되 정원·카페를 전부 추가하지 않기. 11:30 이후 출발하거나 이동 지연 시 천룡사 정원을 먼저 생략, 대나무숲·도게츠교만 짧게 보고16시 전후 귀환 이동. 다이소21시 마감이므로 오늘 쇼핑을 우선. 교토타워20:30 마지막 입장이 촉박하면 생략. 아침을 못 먹었다면 출발 전 간단히 먹고 관광 전까지 공복으로 버티지 않기.",
+    "title": "금각사 → 대나무숲·도게츠교 → 나라 사슴공원",
+    "desc": "12/19 10:16 현재,10:45 호텔 출발 목표. 오늘 관광3곳·밤 나라 방문을 사용자 선택으로 반영. 천룡사·쇼핑·교토타워는 오늘 기본에서 제외, 내일 쇼핑 우선.",
+    "tip": "오늘은 금각사→아라시야마→나라 순서. 금각사→아라시야마 택시 이용을 기본으로 시간을 확보하고 천룡사 정원·오코치 산소·카페 긴 대기는 생략. 나라공원24시간 개방,17시 전후 도착이면 일몰 후이며 사슴은 휴식 장소로 이동해 만남·먹이체험을 보장하지 않음(조건을 알고 야간방문 선택). 표시시간은 예약열차 시간이 아닌 이동·대기 포함 계획용 목표. 11시 출발 시 뒤 일정도15분가량 늦어질 수 있어 아라시야마 체류를 줄이기. 나라로 출발하기 전 실제 도착예정과 귀환편 확인. 오늘 쇼핑은 빼고 내일 다이소·남은 쇼핑으로 집중.",
     "route": [
-      "11:00 호텔 출발 목표",
-      "교토역 지하철→기타오지→204·205번 금각사 방면→금각사도",
-      "금각사→북노하쿠바이초→란덴 가타비라노쓰지 환승→아라시야마",
-      "점심→천룡사(선택)→대나무숲→도게츠교",
-      "JR 사가아라시야마→교토역17시 전후 복귀",
-      "쇼핑→다이소·Standard Products→저녁",
-      "교토타워는 여유 있을 때만"
+      "10:45 호텔 출발 목표",
+      "지하철 교토→기타오지→204·205 금각사 방면→금각사도",
+      "금각사 관람→택시로 아라시야마",
+      "점심→대나무숲→도게츠교만 짧게",
+      "JR사가아라시야마→교토→긴테쓰나라",
+      "나라공원 저녁 산책→저녁→긴테쓰 교토 복귀",
+      "내일 다이소·남은 쇼핑"
     ],
     "events": [
       {
-        "t": "10:03~11:00 목표",
-        "n": "기상 · 간단한 아침 · 준비",
-        "d": "10:03 현재 기상 확인. 씻고 준비하며 간단히 아침 먹기.11시 출발을 목표로, 실제 출발이 늦어지면 천룡사 정원부터 생략.",
+        "t": "10:16~10:45 목표",
+        "n": "준비 · 간단한 아침",
+        "d": "지금부터 준비해서10:45 호텔 출발 목표. 아침 못 먹었다면 간단히 먹고 출발.",
         "type": "regular"
       },
       {
-        "t": "11:00~12:10 예상",
-        "n": "🚇 호텔 → 금각사 · 약60~75분",
-        "d": "호텔에서 지하철 교토역까지 도보 약5~10분 → 가라스마선 국제회관(国際会館) 방면 → 기타오지(北大路) 하차 →204·205번 중 금각사(金閣寺) 방면 → 금각사도(金閣寺道) 하차 → 도보 약5~10분. 환승·대기 포함 예상이며 정류장 번호만 보고 반대 방향에 타지 않기.",
+        "t": "10:45~11:50 예상",
+        "n": "🚇 호텔 → 금각사 ·약60~75분",
+        "d": "호텔→교토역 도보 약5~10분. 가라스마선 국제회관(国際会館) 방면→기타오지(北大路) 하차.204·205번 중 금각사(金閣寺) 방면→금각사도(金閣寺道) 하차→도보 약5~10분. 역·대기·환승 포함 예상.",
         "p": "Kinkaku-ji Kyoto Japan",
         "type": "important",
-        "access": "기타오지 버스터미널에서 직원·행선지표의金閣寺 표시 확인. 지하철 약15분+버스 약15~20분에 역·정류장 이동·대기·도보가 추가됨. 추위·환승 부담이 크면 호텔→금각사 택시로 대체, 소요시간은 도로상황에 따라 변동. 공식 https://ja.kyoto.travel/feature/traffic/access.php?id=10"
+        "access": "정류장 번호만 보고 탑승하지 말고金閣寺 행선지 확인. 호텔→금각사 택시 대체도 가능하지만 교통상황에 따라 시간 변동. 공식 https://ja.kyoto.travel/feature/traffic/access.php?id=10"
       },
       {
-        "t": "12:10~12:55 목표",
-        "n": "🏯 금각사 ·45분",
-        "d": "금빛 누각·연못·정원 구경. 시간·사진에 따라 조정. 금각사는 오늘 우선 관광지.",
+        "t": "11:50~12:30 목표",
+        "n": "🏯 금각사 ·40분",
+        "d": "오늘 첫 우선 관광. 누각·연못·정원 관람. 금각사17:00 종료. 긴 사진 대기는 줄이고 다음 이동.",
         "p": "Kinkaku-ji Kyoto Japan",
         "type": "important"
       },
       {
-        "t": "12:55~13:55 예상",
-        "n": "🚋 금각사 → 아라시야마 · 약50~65분",
-        "d": "금각사도에서 북노하쿠바이초(北野白梅町) 방면 버스 → 란덴 북노하쿠바이초역 → 가타비라노쓰지(帷子ノ辻)에서 아라시야마(嵐山) 방면 환승 → 종점 하차. 버스·란덴 대기와 도보 포함1시간 계획. 대체 택시는 약25~40분 계획용 예상.",
-        "p": "Arashiyama Kyoto Japan",
-        "type": "regular",
-        "access": "버스는 행선지·정차표에서北野白梅町 확인 후 탑승. 기타오지로 돌아가지 않기. 란덴 공식 https://www.keifuku.co.jp/randen_timetable.php"
+        "t": "12:30~13:10 예상",
+        "n": "🚕 금각사 → 아라시야마 ·택시 기본",
+        "d": "오늘3곳을 보기 위해 이 구간은 택시로 단축. 대략25~40분+승차 대기 계획. 天龍寺・嵐電嵐山駅付近(천룡사·란덴 아라시야마역 부근)으로 요청. 도로 정체 시 지연 가능.",
+        "p": "Tenryu-ji Temple Kyoto Japan",
+        "type": "important",
+        "access": "기사에게『嵐山の天龍寺の近くまでお願いします』. 금각사→북노하쿠바이초→란덴 가타비라노쓰지 환승→아라시야마 대중교통 대안은 약50~65분 예상이며 선택 시 이후 시간 조정."
       },
       {
-        "t": "13:55~14:35 목표",
+        "t": "13:10~13:50 목표",
         "n": "🍜 아라시야마 점심 ·40분",
-        "d": "도착 후 먼저 따뜻한 점심. 식당 미예약이므로 긴 줄은 피하고 실제 대기 짧은 곳 선택. 식사가 늦어지면 천룡사 정원 생략.",
+        "d": "따뜻한 점심을 먼저 먹기. 특정 가게 예약 없음. 줄 긴 인기점·카페는 피하고 가까운 식당 선택.",
         "p": "Arashiyama Kyoto Japan",
         "type": "regular"
       },
       {
-        "t": "14:35~15:10 · 선택",
-        "n": "🍁 천룡사 정원 ·35분",
-        "d": "식사 후 천룡사 정원만 짧게 보고 북문으로 대나무숲에 연결. 정원·절에 흥미 없거나 춥고 지치면 생략 가능. 생략하면 대나무숲·도게츠교를 여유 있게.",
-        "p": "Tenryu-ji Temple Kyoto Japan",
-        "type": "optional",
-        "access": "란덴 아라시야마역에서 천룡사 입구까지 도보 약2~5분 예상. 정원 북문 쪽으로 나가면 대나무숲으로 이어짐. 공식 https://www.tenryuji.com/visit/index.html"
-      },
-      {
-        "t": "15:10~15:35 목표",
-        "n": "🎋 대나무숲 ·25분",
-        "d": "대표 대나무길 산책·사진. 천룡사 생략 시 앞당겨 이동. 추가 정원·먼 절까지 확장하지 않기.",
+        "t": "13:50~14:30 목표",
+        "n": "🎋 대나무숲 ·이동+사진",
+        "d": "천룡사 정원 유료 입장은 생략. 외부 길로 대나무숲 대표 구간만 산책·사진. 별도 정원·먼 사찰 추가하지 않음.",
         "p": "Arashiyama Bamboo Forest Kyoto Japan",
         "type": "important",
-        "access": "천룡사 북문에서 바로 이어지는 대나무숲 길. 정원을 안 보면 외부 도보 경로로 이동."
+        "access": "란덴 아라시야마역·천룡사 부근→대나무숲까지 도보 약10~15분 예상, 위40분 구간에 포함."
       },
       {
-        "t": "15:35~16:10 목표",
-        "n": "🌉 도게츠교 · 상점가",
-        "d": "대나무숲에서 도게츠교 쪽으로 걸어 강변·다리 사진, 지나가는 상점만 짧게. 강변 바람이 차면 빨리 마치고 교토역으로 복귀. 별도 카페 긴 대기는 넣지 않음.",
+        "t": "14:30~15:00 목표",
+        "n": "🌉 도게츠교 ·이동+사진",
+        "d": "대나무숲→도게츠교 북쪽 강변으로 이동하며 구경. 다리 왕복·긴 카페 대기는 생략.15시 전후 귀환 이동 시작이 목표.",
         "p": "Togetsukyo Bridge Kyoto Japan",
-        "type": "regular",
-        "access": "대나무숲→도게츠교까지 도보 약15~20분이 체류 구간에 포함. 다리를 왕복할 필요 없이 북쪽 강변에서 봐도 됨."
-      },
-      {
-        "t": "16:10~17:10 예상",
-        "n": "🚆 아라시야마 → 교토역 · 약45~60분",
-        "d": "도게츠교에서 JR 사가아라시야마(嵯峨嵐山)역까지 도보 약15~20분 → 교토(京都) 방면 JR열차 약15~20분 → 역 이동·대기 포함. 란덴 아라시야마역과 JR역은 다른 역이야.",
-        "p": "Kyoto Station Kyoto Japan",
         "type": "important",
-        "access": "JR사가아라시야마역→교토행 이용. 북쪽 가라스마 중앙출구 방향으로 나가 쇼핑·요도바시로 이동."
+        "access": "대나무숲→도게츠교 약15~20분 도보가 구간에 포함. 나라 이동을 위해15:00 전후 출발."
       },
       {
-        "t": "17:10~18:15 목표",
-        "n": "🛍️ 교토역 쇼핑 · 포르타/이세탄",
-        "d": "어제 쇼핑 못 했으므로 오늘 우선. 선물·의류·화장품 중 필요한 곳을 골라 보고다이소시간 남기기. 모두 볼 계획은 아님.",
-        "p": "Kyoto Porta Kyoto Japan",
-        "type": "important"
-      },
-      {
-        "t": "18:15~19:20 목표",
-        "n": "🛍️ 다이소·스탠다드 프로덕츠 ·65분",
-        "d": "교토 요도바시4층 두 매장. 기름 굳히는 가루·문구·생활소품 등 구매목록 확인. 두 매장21:00 마감. 늦게 복귀하면 포르타·이세탄을 줄이고 이쪽 먼저.",
-        "p": "DAISO 京都ヨドバシ店 京都市下京区東塩小路町590-2 4階",
+        "t": "15:00~17:00 예상",
+        "n": "🚆 아라시야마 → 나라 ·약1시간40분~2시간",
+        "d": "도게츠교→JR사가아라시야마역(嵯峨嵐山) 도보 약15~20분→교토(京都)행 JR 약15~20분→교토역에서 긴테쓰선으로 이동→긴테쓰나라(近鉄奈良)행→공원 초입 도보 약8~15분. 연결편·대기 따라 변동.",
+        "p": "Kintetsu Nara Station Nara Japan",
         "type": "important",
-        "access": "교토역 북쪽→요도바시 도보 약5~10분+4층 이동. DAISO·Standard Products는 같은4층. 공식 https://www.daiso-sangyo.co.jp/shop/detail/010587 · https://www.daiso-sangyo.co.jp/shop/detail/010588"
+        "access": "JR아라시야마역이 아니라JR사가아라시야마역. 교토에서 긴테쓰京都역 승강장으로 이동. 近鉄奈良 직통편 우선, 특급(特急)은 승차권 외 별도 특급권 필요. 간판奈良만 보고JR나라역과 혼동하지 않기. 정확한 열차 출발시각은 당일 출발 직전 확인."
       },
       {
-        "t": "19:20~20:15 목표",
-        "n": "🍽️ 교토역 주변 실내 저녁",
-        "d": "따뜻한 저녁식사. 배고프면 다이소와 순서를 바꾸되21시 마감 전 계산. 식사·쇼핑이 늦어지면 타워 생략.",
-        "p": "Kyoto Station Kyoto Japan",
+        "t": "17:00~18:00 목표",
+        "n": "🦌 나라공원 ·저녁 산책",
+        "d": "공원은24시간 무료 개방. 오늘 일몰16:49로 도착 후 어두울 수 있음. 사슴은 야생으로 저녁에 쉬는 장소로 이동, 낮 같은 먹이주기·마릿수 보장 없음. 밝고 열린 산책길 중심으로 구경하고 사슴을 찾아 어두운 숲으로 들어가지 않기.",
+        "p": "Nara Park Nara Japan",
+        "type": "important",
+        "access": "긴테쓰나라역→공원 초입 도보 약8분. 사슴은 위치가 달라질 수 있어 공원 도착이 곧 사슴 만남을 보장하지 않음. 공식 https://narashikanko.or.jp/spot/detail_10089.html"
+      },
+      {
+        "t": "18:00~19:00 목표",
+        "n": "🍽️ 긴테쓰나라역 쪽 실내 저녁",
+        "d": "공원 산책 후 역 쪽으로 돌아와 따뜻한 저녁. 미예약, 현장 영업·대기 짧은 곳 선택.",
+        "p": "Kintetsu Nara Station Nara Japan",
         "type": "regular"
       },
       {
-        "t": "20:15~20:55 · 선택",
-        "n": "🌃 교토타워 야경 · 여유 있을 때만",
-        "d": "마지막 입장20:30·21:00 종료. 성인1인¥1,000·2인¥2,000, 미구매. 매표·대기 포함20:30까지 입장 못 할 것 같으면 생략. 쇼핑과 저녁이 우선.",
-        "p": "Nidec Kyoto Tower Kyoto Japan",
-        "type": "optional",
-        "access": "교토역 북쪽 교토타워빌딩1층 매표소. 공식 https://www.kyoto-tower.jp/fee/"
+        "t": "19:00~20:20 예상",
+        "n": "🚆 나라 → 교토 → 호텔",
+        "d": "긴테쓰나라→긴테쓰교토. 직통편 우선, 열차별 환승·소요 확인. 특급약35분·급행 등약45~60분에 대기·호텔도보를 더한 계획. 나라로 나가기 전 귀환편도 확인.",
+        "p": "Kyoto Tower Hotel Annex Kyoto Japan",
+        "type": "regular"
       },
       {
-        "t": "저녁·선택 일정 후",
-        "n": "🏨 호텔 복귀 · 귀국 짐 정리",
-        "d": "오늘 산 물건·영수증 정리하고 내일 체크아웃 준비. 무리한 추가 관광 없음.",
+        "t": "호텔 복귀 후",
+        "n": "짐 정리 ·휴식",
+        "d": "오늘 쇼핑은 기본일정에서 제외. 다이소·남은 쇼핑은 내일. 피곤하면 추가 외출하지 않고 귀국 준비.",
         "p": "Kyoto Tower Hotel Annex Kyoto Japan",
         "type": "regular"
       }
@@ -759,73 +743,52 @@ const seedDays=[
     "weekday": "일",
     "loc": "교토 → 귀국",
     "emoji": "✈️",
-    "title": "후시미이나리 · 남은 쇼핑 · 귀국",
-    "desc": "니시키시장과 나라는 제외. 후시미이나리 관람 후 가와라마치·데라마치에서 남은 쇼핑·점심, 호텔에서 캐리어 수령 후 기존 하루카로 공항.",
-    "tip": "교토 호텔 체크아웃 11:00 이전. 후시미이나리·니시키시장 이후 데라마치/가와라마치 동선에서 빈티지샵 2곳만 짧게! 14:30에는 쇼핑 종료하고 짐 찾으러 가자. 하루카 16:00은 목표시각이므로 실제 티켓 조건 확인이 필요해. 귀국편 RS0380은 인천공항 제2터미널 도착 예정. 전자항공권에서 최종 확인. 에어포트 서비스 화면의12/20 22:45는 선택 가능한 최대시각으로 입력한 값이며 차량 수령 약속시각이 아님. 실제 도착·입국심사·수하물 수령 후 예약 안내에 따라 차량 찾기. 실제 항공편 지연·도착일 변경 시 그 시각에 맞춰 이동. 사용자 선호 반영: 니시키시장 제외, 나라 이동 추가하지 않음. 쇼핑은 아직 다 하지 못했으므로 귀국일에도 남은 품목만 구매.",
+    "title": "마지막 날 ·후시미이나리 짧게·쇼핑 집중·귀국",
+    "desc": "오늘 관광3곳 방문으로 내일은 쇼핑시간 확보. 후시미이나리는 선택으로 짧게, 다이소·Standard Products와 남은 쇼핑 우선. 니시키시장·나라 재방문 없음. 공항 이동시간은 기존구매 하루카 조건 우선.",
+    "tip": "다이소·Standard Products는 전날까지 못 갔으므로 내일 우선. 요도바시점10시 오픈 전후에 맞춰 방문. 후시미이나리도 보고 싶으면09시대 짧게 다녀온 후 쇼핑. 늦잠·피로 시 후시미이나리부터 생략. 시장은 가지 않음.14:30 시내 쇼핑 종료→짐 수령→기존16시 전후 하루카 준비. 실제 승차권·열차·항공권이 우선이며 공항 출국·면세품 확인 여유 확보.",
     "route": [
-      "교토타워 호텔 아넥스 체크아웃 · 짐 맡기기",
-      "JR 교토 → 이나리역 · 후시미이나리",
-      "가와라마치·데라마치 쇼핑 → Little Trip to Heaven → KINDAL Kyoto → 데라마치",
-      "호텔 짐 찾기 · 교토역",
-      "하루카 → 간사이공항 → RS0380 귀국편",
-      "인천공항 제2터미널 · 입국심사·수하물 수령",
-      "실제 귀국 후 MINI 에어포트 서비스 차량 수령 · 귀가"
+      "체크아웃·호텔 캐리어 보관",
+      "후시미이나리 짧게(선택·피곤하면 생략)",
+      "교토역 요도바시4층 다이소·Standard Products",
+      "점심·나머지 쇼핑(교토역 또는 가와라마치 택1)",
+      "14:30까지 시내 쇼핑 마무리→호텔 캐리어 수령",
+      "기존 하루카 준비→간사이공항→21:40 출발"
     ],
     "events": [
       {
-        "t": "08:00~09:00",
-        "n": "기상 · 짐 정리 · 체크아웃",
-        "d": "체크아웃 11시 전에 완료, 캐리어 보관 요청",
+        "t": "08:00~09:00 목표",
+        "n": "기상 ·짐 정리·체크아웃",
+        "d": "캐리어 호텔 보관 요청. 피곤하면 후시미이나리 생략하고 쇼핑부터 시작.",
         "p": "Kyoto Tower Hotel Annex Kyoto Japan",
         "type": "important"
       },
       {
-        "t": "09:00~09:25",
-        "n": "🚆 교토역 → 이나리역",
-        "d": "JR 나라선 보통열차(이나리 정차편) 이용",
+        "t": "09:00~10:30 목표 ·선택",
+        "n": "⛩️ 후시미이나리 짧게·교토역 복귀",
+        "d": "교토역→JR나라선 보통열차 이나리(稲荷) 정차편→신사 입구·센본도리이 초입만→교토역 복귀. 정상 등산 없음. 실제 출발 지연 시 생략.",
         "p": "Fushimi Inari Taisha Kyoto Japan",
-        "type": "regular"
-      },
-      {
-        "t": "09:25~10:45",
-        "n": "⛩️ 후시미이나리 신사 · 센본도리이",
-        "d": "정상까지 오르지 않고 중간까지 구경하고 내려오기",
-        "p": "Fushimi Inari Taisha Kyoto Japan",
-        "type": "important"
-      },
-      {
-        "t": "10:45~11:20",
-        "n": "가와라마치·데라마치로 이동",
-        "d": "후시미이나리에서 게이한 전철·도보로 쇼핑 지역 이동. 니시키시장에는 가지 않음.",
-        "p": "Shijo Kawaramachi Kyoto Japan",
-        "type": "regular"
-      },
-      {
-        "t": "11:20~12:20",
-        "n": "🍽️ 실내 점심 · 남은 쇼핑",
-        "d": "먹거리 시장 대신 근처 실내 식당에서 점심·몸 녹이기. 어제·오늘 못 산 물건 위주 쇼핑.",
-        "p": "Shijo Kawaramachi Kyoto Japan",
-        "type": "important"
-      },
-      {
-        "t": "12:20~12:55",
-        "n": "👗 Little Trip to Heaven Kyoto 빈티지샵",
-        "d": "니시키시장 근처 데라마치 상점가에서 유럽 감성 빈티지 옷·가방·액세서리 구경. 일요일 11:00~21:00 안내",
-        "p": "Little Trip to Heaven Kyoto 296 Higashidaimonjicho Kyoto Japan",
         "type": "optional"
       },
       {
-        "t": "13:00~13:35",
-        "n": "👜 KINDAL 교토 빈티지·중고 브랜드",
-        "d": "데라마치 상점가 안에서 중고 디자이너 의류·가방·소품 둘러보기. 일요일 11:00~20:00 안내",
-        "p": "kindal Kyoto 282 Enpukujimaecho Kyoto Japan",
-        "type": "optional"
+        "t": "10:30~11:45 목표",
+        "n": "🛍️ 다이소·Standard Products 우선",
+        "d": "교토 요도바시4층 두 매장. 어제 못 했고 오늘은관광으로 미뤘으므로 귀국일 우선 쇼핑.10시 오픈, 후시미이나리 생략 시10시부터 이용 가능.",
+        "p": "DAISO 京都ヨドバシ店 京都市下京区東塩小路町590-2 4階",
+        "type": "important",
+        "access": "호텔·교토역 북쪽에서 요도바시로 도보이동→4층. 계산·짐정리시간 포함."
       },
       {
-        "t": "13:35~14:30",
-        "n": "🛍️ 가와라마치·데라마치 자유 쇼핑",
-        "d": "앞 두 빈티지샵이 취향이 아니면 생략하고 상점가·다카시마야·드럭스토어 위주로 구경. 늦어도 14:30 출발",
-        "p": "Shijo Kawaramachi Kyoto Japan",
+        "t": "11:45~12:30 목표",
+        "n": "🍽️ 실내 점심",
+        "d": "교토역 부근에서 점심. 시장은 제외.",
+        "p": "Kyoto Station Kyoto Japan",
+        "type": "regular"
+      },
+      {
+        "t": "12:30~14:30 목표",
+        "n": "🛍️ 남은 쇼핑 ·교토역 또는 가와라마치 택1",
+        "d": "시간낭비를 줄이려면 교토역 포르타·이세탄에서 끝내기. 빈티지·데라마치가 우선이면 시내 왕복 포함2시간을 써야 하므로 다이소 후부터 이동 계획을 조정하고14:30엔호텔복귀 이동 시작. 두 지역을 모두 보장하지 않음.",
+        "p": "Kyoto Porta Kyoto Japan",
         "type": "important"
       },
       {
@@ -1632,7 +1595,7 @@ function migrateArrivalShoppingPlans(ds){
  }
 }
 
-function load(){try{const x=JSON.parse(localStorage.getItem(STORAGE)||'null');if(x){if(Array.isArray(x.data)&&x.data.length===5){data=x.data;if((x.version||1)<3){for(const i of [0,2,3,4])data[i]=JSON.parse(JSON.stringify(seedDays[i]));if((x.version||1)<2)data[1]=JSON.parse(JSON.stringify(seedDays[1]));}else if((x.version||1)<5){data[0]=JSON.parse(JSON.stringify(seedDays[0]));}if((x.version||1)<6)migrateShoppingPlans(data);if((x.version||1)<8)migrateUsjLimitedPlans(data);if((x.version||1)<9)migrateUsjRoutePlans(data);if((x.version||1)<10)migrateDiningShoppingPlans(data);if((x.version||1)<11)migrateUsjMealPlans(data);if((x.version||1)<12)migrateDaisoPlans(data);if((x.version||1)<13)migrateRestaurantPlans(data);if((x.version||1)<14)migrateAirportPlans(data);if((x.version||1)<15)migrateBookingFacts(data);if((x.version||1)<16)migrateArrivalShoppingPlans(data);if((x.version||1)<17){const at=data.findIndex(d=>d.date==='12.16');if(at>=0)data[at]=JSON.parse(JSON.stringify(seedDays[0]));}if((x.version||1)<18){const at=data.findIndex(d=>d.date==='12.17');if(at>=0)data[at]=JSON.parse(JSON.stringify(seedDays[1]));}if((x.version||1)<19){const at=data.findIndex(d=>d.date==='12.18');if(at>=0)data[at]=JSON.parse(JSON.stringify(seedDays[2]));}if((x.version||1)<20){for(const date of ['12.18','12.19']){const at=data.findIndex(d=>d.date===date);if(at>=0)data[at]=JSON.parse(JSON.stringify(seedDays.find(d=>d.date===date)));}}if((x.version||1)<21){for(const date of ['12.19','12.20']){const at=data.findIndex(d=>d.date===date);if(at>=0)data[at]=JSON.parse(JSON.stringify(seedDays.find(d=>d.date===date)));}}if((x.version||1)<22){const at=data.findIndex(d=>d.date==='12.19');if(at>=0)data[at]=JSON.parse(JSON.stringify(seedDays[3]));}normalizeVintageName(data);if(needsDayOneMigration(data[0]))data[0]=JSON.parse(JSON.stringify(seedDays[0]));}notes=x.notes||{};checked=x.checked||{};if(x.fx)document.getElementById('fx').value=x.fx;if(x.yenBudget)document.getElementById('yenBudget').value=x.yenBudget}}catch(e){}}
+function load(){try{const x=JSON.parse(localStorage.getItem(STORAGE)||'null');if(x){if(Array.isArray(x.data)&&x.data.length===5){data=x.data;if((x.version||1)<3){for(const i of [0,2,3,4])data[i]=JSON.parse(JSON.stringify(seedDays[i]));if((x.version||1)<2)data[1]=JSON.parse(JSON.stringify(seedDays[1]));}else if((x.version||1)<5){data[0]=JSON.parse(JSON.stringify(seedDays[0]));}if((x.version||1)<6)migrateShoppingPlans(data);if((x.version||1)<8)migrateUsjLimitedPlans(data);if((x.version||1)<9)migrateUsjRoutePlans(data);if((x.version||1)<10)migrateDiningShoppingPlans(data);if((x.version||1)<11)migrateUsjMealPlans(data);if((x.version||1)<12)migrateDaisoPlans(data);if((x.version||1)<13)migrateRestaurantPlans(data);if((x.version||1)<14)migrateAirportPlans(data);if((x.version||1)<15)migrateBookingFacts(data);if((x.version||1)<16)migrateArrivalShoppingPlans(data);if((x.version||1)<17){const at=data.findIndex(d=>d.date==='12.16');if(at>=0)data[at]=JSON.parse(JSON.stringify(seedDays[0]));}if((x.version||1)<18){const at=data.findIndex(d=>d.date==='12.17');if(at>=0)data[at]=JSON.parse(JSON.stringify(seedDays[1]));}if((x.version||1)<19){const at=data.findIndex(d=>d.date==='12.18');if(at>=0)data[at]=JSON.parse(JSON.stringify(seedDays[2]));}if((x.version||1)<20){for(const date of ['12.18','12.19']){const at=data.findIndex(d=>d.date===date);if(at>=0)data[at]=JSON.parse(JSON.stringify(seedDays.find(d=>d.date===date)));}}if((x.version||1)<21){for(const date of ['12.19','12.20']){const at=data.findIndex(d=>d.date===date);if(at>=0)data[at]=JSON.parse(JSON.stringify(seedDays.find(d=>d.date===date)));}}if((x.version||1)<22){const at=data.findIndex(d=>d.date==='12.19');if(at>=0)data[at]=JSON.parse(JSON.stringify(seedDays[3]));}if((x.version||1)<23){for(const date of ['12.19','12.20']){const at=data.findIndex(d=>d.date===date);if(at>=0)data[at]=JSON.parse(JSON.stringify(seedDays.find(d=>d.date===date)));}}normalizeVintageName(data);if(needsDayOneMigration(data[0]))data[0]=JSON.parse(JSON.stringify(seedDays[0]));}notes=x.notes||{};checked=x.checked||{};if(x.fx)document.getElementById('fx').value=x.fx;if(x.yenBudget)document.getElementById('yenBudget').value=x.yenBudget}}catch(e){}}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function mapUrl(p){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p)}
 function setView(v,btn){document.querySelectorAll('.tab').forEach(x=>{const active=x===btn;x.classList.toggle('active',active);x.setAttribute('aria-selected',String(active));});document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===v));if(v==='shopping'){const f=document.getElementById('shopping-frame');if(!f.getAttribute('src'))f.src='shopping.html?v=20261217-photo-fix';}if(v==='checklist')renderChecks();if(v==='bookings'){renderPayments();calculate();}}
@@ -1749,7 +1712,7 @@ function checkKey(g,i){return `${g}-${i}`};function isChecked(g,i,def){let k=che
 function checkToggle(g,i,v){checked[checkKey(g,i)]=v;save();renderChecks()}
 function renderChecks(){let done=0,total=0;document.getElementById('checks').innerHTML=checkGroups.map((g,gi)=>`<div class="panel checkgroup"><h3>${esc(g.title)}</h3>${g.items.map((x,ii)=>{total++;let c=isChecked(gi,ii,x[1]);if(c)done++;return `<label class="checkline ${c?'checked':''}"><input type="checkbox" ${c?'checked':''} onchange="checkToggle(${gi},${ii},this.checked)"/><span>${esc(x[0])}${x[2]?` <a class="check-site-link" href="${esc(x[2])}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">공식 사이트 ↗</a>`:''}</span></label>`}).join('')}</div>`).join('');document.getElementById('checkcount').textContent=done+'/'+total+' 완료';document.getElementById('pct').textContent=Math.round(done/total*100)+'% 완료';document.getElementById('bar').style.width=(done/total*100)+'%'}
 function exportData(){notes[currentDay]=document.getElementById('daynote').value;let str=JSON.stringify({version:SITE_DATA_VERSION,data,notes,checked,fx:document.getElementById('fx').value,yenBudget:document.getElementById('yenBudget').value,createdAt:new Date().toISOString()},null,2);let a=document.createElement('a'),blob=new Blob([str],{type:'application/json'});a.href=URL.createObjectURL(blob);a.download='osaka_kyoto_2026_backup.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000);showToast('여행 데이터 백업을 저장했어!')}
-function importData(ev){const f=ev.target.files?.[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{try{let x=JSON.parse(reader.result);if(!Array.isArray(x.data)||x.data.length!==5)throw Error('올바른 여행 데이터가 아니야');data=x.data;if((x.version||1)<3){for(const i of [0,2,3,4])data[i]=JSON.parse(JSON.stringify(seedDays[i]));if((x.version||1)<2)data[1]=JSON.parse(JSON.stringify(seedDays[1]));}else if((x.version||1)<5){data[0]=JSON.parse(JSON.stringify(seedDays[0]));}if((x.version||1)<6)migrateShoppingPlans(data);if((x.version||1)<8)migrateUsjLimitedPlans(data);if((x.version||1)<9)migrateUsjRoutePlans(data);if((x.version||1)<10)migrateDiningShoppingPlans(data);if((x.version||1)<11)migrateUsjMealPlans(data);if((x.version||1)<12)migrateDaisoPlans(data);if((x.version||1)<13)migrateRestaurantPlans(data);if((x.version||1)<14)migrateAirportPlans(data);if((x.version||1)<16)migrateArrivalShoppingPlans(data);if((x.version||1)<17){const at=data.findIndex(d=>d.date==='12.16');if(at>=0)data[at]=JSON.parse(JSON.stringify(seedDays[0]));}if((x.version||1)<18){const at=data.findIndex(d=>d.date==='12.17');if(at>=0)data[at]=JSON.parse(JSON.stringify(seedDays[1]));}if((x.version||1)<19){const at=data.findIndex(d=>d.date==='12.18');if(at>=0)data[at]=JSON.parse(JSON.stringify(seedDays[2]));}if((x.version||1)<20){for(const date of ['12.18','12.19']){const at=data.findIndex(d=>d.date===date);if(at>=0)data[at]=JSON.parse(JSON.stringify(seedDays.find(d=>d.date===date)));}}if((x.version||1)<21){for(const date of ['12.19','12.20']){const at=data.findIndex(d=>d.date===date);if(at>=0)data[at]=JSON.parse(JSON.stringify(seedDays.find(d=>d.date===date)));}}if((x.version||1)<22){const at=data.findIndex(d=>d.date==='12.19');if(at>=0)data[at]=JSON.parse(JSON.stringify(seedDays[3]));}normalizeVintageName(data);if(needsDayOneMigration(data[0]))data[0]=JSON.parse(JSON.stringify(seedDays[0]));notes=x.notes||{};checked=x.checked||{};if(x.fx)document.getElementById('fx').value=x.fx;if(x.yenBudget)document.getElementById('yenBudget').value=x.yenBudget;currentDay=0;save();renderDays();renderDay();renderChecks();renderPayments();calculate();showToast('백업을 복원했어!')}catch(e){alert('백업 파일을 열 수 없어: '+e.message)}};reader.readAsText(f);ev.target.value=''}
+function importData(ev){const f=ev.target.files?.[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{try{let x=JSON.parse(reader.result);if(!Array.isArray(x.data)||x.data.length!==5)throw Error('올바른 여행 데이터가 아니야');data=x.data;if((x.version||1)<3){for(const i of [0,2,3,4])data[i]=JSON.parse(JSON.stringify(seedDays[i]));if((x.version||1)<2)data[1]=JSON.parse(JSON.stringify(seedDays[1]));}else if((x.version||1)<5){data[0]=JSON.parse(JSON.stringify(seedDays[0]));}if((x.version||1)<6)migrateShoppingPlans(data);if((x.version||1)<8)migrateUsjLimitedPlans(data);if((x.version||1)<9)migrateUsjRoutePlans(data);if((x.version||1)<10)migrateDiningShoppingPlans(data);if((x.version||1)<11)migrateUsjMealPlans(data);if((x.version||1)<12)migrateDaisoPlans(data);if((x.version||1)<13)migrateRestaurantPlans(data);if((x.version||1)<14)migrateAirportPlans(data);if((x.version||1)<16)migrateArrivalShoppingPlans(data);if((x.version||1)<17){const at=data.findIndex(d=>d.date==='12.16');if(at>=0)data[at]=JSON.parse(JSON.stringify(seedDays[0]));}if((x.version||1)<18){const at=data.findIndex(d=>d.date==='12.17');if(at>=0)data[at]=JSON.parse(JSON.stringify(seedDays[1]));}if((x.version||1)<19){const at=data.findIndex(d=>d.date==='12.18');if(at>=0)data[at]=JSON.parse(JSON.stringify(seedDays[2]));}if((x.version||1)<20){for(const date of ['12.18','12.19']){const at=data.findIndex(d=>d.date===date);if(at>=0)data[at]=JSON.parse(JSON.stringify(seedDays.find(d=>d.date===date)));}}if((x.version||1)<21){for(const date of ['12.19','12.20']){const at=data.findIndex(d=>d.date===date);if(at>=0)data[at]=JSON.parse(JSON.stringify(seedDays.find(d=>d.date===date)));}}if((x.version||1)<22){const at=data.findIndex(d=>d.date==='12.19');if(at>=0)data[at]=JSON.parse(JSON.stringify(seedDays[3]));}if((x.version||1)<23){for(const date of ['12.19','12.20']){const at=data.findIndex(d=>d.date===date);if(at>=0)data[at]=JSON.parse(JSON.stringify(seedDays.find(d=>d.date===date)));}}normalizeVintageName(data);if(needsDayOneMigration(data[0]))data[0]=JSON.parse(JSON.stringify(seedDays[0]));notes=x.notes||{};checked=x.checked||{};if(x.fx)document.getElementById('fx').value=x.fx;if(x.yenBudget)document.getElementById('yenBudget').value=x.yenBudget;currentDay=0;save();renderDays();renderDay();renderChecks();renderPayments();calculate();showToast('백업을 복원했어!')}catch(e){alert('백업 파일을 열 수 없어: '+e.message)}};reader.readAsText(f);ev.target.value=''}
 function showToast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.add('show');clearTimeout(window.__toast);window.__toast=setTimeout(()=>t.classList.remove('show'),2100)}
 function init(){load();renderDays();renderDay();renderChecks();renderPayments();calculate();let today=new Date(),start=new Date('2026-12-16T00:00:00+09:00');let diff=Math.ceil((start-today)/86400000);document.getElementById('counter').textContent=diff>0?'D-'+diff:diff===0?'여행 시작!':'여행 추억 🇯🇵';document.getElementById('daynote').addEventListener('input',e=>{notes[currentDay]=e.target.value;save()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeEditor()})}
 init();
